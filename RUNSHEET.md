@@ -42,11 +42,17 @@ keyd isn't needed in the VM; the bootstrap skips it and says so.
 - [ ] Wait for the desktop
 
 ### B3. Get the plan repo and run the bootstrap
-Open a terminal with **Super+Return** (Cmd+Return), then:
+Open a terminal with **Super+Return** (Cmd+Return). Update first: old package
+lists cause 404 download errors.
+```
+omarchy update
+```
+Reboot if it asks, then:
 ```
 git clone https://github.com/micke754/omarchy-move-plan ~/omarchy-move-plan
 bash ~/omarchy-move-plan/omarchy/bootstrap.sh
 ```
+(With the shared folder set up, skip the `git clone`.)
 - [ ] Enter your password when asked
 - [ ] Expect a warning: "Couldn't find the built-in Apple keyboard". Fine in the VM.
 - [ ] Wait. Day one downloads ~0.9 GB, and mise compiles 3 small tools from source
@@ -127,7 +133,12 @@ If the Mac boots into macOS, shut down and hold power → choose Omarchy.
 - [ ] **Super+Ctrl+N** → join Wi-Fi
 
 ### D2. Bootstrap (type the commands by keycaps, or on the Raise)
-**Super+Return** (Cmd+Return) opens a terminal:
+**Super+Return** (Cmd+Return) opens a terminal. Update first: old package
+lists cause 404 download errors.
+```
+omarchy update
+```
+Reboot if it asks (the disk-unlock screen is QWERTY), then:
 ```
 git clone https://github.com/micke754/omarchy-move-plan ~/omarchy-move-plan
 bash ~/omarchy-move-plan/omarchy/bootstrap.sh
@@ -186,6 +197,7 @@ Copy the code, press Enter, and paste it in the browser that opens.
 
 | Problem | Do this |
 |---|---|
+| "failed retrieving file … 404", or "Package lists are Nh old" | Run `omarchy update` (reboot if asked), then re-run the bootstrap. It's safe to re-run. |
 | Keys behave wrong | **Backspace+Escape+Enter** stops keyd. To turn it off: `sudo systemctl disable --now keyd` |
 | Hyprland shows config errors | Run `hyprctl configerrors`. Restore the `~/.config/hypr/*.bak.*` copy or delete the bad line, then `hyprctl reload` |
 | An update broke something | **Super+Space → System → Snapshots**, pick the one from before the update (it reboots into it); keep it with *Restore This Snapshot* |

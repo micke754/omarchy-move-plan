@@ -307,7 +307,7 @@ list aarch64; each compiles from source).
 | Karabiner | keyd |
 | Magnet | Hyprland tiling (Super+arrows) |
 | Amphetamine / Caffeine | Omarchy's idle toggle |
-| Brave, Zen | `omarchy-install-browser brave/zen` |
+| Brave, Zen | Brave on day one (default browser); Zen in `pacman-later.txt` or `omarchy-install-browser zen` |
 | Ghostty, WezTerm, Alacritty, Zed, VS Code, Obsidian, LibreOffice, calibre, Moonlight | native aarch64 packages |
 | Spotify | Omarchy web app (default), or ncspot / spotify-player. No arm64 desktop client. |
 | WhatsApp, Zoom | Omarchy web apps (default). No arm64 Zoom client. |
@@ -341,6 +341,7 @@ Run once after first login (safe to re-run, and each step can be skipped with
 
 | Step | Does |
 |---|---|
+| *(check)* | Stops if the package lists are >24 h old and tells you to run `omarchy update` (stale lists → 404s) |
 | KEYBOARD | Installs keyd, detects the internal keyboard id, writes `/etc/keyd/default.conf` |
 | LAYOUT | `nz:mao` through Omarchy's keyboard code (Hyprland + fcitx5 in sync) |
 | PACKAGES | `omarchy pkg add` the day-one pacman list (skips anything the repos dropped) |
