@@ -40,16 +40,25 @@ warn() { printf '\033[1;33m!!  %s\033[0m\n' "$*" >&2; }
 skip() { local var="SKIP_$1"; [[ ${!var:-0} == 1 ]]; }
 list() { sed -e 's/[[:space:]]*#.*$//' -e '/^[[:space:]]*$/d' "$1"; }
 
-# Stop early if the local package lists are stale. Mirrors delete old package
-# files once newer ones land, so installing from an old list fails with 404s
-# partway through a download. The fix is a full update, never `pacman -Sy` alone.
+# Stop early unless the system is fully up to date. Two failure modes:
+#  - stale package lists: mirrors delete old package files once newer ones
+#    land, so installs fail with 404s partway through a download;
+#  - a failed `omarchy update` leaves fresh lists but un-upgraded packages, and
+#    installing on top of that is a partial upgrade.
+# The fix for both is a successful `omarchy update`, never `pacman -Sy` alone.
 require_fresh_package_lists() {
   [[ ${SKIP_FRESH_CHECK:-0} == 1 ]] && return 0
-  local newest age
+  local newest age pending
   newest=$(stat -c %Y /var/lib/pacman/sync/*.db 2>/dev/null | sort -n | tail -1)
   age=$(( $(date +%s) - ${newest:-0} ))
-  if (( age > 24 * 3600 )); then
-    warn "Package lists are $(( age / 3600 ))h old. Run this first (reboot if it asks), then re-run:"
+  pending=$(pacman -Qu 2>/dev/null | grep -vc '\[ignored\]' || true)
+  if (( age > 24 * 3600 || pending > 0 )); then
+    if (( pending > 0 )); then
+      warn "$pending package(s) are waiting to be upgraded (did the last 'omarchy update' fail?)."
+    else
+      warn "Package lists are $(( age / 3600 ))h old."
+    fi
+    warn "Run this first, fix any error it shows, reboot if it asks, then re-run:"
     warn "  omarchy update"
     exit 1
   fi
