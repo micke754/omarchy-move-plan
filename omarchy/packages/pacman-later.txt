@@ -18,9 +18,6 @@ zed
 visual-studio-code-bin
 emacs-wayland
 
-# --- Second browser (Brave is the default; Omarchy ships Chrome) ---
-zen-browser-bin   # or: omarchy-install-browser zen (adds Omarchy's browser setup)
-
 # --- Apps ---
 calibre
 moonlight-qt

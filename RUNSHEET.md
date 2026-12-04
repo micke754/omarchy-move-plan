@@ -66,9 +66,10 @@ bash ~/omarchy-move-plan/omarchy/pkg-drift.sh
 ```
 - [ ] `configerrors` prints no errors
 - [ ] `mise ls --missing` prints nothing
-- [ ] **Super+Shift+S**: drag a region; paste it into Brave or Obsidian
+- [ ] **Super+Shift+S**: drag a region; paste it into Zen or Obsidian
 - [ ] **Right Option + a** → ā (try ē ī ō ū and Shift for capitals)
-- [ ] Super+C / Super+V copy and paste in Ghostty and Brave
+- [ ] Super+C / Super+V copy and paste in Ghostty and Zen
+- [ ] DRM: log out and back in, then play something DRM-protected (e.g. a Spotify web-player track) in **Zen**; Chrome should work regardless
 - [ ] Ctrl+←/→ jump by word in a text field
 - [ ] Run the bootstrap **a second time**: it should finish cleanly with nothing new to do
 
@@ -152,7 +153,8 @@ bash ~/omarchy-move-plan/omarchy/bootstrap.sh
 
 ### D3. Keyboard checks
 - [ ] `sudo keyd monitor`: the built-in keyboard shows `05ac:…`, and the Raise is **not** remapped (Ctrl+C to exit)
-- [ ] Type a sentence in Ghostty, Brave, Files and Obsidian
+- [ ] Type a sentence in Ghostty, Zen, Files and Obsidian
+- [ ] DRM: play something protected in Zen (log out/in once after bootstrap) and in Chrome
 - [ ] SpaceFN: numbers, F-keys, arrows, Home/End, PgUp/PgDn, Esc, Enter, `\`
 - [ ] Caps = Ctrl (Ctrl+C interrupts in Ghostty; Ctrl+←/→ jumps by word)
 - [ ] Right Option + vowel → macrons; Shift+Right Option = compose key
@@ -185,7 +187,7 @@ Copy the code, press Enter, and paste it in the browser that opens.
 - [ ] WezTerm: use Ctrl+= / Ctrl+- for font size (Omarchy's Super+= / Super+- resize windows)
 
 ### D6. Later, whenever
-- [ ] Optional apps (extra fonts, Zed, VS Code, Emacs, WezTerm, Alacritty, Zen, calibre, …):
+- [ ] Optional apps (extra fonts, Zed, VS Code, Emacs, WezTerm, Alacritty, calibre, …):
   `bash ~/omarchy-move-plan/omarchy/bootstrap.sh later` (~1.7 GB), or one at a time with `omarchy pkg add <name>`
 - [ ] Steam: `omarchy-install-gaming-steam` (a few GB, then your games)
 - [ ] Updates: **Super+Space → Update**, or run `omarchy update`

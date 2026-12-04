@@ -137,10 +137,10 @@ else works.
 ### 3.5 Keyboard checklist (day 1)
 
 - [ ] `sudo keyd monitor`: built-in = `05ac:…`; the Raise isn't remapped
-- [ ] Type in Ghostty, Brave, Files (GTK), Obsidian (Electron)
+- [ ] Type in Ghostty, Zen, Chrome, Files (GTK), Obsidian (Electron)
 - [ ] SpaceFN: digits, F-keys, arrows, Home/End, PgUp/PgDn, Esc, Enter, `\`
 - [ ] Caps = Ctrl, including `Ctrl+Space` (tmux prefix area)
-- [ ] `RightOpt+a` → ā, `RightOpt+Shift+a` → Ā, all five vowels, in Brave + Ghostty + Obsidian
+- [ ] `RightOpt+a` → ā, `RightOpt+Shift+a` → Ā, all five vowels, in Zen + Ghostty + Obsidian
 - [ ] `Shift+RightOpt`, then Omarchy's compose sequences still work
 - [ ] Lock screen and login screen accept the password
 - [ ] After suspend/resume: still Colemak-DH
@@ -211,8 +211,8 @@ Terminals use Ctrl+Shift+C/V, or Omarchy's Super+C/V.
 ### 4.3 Checks (VM, then the Mac)
 
 - [ ] `hyprctl configerrors` is empty after bootstrap
-- [ ] Super+Shift+S: region, window and full-screen captures; the image pastes into Obsidian/Brave
-- [ ] Super+C/V in Ghostty and Brave; Ctrl+C still interrupts in Ghostty
+- [ ] Super+Shift+S: region, window and full-screen captures; the image pastes into Obsidian/Zen
+- [ ] Super+C/V in Ghostty and Zen; Ctrl+C still interrupts in Ghostty
 - [ ] Ctrl+←/→ word jumps with Caps as Ctrl, including Caps+SpaceFN arrows
 
 ## 5. Software
@@ -257,11 +257,11 @@ install`, `uv tool` and `/Applications` was checked:
 fish, zellij, yazi, delta, gitui, gh, gitleaks, mosh, pass, azure-cli, opencode,
 codex, gemini-cli, dust, lsd, tokei, entr, fx, glow, presenterm, ttyper, typst,
 typstyle, uutils-coreutils, rustup, lua/yaml/markdown-oxide/taplo/ccls/clang
-LSPs, stylua, vale, sqlfluff, ruff, pyright, ncspot, wiremix, Brave, Martian
+LSPs, stylua, vale, sqlfluff, ruff, pyright, ncspot, wiremix, Zen (+ widevine), Martian
 Mono Nerd Font.
 
 **pacman, later (16, `pacman-later.txt`):** the other four Nerd Fonts (~2.3 GB
-installed), WezTerm, Alacritty, Zed, VS Code, Emacs, Zen, calibre, Moonlight,
+installed), WezTerm, Alacritty, Zed, VS Code, Emacs, calibre, Moonlight,
 spotify-player, easyeffects, mermaid-cli, duckdb.
 
 The split came out of the Try Omarchy rehearsal, where the full install was
@@ -307,7 +307,7 @@ list aarch64; each compiles from source).
 | Karabiner | keyd |
 | Magnet | Hyprland tiling (Super+arrows) |
 | Amphetamine / Caffeine | Omarchy's idle toggle |
-| Brave, Zen | Brave on day one (default browser); Zen in `pacman-later.txt` or `omarchy-install-browser zen` |
+| Zen, Brave | **Zen** is the default browser (day one), with DRM via the system Widevine (bootstrap adds the prefs + `MOZ_GMP_PATH`; test it). **Chrome** comes with Omarchy, bundles its own Widevine, and runs Omarchy's web apps (WhatsApp, Spotify, Zoom), which need a Chromium browser. Brave dropped (Chrome covers it). |
 | Ghostty, WezTerm, Alacritty, Zed, VS Code, Obsidian, LibreOffice, calibre, Moonlight | native aarch64 packages |
 | Spotify | Omarchy web app (default), or ncspot / spotify-player. No arm64 desktop client. |
 | WhatsApp, Zoom | Omarchy web apps (default). No arm64 Zoom client. |
@@ -346,7 +346,7 @@ Run once after first login (safe to re-run, and each step can be skipped with
 | LAYOUT | `nz:mao` through Omarchy's keyboard code (Hyprland + fcitx5 in sync) |
 | PACKAGES | `omarchy pkg add` the day-one pacman list (skips anything the repos dropped) |
 | *(later)* | `bootstrap.sh later` installs `pacman-later.txt` + `aur-later.txt` |
-| APPS | Brave (default), Ghostty. Steam only with `INSTALL_STEAM=1` |
+| APPS | Zen (default browser + Widevine/DRM setup), Ghostty. Steam only with `INSTALL_STEAM=1` |
 | WEBAPPS | Anything in `packages/webapps.tsv` (empty by default) |
 | MISE | `rustup default stable`, installs `config.toml` + `mise.lock`, runs `mise install` |
 | DOTFILES | `stow` your cross-platform dotfiles (backs up Omarchy's copies), installs Ghostty `linux.conf` |

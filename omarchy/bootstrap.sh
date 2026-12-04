@@ -16,7 +16,7 @@
 #   KEYBOARD  keyd: Colemak-DH + Caps->Ctrl + SpaceFN on the built-in keyboard
 #   LAYOUT    Māori layout (nz:mao): Right Option + vowel = macron
 #   PACKAGES  pacman + AUR lists (packages/*.txt)
-#   APPS      Omarchy installers (browsers, terminal; Steam only with INSTALL_STEAM=1)
+#   APPS      Zen (default browser, + DRM), Ghostty; Steam only with INSTALL_STEAM=1
 #   WEBAPPS   extra web apps from packages/webapps.tsv
 #   MISE      pinned dev tools (mise/config.toml + mise.lock)
 #   DOTFILES  stow your dotfiles over Omarchy's defaults (backs up what it replaces)
@@ -75,6 +75,28 @@ install_aur_list() {
   while read -r pkg; do
     omarchy-pkg-aur-add "$pkg" || warn "AUR package failed: $pkg"
   done < <(list "$1")
+}
+
+# Let Zen use the system Widevine CDM (DRM), the way the widevine package sets
+# up Arch's Firefox: preferences in Zen's install dir + MOZ_GMP_PATH for the
+# desktop session (takes effect at the next login).
+zen_widevine() {
+  local gmp=/opt/WidevineCdm/firefox/gmp-widevinecdm/system-installed
+  local manifest=$gmp/manifest.json version
+  [[ -d /opt/zen-browser && -f $manifest ]] || { warn "Zen or widevine not installed; skipping Zen DRM"; return 0; }
+  version=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$manifest" | head -1)
+  sudo install -d /opt/zen-browser/defaults/pref
+  sudo tee /opt/zen-browser/defaults/pref/widevine.js >/dev/null <<EOF
+// Written by bootstrap.sh: use the system Widevine CDM (DRM)
+pref("media.gmp-widevinecdm.version", "$version");
+pref("media.gmp-widevinecdm.visible", true);
+pref("media.gmp-widevinecdm.enabled", true);
+pref("media.gmp-widevinecdm.autoupdate", false);
+pref("media.eme.enabled", true);
+pref("media.eme.encrypted-media-encryption-scheme.enabled", true);
+EOF
+  mkdir -p "$HOME/.config/uwsm/env.d"
+  printf 'export MOZ_GMP_PATH="${MOZ_GMP_PATH:-%s}"\n' "$gmp" >"$HOME/.config/uwsm/env.d/50-zen-widevine"
 }
 
 # Install a file, keeping a .bak of an existing different one.
@@ -178,8 +200,11 @@ fi
 # --- APPS ---------------------------------------------------------------------
 if ! skip APPS; then
   log "Omarchy installers"
-  omarchy-install-browser brave || warn "brave failed"
-  omarchy-default-browser brave || warn "couldn't set default browser"
+  # Zen is the default browser. Chrome (shipped by Omarchy) stays for DRM and
+  # runs Omarchy's web apps, which need a Chromium-based browser.
+  omarchy-install-browser zen || warn "zen failed"
+  omarchy-default-browser zen || warn "couldn't set default browser"
+  zen_widevine || warn "couldn't set up DRM (Widevine) for Zen"
   omarchy-install-terminal ghostty || warn "ghostty failed"
   if [[ ${INSTALL_STEAM:-0} == 1 ]]; then
     omarchy-install-gaming-steam || warn "Steam failed (FEX-based on Apple Silicon; try again later)"
