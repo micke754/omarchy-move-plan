@@ -249,11 +249,6 @@ url = "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-ar
 url_api = "https://api.github.com/repos/jgm/pandoc/releases/assets/738063997"
 provenance = "github-attestations"
 
-[[tools."pipx:gcalcli"]]
-version = "4.5.1"
-backend = "pipx:gcalcli"
-specifiers = ["4.5.1"]
-
 [[tools."pipx:gitingest"]]
 version = "0.3.1"
 backend = "pipx:gitingest"

@@ -32,7 +32,7 @@ and keyd. The files in `omarchy/` are drafts that follow this plan.
    - `packages/pacman.txt` (48 day-one packages) + `pacman-later.txt` (16
      optional, installed with `bootstrap.sh later`). All exist for aarch64 on
      stable **and** edge, with no file conflicts.
-   - `mise/config.toml` (32 **exact-pinned** dev tools, with a checksummed
+   - `mise/config.toml` (31 **exact-pinned** dev tools, with a checksummed
      `mise.lock`; all resolve for linux-arm64)
    - `packages/aur-later.txt` (3 optional; nothing on day one compiles from the AUR)
 6. **Versions:** Omarchy's *stable* channel uses a **frozen snapshot** of
@@ -277,7 +277,7 @@ Omarchy's `tldr` both own `/usr/bin/tldr`, which would abort pacman.)
 **Gaps in Arch Linux ARM's repos** (x86 Arch has them, ARM doesn't): deno,
 pandoc, tinymist, harper, rust-analyzer, ghc/racket and more. All of these are
 in **`mise/config.toml`** instead, pinned. `mise lock --platform linux-arm64`
-(run from this Mac) resolved **all 32**:
+(run from this Mac) resolved **all 31**:
 
 - 21 prebuilt linux-arm64 downloads with checksums: node 22.23.3, go 1.27.2,
   bun, deno, pandoc, carapace, tinymist, harper-ls, ghcup, quarto, PowerShell,
@@ -286,7 +286,8 @@ in **`mise/config.toml`** instead, pinned. `mise lock --platform linux-arm64`
 - source builds, only what your Helix config uses: cargo
   (simple-completion-language-server), go (sqls, gopls), npm (prettierd,
   ansible-language-server, basedpyright), PyPI via uv (sqlfmt, gitingest,
-  gcalcli, ocrmypdf, ty)
+  ocrmypdf, ty). gcalcli was dropped: it failed to install in the VM and isn't
+  needed (add back with `mise use -g pipx:gcalcli@4.5.1`).
 
 `ty` moved from pacman to mise after Arch Linux ARM dropped it from its live
 repos; the Try Omarchy rehearsal (edge channel) caught it. The bootstrap now
@@ -313,7 +314,7 @@ list aarch64; each compiles from source).
 | WhatsApp, Zoom | Omarchy web apps (default). No arm64 Zoom client. |
 | Steam | `omarchy-install-gaming-steam` (native Steam through FEX). Test your games and watch the 8 GB. |
 | SoundSource | wiremix (per-app volume) + easyeffects (EQ) |
-| ical-buddy | gcalcli (mise) |
+| ical-buddy | Skipped for now (gcalcli failed in the VM; `mise use -g pipx:gcalcli@4.5.1` to retry) |
 | git-credential-manager | x86-only. Use `gh auth setup-git` |
 | Bazecor | No Linux arm64 build. Not needed (keymap lives in the Raise). |
 | DisplayLink | Experimental AUR (`evdi-dkms` + `displaylink`), commented out |
