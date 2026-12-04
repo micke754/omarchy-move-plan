@@ -26,30 +26,10 @@ checksum_source = "mise-versions"
 url = "https://github.com/carapace-sh/carapace-bin/releases/download/v1.8.5/carapace-bin_1.8.5_linux_arm64.tar.gz"
 url_api = "https://api.github.com/repos/carapace-sh/carapace-bin/releases/assets/782913291"
 
-[[tools."cargo:bk"]]
-version = "0.6.0"
-backend = "cargo:bk"
-specifiers = ["0.6.0"]
-
 [[tools."cargo:https://github.com/estin/simple-completion-language-server"]]
 version = "rev:9dfbecdcf2491bb12beafc27f21e47000eded406"
 backend = "cargo:https://github.com/estin/simple-completion-language-server"
 specifiers = ["rev:9dfbecdcf2491bb12beafc27f21e47000eded406"]
-
-[[tools."cargo:porsmo"]]
-version = "0.3.5"
-backend = "cargo:porsmo"
-specifiers = ["0.3.5"]
-
-[[tools."cargo:speedtest-rs"]]
-version = "0.2.0"
-backend = "cargo:speedtest-rs"
-specifiers = ["0.2.0"]
-
-[[tools."cargo:wiki-tui"]]
-version = "0.9.2"
-backend = "cargo:wiki-tui"
-specifiers = ["0.9.2"]
 
 [[tools.deno]]
 version = "2.9.8"

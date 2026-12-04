@@ -11,13 +11,13 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 list() { sed -e 's/[[:space:]]*#.*$//' -e '/^[[:space:]]*$/d' "$1"; }
 
-wanted=$( { list "$HERE/packages/pacman.txt"; list "$HERE/packages/aur.txt"; omarchy-pkg-defaults; } | sort -u)
+wanted=$( { for f in "$HERE"/packages/*.txt; do list "$f"; done; omarchy-pkg-defaults; } | sort -u)
 installed=$(pacman -Qqe | sort -u)
 
 echo "== Installed explicitly, not in any list (add to packages/*.txt or remove):"
 comm -13 <(echo "$wanted") <(echo "$installed") | sed 's/^/  + /'
 echo
-echo "== Listed in packages/*.txt, not installed:"
+echo "== Day-one lists (pacman.txt, aur.txt), not installed:"
 comm -23 <( { list "$HERE/packages/pacman.txt"; list "$HERE/packages/aur.txt"; } | sort -u) <(pacman -Qq | sort -u) | sed 's/^/  - /'
 echo
 echo "== mise:"

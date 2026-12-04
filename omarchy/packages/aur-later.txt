@@ -1,0 +1,9 @@
+# Optional AUR packages (PKGBUILDs list aarch64; checked 2026-12-04).
+# They compile from source, so they're slow. Installed by: bash bootstrap.sh later
+sc-im
+gtypist
+mprocs
+
+# Experimental: DisplayLink (evdi must build against linux-aurora-headers).
+# evdi-dkms
+# displaylink

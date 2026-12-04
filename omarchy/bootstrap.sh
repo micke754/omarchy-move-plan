@@ -5,6 +5,8 @@
 #
 # Run once after the first login (safe to re-run):
 #   bash ~/omarchy-move-plan/omarchy/bootstrap.sh
+# Optional apps (packages/*-later.txt: extra fonts, editors, terminals, ...):
+#   bash ~/omarchy-move-plan/omarchy/bootstrap.sh later
 #
 # The files it installs live next to this script (micke754/omarchy-move-plan).
 # Your dotfiles (micke754/dotfiles, branch main) are cloned to ~/Dotfiles for stow.
@@ -22,6 +24,10 @@
 
 set -euo pipefail
 
+# The whole script is one { ... } block, so bash reads all of it before running.
+# Editing this file (e.g. via the Try Omarchy shared folder) can't break a run in progress.
+{
+
 DOTFILES_REPO=${DOTFILES_REPO:-https://github.com/micke754/dotfiles.git}
 DOTFILES_BRANCH=${DOTFILES_BRANCH:-main}
 DOTFILES_DIR=${DOTFILES_DIR:-$HOME/Dotfiles}
@@ -33,6 +39,43 @@ log() { printf '\n\033[1;35m==> %s\033[0m\n' "$*"; }
 warn() { printf '\033[1;33m!!  %s\033[0m\n' "$*" >&2; }
 skip() { local var="SKIP_$1"; [[ ${!var:-0} == 1 ]]; }
 list() { sed -e 's/[[:space:]]*#.*$//' -e '/^[[:space:]]*$/d' "$1"; }
+
+# Stop early if the local package lists are stale. Mirrors delete old package
+# files once newer ones land, so installing from an old list fails with 404s
+# partway through a download. The fix is a full update, never `pacman -Sy` alone.
+require_fresh_package_lists() {
+  [[ ${SKIP_FRESH_CHECK:-0} == 1 ]] && return 0
+  local newest age
+  newest=$(stat -c %Y /var/lib/pacman/sync/*.db 2>/dev/null | sort -n | tail -1)
+  age=$(( $(date +%s) - ${newest:-0} ))
+  if (( age > 24 * 3600 )); then
+    warn "Package lists are $(( age / 3600 ))h old. Run this first (reboot if it asks), then re-run:"
+    warn "  omarchy update"
+    exit 1
+  fi
+}
+
+# Install a pacman list, skipping (and reporting) anything the repos no longer
+# carry, so one missing package doesn't abort the whole transaction.
+install_pacman_list() {
+  local pkg pkgs=()
+  while read -r pkg; do
+    if pacman -Si -- "$pkg" &>/dev/null; then
+      pkgs+=("$pkg")
+    else
+      warn "not in the repos, skipped: $pkg (move it to mise/config.toml or an AUR list)"
+    fi
+  done < <(list "$1")
+  if (( ${#pkgs[@]} )); then omarchy-pkg-add "${pkgs[@]}"; fi
+}
+
+# Install an AUR list one by one (each compiles from source); failures are warnings.
+install_aur_list() {
+  local pkg
+  while read -r pkg; do
+    omarchy-pkg-aur-add "$pkg" || warn "AUR package failed: $pkg"
+  done < <(list "$1")
+}
 
 # Install a file, keeping a .bak of an existing different one.
 put() {
@@ -54,10 +97,21 @@ while true; do sudo -n true; sleep 50; kill -0 "$$" 2>/dev/null || exit; done 2>
 # --- locate files ------------------------------------------------------------
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 [[ -f $HERE/keyd/default.conf ]] || { echo "Run this from its checkout: bash ~/omarchy-move-plan/omarchy/bootstrap.sh" >&2; exit 1; }
+require_fresh_package_lists
 
 if [[ ! -d $DOTFILES_DIR/.git ]]; then
   log "Cloning dotfiles into $DOTFILES_DIR"
   git clone --branch "$DOTFILES_BRANCH" "$DOTFILES_REPO" "$DOTFILES_DIR"
+fi
+
+# --- LATER (optional apps only, then stop) ------------------------------------
+if [[ ${1:-} == later ]]; then
+  log "Optional pacman packages (packages/pacman-later.txt)"
+  install_pacman_list "$HERE/packages/pacman-later.txt"
+  log "Optional AUR packages (packages/aur-later.txt; these compile, so they're slow)"
+  install_aur_list "$HERE/packages/aur-later.txt"
+  log "Done."
+  exit 0
 fi
 
 # --- KEYBOARD -----------------------------------------------------------------
@@ -114,29 +168,17 @@ fi
 # --- PACKAGES -----------------------------------------------------------------
 if ! skip PACKAGES; then
   log "Pacman packages"
-  # Skip (and report) anything the repos no longer carry, so one missing
-  # package doesn't abort the whole transaction.
-  pkgs=()
-  while read -r pkg; do
-    if pacman -Si -- "$pkg" &>/dev/null; then
-      pkgs+=("$pkg")
-    else
-      warn "not in the repos, skipped: $pkg (move it to mise/config.toml or aur.txt)"
-    fi
-  done < <(list "$HERE/packages/pacman.txt")
-  omarchy-pkg-add "${pkgs[@]}"
-
-  log "AUR packages (failures are reported, not fatal)"
-  while read -r pkg; do
-    omarchy-pkg-aur-add "$pkg" || warn "AUR package failed: $pkg"
-  done < <(list "$HERE/packages/aur.txt")
+  install_pacman_list "$HERE/packages/pacman.txt"
+  if [[ -n $(list "$HERE/packages/aur.txt") ]]; then
+    log "AUR packages (failures are reported, not fatal)"
+    install_aur_list "$HERE/packages/aur.txt"
+  fi
 fi
 
 # --- APPS ---------------------------------------------------------------------
 if ! skip APPS; then
   log "Omarchy installers"
   omarchy-install-browser brave || warn "brave failed"
-  omarchy-install-browser zen || warn "zen failed"
   omarchy-default-browser brave || warn "couldn't set default browser"
   omarchy-install-terminal ghostty || warn "ghostty failed"
   if [[ ${INSTALL_STEAM:-0} == 1 ]]; then
@@ -214,3 +256,6 @@ cat <<'EOF'
   - Ghostty: add 'config-file = ?linux.conf' to your ghostty config
   - nushell: put mise's shims on PATH (see PLAN.md §5.4)
 EOF
+
+exit
+}

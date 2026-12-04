@@ -49,7 +49,7 @@ bash ~/omarchy-move-plan/omarchy/bootstrap.sh
 ```
 - [ ] Enter your password when asked
 - [ ] Expect a warning: "Couldn't find the built-in Apple keyboard". Fine in the VM.
-- [ ] Wait. mise compiles a few tools from source (can take 20–40 min)
+- [ ] Wait. Day one downloads ~0.9 GB, and mise compiles 3 small tools from source
 - [ ] It ends with "Done" and a follow-up list
 
 ### B4. Check it worked
@@ -174,6 +174,8 @@ Copy the code, press Enter, and paste it in the browser that opens.
 - [ ] WezTerm: use Ctrl+= / Ctrl+- for font size (Omarchy's Super+= / Super+- resize windows)
 
 ### D6. Later, whenever
+- [ ] Optional apps (extra fonts, Zed, VS Code, Emacs, WezTerm, Alacritty, Zen, calibre, …):
+  `bash ~/omarchy-move-plan/omarchy/bootstrap.sh later` (~1.7 GB), or one at a time with `omarchy pkg add <name>`
 - [ ] Steam: `omarchy-install-gaming-steam` (a few GB, then your games)
 - [ ] Updates: **Super+Space → Update**, or run `omarchy update`
 - [ ] Check what's drifted from your lists: `bash ~/omarchy-move-plan/omarchy/pkg-drift.sh`

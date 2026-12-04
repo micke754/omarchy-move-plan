@@ -1,12 +1,4 @@
-# AUR packages: only tools with no repo package and no prebuilt mise source.
-# Each PKGBUILD lists aarch64 (checked 2026-12-04). Installed with yay via
-# `omarchy pkg aur add`. AUR packages are NOT pinned: `omarchy update` rebuilds
-# them when the AUR version moves, so keep this list short.
-sc-im
-gtypist
-mprocs
-
-# Experimental: DisplayLink (evdi must build against linux-aurora-headers).
-# Leave commented until everything else works.
-# evdi-dkms
-# displaylink
+# AUR packages for day one. Each one compiles from source on the machine
+# (slow), so this list is empty: nothing in the dotfiles needs one.
+# The ones below are optional; they're in aur-later.txt (bootstrap.sh later)
+# or: omarchy pkg aur add <name>

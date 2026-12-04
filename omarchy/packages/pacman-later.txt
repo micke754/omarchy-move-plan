@@ -1,0 +1,32 @@
+# Apps that aren't needed on day one. Same rules as pacman.txt (all checked
+# for aarch64 on stable + edge). Install them all when you want them:
+#   bash ~/omarchy-move-plan/omarchy/bootstrap.sh later
+# or one at a time: omarchy pkg add <name>
+
+# --- Extra Nerd Fonts (Ghostty uses Martian Mono, which stays in pacman.txt; ~2.3 GB installed) ---
+ttf-iosevkaterm-nerd
+ttf-zed-mono-nerd
+otf-monaspace-nerd
+ttf-firacode-nerd
+
+# --- Extra terminals (Ghostty is the main one; Omarchy also ships foot) ---
+wezterm
+alacritty
+
+# --- Extra editors (Helix and Neovim are already set up) ---
+zed
+visual-studio-code-bin
+emacs-wayland
+
+# --- Second browser (Brave is the default; Omarchy ships Chrome) ---
+zen-browser-bin   # or: omarchy-install-browser zen (adds Omarchy's browser setup)
+
+# --- Apps ---
+calibre
+moonlight-qt
+spotify-player
+easyeffects
+
+# --- Heavier CLI tools ---
+mermaid-cli
+duckdb

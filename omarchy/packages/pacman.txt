@@ -15,6 +15,9 @@
 #
 # Pinned dev tools/runtimes (node, go, deno, pandoc, LSPs, ...) live in
 # mise/config.toml instead. Never list a tool in both.
+#
+# This is the day-one list. Heavier or occasional apps live in
+# pacman-later.txt (install with: bash bootstrap.sh later).
 
 # --- keyboard (Karabiner replacement) ---
 keyd
@@ -24,12 +27,7 @@ stow
 
 # --- terminals / editors ---
 ghostty
-wezterm
-alacritty
 helix
-emacs-wayland
-zed
-visual-studio-code-bin
 
 # --- shells & CLI (from your Nix flakes + brew) ---
 nushell
@@ -43,7 +41,6 @@ gitleaks
 mosh
 pass
 pass-otp
-gnupg
 pinentry
 azure-cli
 opencode
@@ -56,7 +53,6 @@ entr
 fx
 glow
 presenterm
-duckdb
 ttyper
 typst
 typstyle
@@ -74,26 +70,15 @@ clang
 stylua
 vale
 sqlfluff
-mermaid-cli
 ruff
 pyright
-tree-sitter-cli
 
 # --- media / apps ---
 ncspot
-spotify-player
-calibre
-moonlight-qt
 wiremix
-easyeffects
 
 # --- browsers (also set up via omarchy-install-browser) ---
 brave-bin
-zen-browser-bin
 
 # --- fonts you use on macOS ---
 ttf-martian-mono-nerd
-otf-monaspace-nerd
-ttf-iosevkaterm-nerd
-ttf-firacode-nerd
-ttf-zed-mono-nerd

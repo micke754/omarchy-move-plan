@@ -48,10 +48,8 @@ ghcup = "0.2.6.2"
 "github:facebook/pyrefly" = "1.5.2"
 
 # --- built from source (needs rustup / go, both handled by bootstrap) -------
-"cargo:wiki-tui" = "0.9.2"
-"cargo:speedtest-rs" = "0.2.0"
-"cargo:bk" = "0.6.0"
-"cargo:porsmo" = "0.3.5"
+# Only what Helix uses. Toys (wiki-tui, speedtest-rs, bk, porsmo) were dropped
+# to keep install time down; add one back with e.g. mise use -g cargo:wiki-tui@0.9.2
 "cargo:https://github.com/estin/simple-completion-language-server" = "rev:9dfbecdcf2491bb12beafc27f21e47000eded406"
 "go:github.com/sqls-server/sqls" = "0.2.48"
 "go:golang.org/x/tools/gopls" = "0.24.0"

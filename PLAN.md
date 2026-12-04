@@ -28,11 +28,13 @@ and keyd. The files in `omarchy/` are drafts that follow this plan.
    Windows (§4).
 5. **Software:** everything you use on this Mac has an aarch64 Linux source
    **except** Bazecor (not needed), SoundSource, the Spotify/Zoom desktop apps
-   (web apps instead) and git-credential-manager (use `gh`). Three text files:
-   - `packages/pacman.txt` (66 packages; all exist for aarch64 on stable **and** edge, no file conflicts)
-   - `mise/config.toml` (36 **exact-pinned** dev tools, with a checksummed
+   (web apps instead) and git-credential-manager (use `gh`). Text files:
+   - `packages/pacman.txt` (48 day-one packages) + `pacman-later.txt` (16
+     optional, installed with `bootstrap.sh later`). All exist for aarch64 on
+     stable **and** edge, with no file conflicts.
+   - `mise/config.toml` (32 **exact-pinned** dev tools, with a checksummed
      `mise.lock`; all resolve for linux-arm64)
-   - `packages/aur.txt` (3 packages)
+   - `packages/aur-later.txt` (3 optional; nothing on day one compiles from the AUR)
 6. **Versions:** Omarchy's *stable* channel uses a **frozen snapshot** of
    Arch Linux ARM, currently Oct 2026. It only moves when you run `omarchy update`,
    and each update takes a snapshot you can boot back into. mise pins are exact
@@ -237,7 +239,7 @@ Terminals use Ctrl+Shift+C/V, or Omarchy's Super+C/V.
 |---|---|---|
 | System + apps (pacman) | `packages/pacman.txt` | No per-package pins (Arch is rolling), **but** Omarchy's *stable* channel points at a **frozen snapshot** of Arch Linux ARM (`arm-stable-mirror.omarchy.org`). Today that's **20 Oct 2026**: ~4,400 of ~13,000 packages are older than live (e.g. Hyprland 0.56.2 vs 0.57.2, Firefox 158 vs 161). Nothing changes until you run `omarchy update`, which **takes a snapper snapshot** first. If an update breaks something, boot the snapshot from the boot menu. |
 | Dev tools (mise) | `mise/config.toml` + `mise.lock` | **Exact versions + checksums.** `omarchy update` runs `mise up`, which leaves exact pins alone. Move a tool deliberately with `mise up --bump <tool>`. Commit both files. |
-| AUR (yay) | `packages/aur.txt` | **Not pinned**: rebuilt when upstream moves during `omarchy update`. That's why this list is only 3 packages. |
+| AUR (yay) | `packages/aur.txt` | **Not pinned**: rebuilt when upstream moves during `omarchy update`. That's why day one has none; the 3 optional ones are in `aur-later.txt`. |
 
 The Mac manual says Mac updates come from "the live Arch Linux ARM mirrors",
 but Omarchy's shipped Apple pacman config points at the stable snapshot. On the
@@ -251,14 +253,22 @@ installed by hand, list entries not installed, missing or outdated mise tools.
 Everything you have installed via Homebrew, your three Nix flakes, `cargo
 install`, `uv tool` and `/Applications` was checked:
 
-**pacman (66 packages, present on both the stable and edge repos):** keyd, stow, ghostty, wezterm,
-alacritty, helix, emacs-wayland, zed, VS Code, nushell, fish, zellij, yazi,
-delta, gitui, gh, gitleaks, mosh, pass, azure-cli, opencode, codex, gemini-cli,
-dust, lsd, tokei, entr, fx, glow, presenterm, duckdb, ttyper, typst, typstyle,
-uutils-coreutils, rustup, lua/yaml/markdown-oxide/taplo/ccls/clang LSPs, stylua,
-vale, sqlfluff, mermaid-cli, ruff, pyright, tree-sitter-cli, ncspot,
-spotify-player, calibre, moonlight-qt, wiremix, easyeffects, Brave, Zen, and your
-Nerd Fonts. Omarchy itself already installs bat, eza, fd, fzf, ripgrep, zoxide,
+**pacman, day one (48, `pacman.txt`):** keyd, stow, ghostty, helix, nushell,
+fish, zellij, yazi, delta, gitui, gh, gitleaks, mosh, pass, azure-cli, opencode,
+codex, gemini-cli, dust, lsd, tokei, entr, fx, glow, presenterm, ttyper, typst,
+typstyle, uutils-coreutils, rustup, lua/yaml/markdown-oxide/taplo/ccls/clang
+LSPs, stylua, vale, sqlfluff, ruff, pyright, ncspot, wiremix, Brave, Martian
+Mono Nerd Font.
+
+**pacman, later (16, `pacman-later.txt`):** the other four Nerd Fonts (~2.3 GB
+installed), WezTerm, Alacritty, Zed, VS Code, Emacs, Zen, calibre, Moonlight,
+spotify-player, easyeffects, mermaid-cli, duckdb.
+
+The split came out of the Try Omarchy rehearsal, where the full install was
+slow. Measured against the edge repos, counting new dependencies, day one
+downloads **~0.9 GB (3.4 GB installed)**. That's down from 2.5 GB (9.4 GB), and
+nothing is lost. Packages are never reinstalled: `omarchy pkg add` skips
+anything Omarchy already ships. Omarchy itself already installs bat, eza, fd, fzf, ripgrep, zoxide,
 lazygit, gum, tmux, neovim, starship, fastfetch, tldr, uv, Docker, Obsidian and
 LibreOffice. I also checked the real **file lists**: nothing in `pacman.txt`
 clashes with Omarchy's packages. (`tealdeer` was dropped because it and
@@ -267,14 +277,14 @@ Omarchy's `tldr` both own `/usr/bin/tldr`, which would abort pacman.)
 **Gaps in Arch Linux ARM's repos** (x86 Arch has them, ARM doesn't): deno,
 pandoc, tinymist, harper, rust-analyzer, ghc/racket and more. All of these are
 in **`mise/config.toml`** instead, pinned. `mise lock --platform linux-arm64`
-(run from this Mac) resolved **all 36**:
+(run from this Mac) resolved **all 32**:
 
 - 21 prebuilt linux-arm64 downloads with checksums: node 22.23.3, go 1.27.2,
   bun, deno, pandoc, carapace, tinymist, harper-ls, ghcup, quarto, PowerShell,
   kepubify, databricks CLI, exercism, topiary, vale-ls, mods, slides, nufmt,
   bookokrat, pyrefly
-- source builds: cargo (wiki-tui, speedtest-rs, bk, porsmo,
-  simple-completion-language-server), go (sqls, gopls), npm (prettierd,
+- source builds, only what your Helix config uses: cargo
+  (simple-completion-language-server), go (sqls, gopls), npm (prettierd,
   ansible-language-server, basedpyright), PyPI via uv (sqlfmt, gitingest,
   gcalcli, ocrmypdf, ty)
 
@@ -283,7 +293,12 @@ repos; the Try Omarchy rehearsal (edge channel) caught it. The bootstrap now
 skips and reports any listed package the repos no longer carry, instead of
 aborting.
 
-**AUR (3):** sc-im, gtypist, mprocs (their PKGBUILDs list aarch64).
+Dropped from mise because nothing in your dotfiles uses them and each is a
+slow Rust compile: wiki-tui, speedtest-rs, bk, porsmo. Add one back with
+`mise use -g cargo:<name>@<version>`.
+
+**AUR, later (3, `aur-later.txt`):** sc-im, gtypist, mprocs (their PKGBUILDs
+list aarch64; each compiles from source).
 
 **Apps:**
 
@@ -328,8 +343,9 @@ Run once after first login (safe to re-run, and each step can be skipped with
 |---|---|
 | KEYBOARD | Installs keyd, detects the internal keyboard id, writes `/etc/keyd/default.conf` |
 | LAYOUT | `nz:mao` through Omarchy's keyboard code (Hyprland + fcitx5 in sync) |
-| PACKAGES | `omarchy pkg add` the pacman list, `omarchy pkg aur add` the AUR list |
-| APPS | Brave (default) + Zen, Ghostty. Steam only with `INSTALL_STEAM=1` |
+| PACKAGES | `omarchy pkg add` the day-one pacman list (skips anything the repos dropped) |
+| *(later)* | `bootstrap.sh later` installs `pacman-later.txt` + `aur-later.txt` |
+| APPS | Brave (default), Ghostty. Steam only with `INSTALL_STEAM=1` |
 | WEBAPPS | Anything in `packages/webapps.tsv` (empty by default) |
 | MISE | `rustup default stable`, installs `config.toml` + `mise.lock`, runs `mise install` |
 | DOTFILES | `stow` your cross-platform dotfiles (backs up Omarchy's copies), installs Ghostty `linux.conf` |
