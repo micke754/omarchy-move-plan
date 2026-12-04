@@ -234,9 +234,15 @@ fi
 # --- MISE -----------------------------------------------------------------------
 if ! skip MISE; then
   log "mise: pinned dev tools"
-  # cargo: tools build with Rust, so give rustup a default toolchain first.
-  if command -v rustup >/dev/null && ! rustup default >/dev/null 2>&1; then
-    rustup default stable
+  # cargo: tools build with Rust. Make sure the stable toolchain actually works:
+  # an interrupted install leaves it broken ("missing manifest in toolchain"),
+  # so reinstall it when rustc can't run.
+  if command -v rustup >/dev/null; then
+    if ! rustup run stable rustc --version >/dev/null 2>&1; then
+      rustup toolchain uninstall stable >/dev/null 2>&1 || true
+      rustup toolchain install stable --profile minimal
+    fi
+    rustup default stable >/dev/null
   fi
   put "$HERE/mise/config.toml" "$HOME/.config/mise/config.toml"
   [[ -f $HERE/mise/mise.lock ]] && put "$HERE/mise/mise.lock" "$HOME/.config/mise/mise.lock"
