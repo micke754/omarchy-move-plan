@@ -1,0 +1,100 @@
+# Pacman packages on top of stock Omarchy (Apple Silicon / aarch64).
+# Every name checked against the aarch64 package databases (omarchy, core,
+# extra, alarm) on 2026-12-04.
+#
+# Versions: these come from Omarchy's *stable* channel, which uses a frozen
+# snapshot of Arch Linux ARM (arm-stable-mirror.omarchy.org; Oct 2026 snapshot
+# at the time of writing). Nothing changes until you run `omarchy update`, and
+# every update takes a snapper snapshot you can boot back into.
+#
+# Omarchy already installs: git nvim tmux starship fzf ripgrep bat eza fd zoxide
+# lazygit gum btop jq fastfetch tldr docker uv nodejs mise obsidian
+# libreoffice-fresh localsend google-chrome foot pi-coding-agent. Don't repeat them.
+# (No tealdeer: it and Omarchy's tldr both own /usr/bin/tldr, so pacman would abort.)
+# Checked: nothing below has a file conflict with Omarchy's own packages.
+#
+# Pinned dev tools/runtimes (node, go, deno, pandoc, LSPs, ...) live in
+# mise/config.toml instead. Never list a tool in both.
+
+# --- keyboard (Karabiner replacement) ---
+keyd
+
+# --- dotfiles ---
+stow
+
+# --- terminals / editors ---
+ghostty
+wezterm
+alacritty
+helix
+emacs-wayland
+zed
+visual-studio-code-bin
+
+# --- shells & CLI (from your Nix flakes + brew) ---
+nushell
+fish
+zellij
+yazi
+git-delta
+gitui
+github-cli
+gitleaks
+mosh
+pass
+pass-otp
+gnupg
+pinentry
+azure-cli
+opencode
+openai-codex
+gemini-cli
+dust
+lsd
+tokei
+entr
+fx
+glow
+presenterm
+duckdb
+ttyper
+typst
+typstyle
+uutils-coreutils
+cargo-binstall
+rustup
+
+# --- language servers / formatters available as packages ---
+lua-language-server
+yaml-language-server
+taplo-cli
+markdown-oxide
+ccls
+clang
+stylua
+vale
+sqlfluff
+mermaid-cli
+ruff
+pyright
+ty
+tree-sitter-cli
+
+# --- media / apps ---
+ncspot
+spotify-player
+calibre
+moonlight-qt
+wiremix
+easyeffects
+
+# --- browsers (also set up via omarchy-install-browser) ---
+brave-bin
+zen-browser-bin
+
+# --- fonts you use on macOS ---
+ttf-martian-mono-nerd
+otf-monaspace-nerd
+ttf-iosevkaterm-nerd
+ttf-firacode-nerd
+ttf-zed-mono-nerd

@@ -1,0 +1,4 @@
+# name<TAB>url<TAB>icon-url
+# Omarchy already ships WhatsApp, Spotify and Zoom web apps.
+# Add your own, one per line, with real TAB separators. Example:
+# Databricks	https://accounts.azuredatabricks.net/	https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/databricks.png

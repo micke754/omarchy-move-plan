@@ -1,0 +1,193 @@
+# Runsheet: Omarchy on the MacBook Air
+
+Follow top to bottom. Tick boxes as you go. Details live in `PLAN.md`.
+
+**Keys before keyd is set up (Recovery, first boot, disk unlock, the first commands):**
+the built-in keyboard is plain **QWERTY**. Type passwords and commands by
+**reading the letters on the keycaps**, or plug in the **Dygma Raise** and type
+normally. This includes your macOS password in Recovery.
+
+---
+
+## Part A: Before you start (5 min)
+
+- [ ] Plan repo public on GitHub (`micke754/omarchy-move-plan`)
+- [ ] In `micke754/dotfiles` on **main**, fix tmux's shell (the Nix path won't exist):
+  `tmux/.config/tmux/tmux.conf`, line 5:
+  ```
+  set -g default-shell /usr/bin/nu
+  ```
+  Commit and push.
+- [ ] Copy off the Mac (USB stick / cloud): `~/.ssh`, `~/.gnupg`,
+  `~/.password-store`, `~/.azure`, `~/.databrickscfg`, plus any files not in git
+  (`~/Work-Scripts`, `~/Bash-Scripts`, `~/Documents`, `~/Training`, `~/Software`)
+- [ ] Charger plugged in; Dygma Raise nearby
+
+---
+
+## Part B: Rehearsal in a VM (1–2 h, mostly waiting)
+
+The VM runs on the Mac, so **Karabiner already gives you Colemak-DH there**.
+keyd isn't needed in the VM; the bootstrap skips it and says so.
+
+### B1. Install Try Omarchy
+- [ ] Download the latest `.dmg` from https://github.com/omacom/try-omarchy/releases
+- [ ] Drag **Try Omarchy** to Applications, open it
+- [ ] Optional: grant **Accessibility** (lets Cmd+Space reach Omarchy)
+- [ ] **Launch Omarchy** (downloads ~3 GB; needs ~15 GB free; the VM gets 4 GB RAM)
+
+### B2. First boot of the VM
+- [ ] Keyboard: **English (US)**
+- [ ] Time zone, username, password (any; it's a throwaway VM)
+- [ ] Wait for the desktop
+
+### B3. Get the plan repo and run the bootstrap
+Open a terminal with **Super+Return** (Cmd+Return), then:
+```
+git clone https://github.com/micke754/omarchy-move-plan ~/omarchy-move-plan
+bash ~/omarchy-move-plan/omarchy/bootstrap.sh
+```
+- [ ] Enter your password when asked
+- [ ] Expect a warning: "Couldn't find the built-in Apple keyboard". Fine in the VM.
+- [ ] Wait. mise compiles a few tools from source (can take 20–40 min)
+- [ ] It ends with "Done" and a follow-up list
+
+### B4. Check it worked
+```
+hyprctl configerrors
+mise ls --missing
+bash ~/omarchy-move-plan/omarchy/pkg-drift.sh
+```
+- [ ] `configerrors` prints no errors
+- [ ] `mise ls --missing` prints nothing
+- [ ] **Super+Shift+S**: drag a region; paste it into Brave or Obsidian
+- [ ] **Right Option + a** → ā (try ē ī ō ū and Shift for capitals)
+- [ ] Super+C / Super+V copy and paste in Ghostty and Brave
+- [ ] Ctrl+←/→ jump by word in a text field
+- [ ] Run the bootstrap **a second time**: it should finish cleanly with nothing new to do
+
+### B5. If something failed
+- On the Mac: fix the file in `~/Documents/omarchy-move-plan`, then commit and push
+- In the VM:
+  ```
+  git -C ~/omarchy-move-plan pull
+  bash ~/omarchy-move-plan/omarchy/bootstrap.sh
+  ```
+- Repeat until B4 is all ticked
+
+### B6. Clean up
+- [ ] In the VM: **Setup → Try Omarchy Settings → Shut Down → Manage VMs → delete**
+- [ ] **Empty the Mac's Trash** (the VM disk goes there)
+- Note: the VM runs Omarchy's *edge* channel and the real install runs *stable*,
+  so a few package versions will differ.
+
+---
+
+## Part C: Real install (about 1 h)
+
+### C1. Installer (in macOS)
+- [ ] Plugged in, lid open, other apps closed
+- [ ] In Terminal:
+  ```
+  brew install omacom/mac/omarchy
+  ```
+  (A Homebrew "postflight" deprecation warning is expected.)
+- [ ] The app opens and checks the Mac (MacBook Air M1 = supported)
+- [ ] **Plan screen:** set the Omarchy size to **180** GB; channel **Stable** (default)
+- [ ] Leave disk encryption **on**
+- [ ] Tick "I have a current backup and approve the disk layout/resize above"
+- [ ] **Install** → enter your macOS admin name + password → allow the helper if macOS asks
+- [ ] Wait for "first stage done". **Don't force-quit during "Preparing disk space"**,
+  even if it looks stuck.
+
+### C2. Finish setup in Recovery (QWERTY! no Karabiner here)
+- [ ] Shut down the Mac
+- [ ] **Hold the power button** until "Loading startup options" appears
+- [ ] Choose **Omarchy** → **Continue**
+- [ ] Enter your **macOS password by reading the keycaps**, or use the Raise
+- [ ] Create the **recovery account**: username + password.
+  **Write both down** and type them by keycaps.
+- [ ] "Installation complete!" → **Restart**
+
+### C3. Omarchy first boot (QWERTY)
+If the Mac boots into macOS, shut down and hold power → choose Omarchy.
+- [ ] Language: English
+- [ ] Keyboard: **English (US)**. **Not** "Colemak" (it's not DH).
+- [ ] Time zone: yours
+- [ ] Username: your usual one
+- [ ] Password: type by keycaps or on the Raise. This is **also the disk password,
+  with no recovery key**.
+- [ ] Wait for the desktop
+
+---
+
+## Part D: First login (1–2 h, mostly waiting)
+
+### D1. Network
+- [ ] **Super+Ctrl+N** → join Wi-Fi
+
+### D2. Bootstrap (type the commands by keycaps, or on the Raise)
+**Super+Return** (Cmd+Return) opens a terminal:
+```
+git clone https://github.com/micke754/omarchy-move-plan ~/omarchy-move-plan
+bash ~/omarchy-move-plan/omarchy/bootstrap.sh
+```
+- [ ] Enter your password (still QWERTY at this point)
+- [ ] After the **Keyboard** step finishes, the built-in keyboard is
+  **Colemak-DH + Caps=Ctrl + SpaceFN**. Type normally from here on.
+- [ ] **Panic exit** if keys go wrong: press **Backspace + Escape + Enter** together
+  (stops keyd)
+- [ ] Wait for "Done"
+
+### D3. Keyboard checks
+- [ ] `sudo keyd monitor`: the built-in keyboard shows `05ac:…`, and the Raise is **not** remapped (Ctrl+C to exit)
+- [ ] Type a sentence in Ghostty, Brave, Files and Obsidian
+- [ ] SpaceFN: numbers, F-keys, arrows, Home/End, PgUp/PgDn, Esc, Enter, `\`
+- [ ] Caps = Ctrl (Ctrl+C interrupts in Ghostty; Ctrl+←/→ jumps by word)
+- [ ] Right Option + vowel → macrons; Shift+Right Option = compose key
+- [ ] Super+Shift+S screenshot works
+- [ ] Lock (**Super+Ctrl+L**) and unlock with your password
+- [ ] Close the lid → open it: still Colemak-DH
+- [ ] **Reboot.** The disk-unlock screen is **QWERTY** (keyd isn't running yet);
+  type by keycaps or on the Raise
+
+### D4. Accounts and personal files
+```
+gh auth login
+gh auth setup-git
+omarchy-install-service-tailscale
+az login
+databricks auth login
+```
+`gh auth login` answers: **GitHub.com → HTTPS → Yes → Login with a web browser**.
+Copy the code, press Enter, and paste it in the browser that opens.
+- [ ] Restore `~/.ssh`, then `chmod 700 ~/.ssh && chmod 600 ~/.ssh/id_*`
+- [ ] `gpg --import` your keys; restore `~/.password-store`
+- [ ] Re-install your own uv tools (databricks-repl, pykatas, …) with `uv tool install`
+
+### D5. Dotfile tweaks (commit to dotfiles `main` afterwards)
+- [ ] Ghostty: add `config-file = ?linux.conf` to your Ghostty config
+- [ ] nushell: put mise's tools on PATH:
+  ```nu
+  $env.PATH = ($env.PATH | prepend ($env.HOME | path join ".local/share/mise/shims"))
+  ```
+- [ ] WezTerm: use Ctrl+= / Ctrl+- for font size (Omarchy's Super+= / Super+- resize windows)
+
+### D6. Later, whenever
+- [ ] Steam: `omarchy-install-gaming-steam` (a few GB, then your games)
+- [ ] Updates: **Super+Space → Update**, or run `omarchy update`
+- [ ] Check what's drifted from your lists: `bash ~/omarchy-move-plan/omarchy/pkg-drift.sh`
+
+---
+
+## If something goes wrong
+
+| Problem | Do this |
+|---|---|
+| Keys behave wrong | **Backspace+Escape+Enter** stops keyd. To turn it off: `sudo systemctl disable --now keyd` |
+| Hyprland shows config errors | Run `hyprctl configerrors`. Restore the `~/.config/hypr/*.bak.*` copy or delete the bad line, then `hyprctl reload` |
+| An update broke something | **Super+Space → System → Snapshots**, pick the one from before the update (it reboots into it); keep it with *Restore This Snapshot* |
+| Need macOS | Shut down → **hold power** → choose macOS |
+| Installer fails while resizing | **Don't retry.** Post `diskutil list internal` + `diskutil apfs list` in omarchy-mac-installer issue #199 |
+| Remove Omarchy completely | Open the Omarchy Installer app in macOS → **Installation → Remove Omarchy…** |
+| Stuck | Omarchy Discord: https://discord.gg/tXFUdasqhY |
