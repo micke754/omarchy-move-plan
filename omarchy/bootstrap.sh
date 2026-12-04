@@ -21,6 +21,7 @@
 #   MISE      pinned dev tools (mise/config.toml + mise.lock)
 #   DOTFILES  stow your dotfiles over Omarchy's defaults (backs up what it replaces)
 #   HYPR      input.lua (touchpad) + bindings.lua (stock Omarchy keys + Super+Shift+S screenshot)
+#   BASH      vi keybindings in bash (a marked block appended to ~/.bashrc)
 
 set -euo pipefail
 
@@ -278,6 +279,35 @@ if ! skip HYPR; then
     if [[ -n $errors && $errors != *"no errors"* ]]; then
       warn "Hyprland config errors:"; echo "$errors"
     fi
+  fi
+fi
+
+# --- BASH ------------------------------------------------------------------------
+# Vi mode for bash. Omarchy's ~/.bashrc is yours to edit; its defaults live in
+# $OMARCHY_PATH/default/bash/rc. The block goes at the end so it runs after
+# those defaults, and the marker keeps re-runs from adding it twice.
+if ! skip BASH; then
+  log "bash: vi keybindings"
+  if ! grep -q '>>> vi mode (bootstrap.sh)' "$HOME/.bashrc" 2>/dev/null; then
+    cat >>"$HOME/.bashrc" <<'EOF'
+
+# >>> vi mode (bootstrap.sh) >>>
+set -o vi
+# Omarchy binds its readline tweaks (arrow-key history search, Tab cycling)
+# in emacs mode only; apply them to the vi keymaps too.
+bind -m vi-insert -f "$OMARCHY_PATH/default/bash/inputrc"
+bind -m vi-command -f "$OMARCHY_PATH/default/bash/inputrc"
+# Esc switches to normal mode without the default half-second lag.
+bind 'set keyseq-timeout 50'
+# Cursor shows the mode: bar = insert, block = normal.
+bind 'set show-mode-in-prompt on'
+bind 'set vi-ins-mode-string \1\e[6 q\2'
+bind 'set vi-cmd-mode-string \1\e[2 q\2'
+# <<< vi mode (bootstrap.sh) <<<
+EOF
+    echo "Added vi mode to ~/.bashrc (open a new terminal to use it)."
+  else
+    echo "Already in ~/.bashrc."
   fi
 fi
 

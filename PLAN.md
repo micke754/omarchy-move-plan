@@ -351,6 +351,7 @@ Run once after first login (safe to re-run, and each step can be skipped with
 | MISE | `rustup default stable`, installs `config.toml` + `mise.lock`, runs `mise install` |
 | DOTFILES | `stow` your cross-platform dotfiles (backs up Omarchy's copies), installs Ghostty `linux.conf` |
 | HYPR | Installs `input.lua` (touchpad) and `bindings.lua` (Super+Shift+S), reloads and prints any config errors |
+| BASH | Appends a marked vi-mode block to `~/.bashrc`: `set -o vi`, Omarchy's arrow-key history search + Tab cycling kept in vi mode, no Esc lag, bar/block cursor shows insert/normal |
 
 Step-by-step commands are in **`RUNSHEET.md`**: clone the (public) plan repo to
 `~/omarchy-move-plan` and run `bash ~/omarchy-move-plan/omarchy/bootstrap.sh`. Your public dotfiles repo

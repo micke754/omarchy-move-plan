@@ -71,6 +71,7 @@ bash ~/omarchy-move-plan/omarchy/pkg-drift.sh
 - [ ] Super+C / Super+V copy and paste in Ghostty and Zen
 - [ ] DRM: log out and back in, then play something DRM-protected (e.g. a Spotify web-player track) in **Zen**; Chrome should work regardless
 - [ ] Ctrl+←/→ jump by word in a text field
+- [ ] New bash terminal: Esc → block cursor (normal mode), `i` → bar cursor; ↑ still searches history by what you've typed
 - [ ] Run the bootstrap **a second time**: it should finish cleanly with nothing new to do
 
 ### B5. If something failed
