@@ -77,7 +77,6 @@ sqlfluff
 mermaid-cli
 ruff
 pyright
-ty
 tree-sitter-cli
 
 # --- media / apps ---

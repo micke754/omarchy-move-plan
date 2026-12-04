@@ -114,8 +114,17 @@ fi
 # --- PACKAGES -----------------------------------------------------------------
 if ! skip PACKAGES; then
   log "Pacman packages"
-  # shellcheck disable=SC2046
-  omarchy-pkg-add $(list "$HERE/packages/pacman.txt")
+  # Skip (and report) anything the repos no longer carry, so one missing
+  # package doesn't abort the whole transaction.
+  pkgs=()
+  while read -r pkg; do
+    if pacman -Si -- "$pkg" &>/dev/null; then
+      pkgs+=("$pkg")
+    else
+      warn "not in the repos, skipped: $pkg (move it to mise/config.toml or aur.txt)"
+    fi
+  done < <(list "$HERE/packages/pacman.txt")
+  omarchy-pkg-add "${pkgs[@]}"
 
   log "AUR packages (failures are reported, not fatal)"
   while read -r pkg; do

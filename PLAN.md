@@ -29,8 +29,8 @@ and keyd. The files in `omarchy/` are drafts that follow this plan.
 5. **Software:** everything you use on this Mac has an aarch64 Linux source
    **except** Bazecor (not needed), SoundSource, the Spotify/Zoom desktop apps
    (web apps instead) and git-credential-manager (use `gh`). Three text files:
-   - `packages/pacman.txt` (67 packages; all exist for aarch64, no file conflicts)
-   - `mise/config.toml` (35 **exact-pinned** dev tools, with a checksummed
+   - `packages/pacman.txt` (66 packages; all exist for aarch64 on stable **and** edge, no file conflicts)
+   - `mise/config.toml` (36 **exact-pinned** dev tools, with a checksummed
      `mise.lock`; all resolve for linux-arm64)
    - `packages/aur.txt` (3 packages)
 6. **Versions:** Omarchy's *stable* channel uses a **frozen snapshot** of
@@ -251,12 +251,12 @@ installed by hand, list entries not installed, missing or outdated mise tools.
 Everything you have installed via Homebrew, your three Nix flakes, `cargo
 install`, `uv tool` and `/Applications` was checked:
 
-**pacman (67 packages, all present for aarch64):** keyd, stow, ghostty, wezterm,
+**pacman (66 packages, present on both the stable and edge repos):** keyd, stow, ghostty, wezterm,
 alacritty, helix, emacs-wayland, zed, VS Code, nushell, fish, zellij, yazi,
 delta, gitui, gh, gitleaks, mosh, pass, azure-cli, opencode, codex, gemini-cli,
 dust, lsd, tokei, entr, fx, glow, presenterm, duckdb, ttyper, typst, typstyle,
 uutils-coreutils, rustup, lua/yaml/markdown-oxide/taplo/ccls/clang LSPs, stylua,
-vale, sqlfluff, mermaid-cli, ruff, pyright, ty, tree-sitter-cli, ncspot,
+vale, sqlfluff, mermaid-cli, ruff, pyright, tree-sitter-cli, ncspot,
 spotify-player, calibre, moonlight-qt, wiremix, easyeffects, Brave, Zen, and your
 Nerd Fonts. Omarchy itself already installs bat, eza, fd, fzf, ripgrep, zoxide,
 lazygit, gum, tmux, neovim, starship, fastfetch, tldr, uv, Docker, Obsidian and
@@ -267,7 +267,7 @@ Omarchy's `tldr` both own `/usr/bin/tldr`, which would abort pacman.)
 **Gaps in Arch Linux ARM's repos** (x86 Arch has them, ARM doesn't): deno,
 pandoc, tinymist, harper, rust-analyzer, ghc/racket and more. All of these are
 in **`mise/config.toml`** instead, pinned. `mise lock --platform linux-arm64`
-(run from this Mac) resolved **all 35**:
+(run from this Mac) resolved **all 36**:
 
 - 21 prebuilt linux-arm64 downloads with checksums: node 22.23.3, go 1.27.2,
   bun, deno, pandoc, carapace, tinymist, harper-ls, ghcup, quarto, PowerShell,
@@ -276,7 +276,12 @@ in **`mise/config.toml`** instead, pinned. `mise lock --platform linux-arm64`
 - source builds: cargo (wiki-tui, speedtest-rs, bk, porsmo,
   simple-completion-language-server), go (sqls, gopls), npm (prettierd,
   ansible-language-server, basedpyright), PyPI via uv (sqlfmt, gitingest,
-  gcalcli, ocrmypdf)
+  gcalcli, ocrmypdf, ty)
+
+`ty` moved from pacman to mise after Arch Linux ARM dropped it from its live
+repos; the Try Omarchy rehearsal (edge channel) caught it. The bootstrap now
+skips and reports any listed package the repos no longer carry, instead of
+aborting.
 
 **AUR (3):** sc-im, gtypist, mprocs (their PKGBUILDs list aarch64).
 
