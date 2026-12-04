@@ -42,8 +42,15 @@ keyd isn't needed in the VM; the bootstrap skips it and says so.
 - [ ] Wait for the desktop
 
 ### B3. Get the plan repo and run the bootstrap
-Open a terminal with **Super+Return** (Cmd+Return). Update first: old package
-lists cause 404 download errors.
+Open a terminal with **Super+Return** (Cmd+Return). Switch the VM to the
+**stable** channel. The real install uses stable, and edge currently fails
+`omarchy update` with a `linux-omarchy-dtbs` file conflict.
+```
+omarchy channel set stable
+omarchy channel current
+```
+That should print `stable`. Reboot if it asks. Then update (old package lists
+cause 404 download errors):
 ```
 omarchy update
 ```
@@ -86,8 +93,9 @@ bash ~/omarchy-move-plan/omarchy/pkg-drift.sh
 ### B6. Clean up
 - [ ] In the VM: **Setup → Try Omarchy Settings → Shut Down → Manage VMs → delete**
 - [ ] **Empty the Mac's Trash** (the VM disk goes there)
-- Note: the VM runs Omarchy's *edge* channel and the real install runs *stable*,
-  so a few package versions will differ.
+- Note: Try Omarchy starts on *edge*; B3 switches it to *stable* to match the
+  real install. It still uses the generic ARM package set and its own kernel,
+  not the Mac ones.
 
 ---
 
