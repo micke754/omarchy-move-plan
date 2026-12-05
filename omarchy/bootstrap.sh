@@ -18,7 +18,7 @@
 #   PACKAGES  pacman + AUR lists (packages/*.txt)
 #   APPS      Zen (default browser, + DRM), Ghostty; Steam only with INSTALL_STEAM=1
 #   WEBAPPS   extra web apps from packages/webapps.tsv
-#   MISE      pinned dev tools (mise/config.toml + mise.lock)
+#   MISE      pinned dev tools (mise/config.toml + mise.lock + mise/locks/)
 #   DOTFILES  stow your dotfiles over Omarchy's defaults (backs up what it replaces)
 #   HYPR      input.lua (touchpad) + bindings.lua (stock Omarchy keys + Super+Shift+S screenshot)
 #   BASH      vi keybindings in bash (a marked block appended to ~/.bashrc)
@@ -265,6 +265,12 @@ if ! skip MISE; then
   fi
   put "$HERE/mise/config.toml" "$HOME/.config/mise/config.toml"
   [[ -f $HERE/mise/mise.lock ]] && put "$HERE/mise/mise.lock" "$HOME/.config/mise/mise.lock"
+  # Per-package lock files for npm/pipx tools; mise refuses to install them without these.
+  if [[ -d $HERE/mise/locks ]]; then
+    while IFS= read -r -d '' f; do
+      put "$f" "$HOME/.config/mise/locks/${f#"$HERE/mise/locks/"}"
+    done < <(find "$HERE/mise/locks" -type f -print0)
+  fi
   mise trust "$HOME/.config/mise/config.toml" >/dev/null 2>&1 || true
   # Prebuilt tools first (fast); source builds can take a while on 8 GB.
   mise install --jobs 2 || warn "some mise tools failed: run 'mise install' again to see which"
