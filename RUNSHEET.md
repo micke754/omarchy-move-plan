@@ -197,6 +197,21 @@ Copy the code, press Enter, and paste it in the browser that opens.
 - [x] The stowed Nushell config puts mise's tools on PATH.
 - [ ] WezTerm: use Ctrl+= / Ctrl+- for font size (Omarchy's Super+= / Super+- resize windows)
 
+### Desk and battery idle behavior
+
+Bootstrap's `POWER` step installs `omarchy-idle-power.timer` as a user timer.
+The screensaver still starts after 2½ minutes of inactivity. The lock starts
+at **15 minutes total on AC** and **5 minutes total on battery**. This doesn't
+change suspend, lid behavior, power profiles, or charge limits. The timer checks
+about every 15 seconds; an idle countdown already in progress keeps its old
+limit until the next idle cycle.
+
+After reinstall, plug in and unplug, waiting up to 20 seconds after each change.
+Check `omarchy debug idle` for `lock: 900` on AC and `lock: 300` on battery.
+To opt out on reinstall, use `SKIP_POWER=1`. On an installed system, disable
+it with `systemctl --user disable --now omarchy-idle-power.timer` and reset
+`idle.lock` to `300` in `~/.config/omarchy/shell.json` if needed.
+
 ### D6. Later, whenever
 - [ ] Optional apps (extra fonts, Zed, VS Code, Emacs, WezTerm, Alacritty, calibre, …):
   `bash ~/omarchy-move-plan/omarchy/bootstrap.sh later` (~1.7 GB), or one at a time with `omarchy pkg add <name>`

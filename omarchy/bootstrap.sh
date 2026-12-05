@@ -21,6 +21,7 @@
 #   MISE      pinned dev tools (mise/config.toml + mise.lock + mise/locks/)
 #   DOTFILES  stow your dotfiles over Omarchy's defaults (backs up what it replaces)
 #   HYPR      input.lua (touchpad) + bindings.lua (stock Omarchy keys + Super+Shift+S screenshot)
+#   POWER     15-minute idle lock on AC, 5-minute lock on battery
 #   BASH      vi keybindings in bash (a marked block appended to ~/.bashrc)
 
 set -euo pipefail
@@ -314,6 +315,20 @@ if ! skip HYPR; then
     if [[ -n $errors && $errors != *"no errors"* ]]; then
       warn "Hyprland config errors:"; echo "$errors"
     fi
+  fi
+fi
+
+# --- POWER -----------------------------------------------------------------------
+if ! skip POWER; then
+  log "Power: restore AC/battery idle lock timing"
+  put "$HERE/power/sync-idle-lock.sh" "$HOME/.local/lib/omarchy-move-plan/sync-idle-lock.sh"
+  for unit in omarchy-idle-power.service omarchy-idle-power.timer; do
+    put "$HERE/power/$unit" "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/$unit"
+  done
+  systemctl --user daemon-reload
+  systemctl --user enable omarchy-idle-power.timer
+  if systemctl --user is-active --quiet graphical-session.target; then
+    systemctl --user start omarchy-idle-power.timer omarchy-idle-power.service
   fi
 fi
 

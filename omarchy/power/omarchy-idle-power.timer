@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for AC/battery changes for Omarchy's lock timeout
+PartOf=graphical-session.target
+
+[Timer]
+OnActiveSec=1s
+OnUnitActiveSec=15s
+AccuracySec=2s
+
+[Install]
+WantedBy=graphical-session.target

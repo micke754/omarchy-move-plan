@@ -1,0 +1,6 @@
+[Unit]
+Description=Set Omarchy's lock timeout for the current power source
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash %h/.local/lib/omarchy-move-plan/sync-idle-lock.sh
