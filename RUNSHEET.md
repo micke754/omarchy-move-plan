@@ -204,6 +204,20 @@ Copy the code, press Enter, and paste it in the browser that opens.
 
 ---
 
+## Backlog (as of 2026-12-05)
+
+Done on the real machine: install, bootstrap, keyboard + trackpad, monitor
+(PLAN.md §1.1), Nushell + Ghostty, mise tools, gh login, screenshot and Zen DRM checks.
+
+- [ ] Tailscale: `omarchy-install-service-tailscale` (asks for your password, then a browser login)
+- [ ] Restore `~/.ssh` (`chmod 700 ~/.ssh && chmod 600 ~/.ssh/id_*`), GPG keys, `~/.password-store`, `~/.azure`, `~/.databrickscfg`
+- [ ] `az login`, `databricks auth login`
+- [ ] Re-install your own uv tools (databricks-repl, pykatas, …)
+- [ ] Reboot test (disk-unlock screen is QWERTY)
+- [ ] Optional: `bootstrap.sh later`, Steam, WezTerm Ctrl+=/- keys
+
+---
+
 ## If something goes wrong
 
 | Problem | Do this |
