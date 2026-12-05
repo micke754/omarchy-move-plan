@@ -194,6 +194,10 @@ Copy the code, press Enter, and paste it in the browser that opens.
   `n` / `p` for next / previous tab, or `x` to close the focused pane.
   Ghostty handles these before tmux. With close confirmation disabled, `x`
   closes the pane immediately, including any program running there.
+  The same file slows trackpad scroll (`precision:0.45`) while preserving mouse
+  wheel speed (`discrete:0.95`). After reinstall, try a few short two-finger
+  strokes in a tmux pane and compare with the mouse. Reload Ghostty with
+  `Ctrl+Shift+,` after making adjustments.
 - [x] The stowed Nushell config puts mise's tools on PATH.
 - [ ] WezTerm: use Ctrl+= / Ctrl+- for font size (Omarchy's Super+= / Super+- resize windows)
 
