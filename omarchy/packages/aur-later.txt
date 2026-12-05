@@ -4,6 +4,7 @@ sc-im
 gtypist
 mprocs
 
-# Experimental: DisplayLink (evdi must build against linux-aurora-headers).
+# Not needed: the monitor runs straight off USB-C instead (PLAN.md §1.1).
+# DisplayLink (evdi must build against linux-aurora-headers; 1.15.1 did on 7.3).
 # evdi-dkms
 # displaylink

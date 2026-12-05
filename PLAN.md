@@ -60,6 +60,30 @@ camera, battery/lid, an external display over USB-C, Steam (through FEX).
 Caveats: wake only by opening the lid or pressing power; no Print Screen key;
 partial hardware video decode; no Touch ID.
 
+### 1.1 Desk setup: Dell D6000 dock + ViewSonic XG270QC (tested 2026-12-05)
+
+**Use:** power and peripherals through the **D6000** on one USB-C port, and a
+**USB-C → HDMI cable straight to the monitor** on the other port. That gives
+**2560x1440 at 144 Hz**, and Omarchy remembers the mode for this monitor
+(`~/.local/state/omarchy/monitors/settings`).
+
+Why not run the monitor through the dock:
+
+- The dock's **DisplayPort** outputs are driven by a **DisplayLink** chip
+  (USB graphics; `17e9:6006` in the logs). They stay dark without the
+  proprietary `evdi-dkms` + `displaylink` driver, and Omarchy doesn't ship it.
+  evdi 1.15.1 did compile against `linux-aurora` 7.3 in a test build, but it
+  isn't installed. DisplayLink on Asahi usually tops out at 60 Hz, adds lag above
+  1080p, and has been reported to break hardware acceleration.
+- The dock's **HDMI** output uses USB-C DP alt mode (native GPU, no driver) and
+  works, but only up to **1440p at 60 Hz** or 1080p at 120 Hz. The limit
+  is about 300 MHz of pixel rate (Dell rates this port at 4K at 30 Hz), most
+  likely an HDMI 1.4-class converter inside the dock. 1440p at 120 Hz needs
+  about 500 MHz, so no setting can unlock it.
+- Harmless log noise: on each connect, the first `dcp_dptx_connect: failed to
+  assert AP HPD: -110` times out, then the retry brings the display up.
+- The M1 Air has only two USB-C ports, so this setup uses both.
+
 ---
 
 ## 2. Install flow and the keyboard traps
@@ -97,8 +121,10 @@ keyboard, and the "Māori" input source adds Option-macrons on top of US.
   virtual keyboard. Hyprland, the lock screen, the login screen, text consoles,
   fcitx5 and games all see the remapped keys, so there's no per-app layout
   fiddling as on Asahi.
-  `[ids]` matches only the Apple internal keyboard (`k:05ac:…`, which bootstrap
-  detects). Panic exit: **Backspace+Escape+Enter**.
+  `[ids]` matches only the Apple internal keyboard. Bootstrap computes keyd's
+  **full** id for it (`05ac:0281:<hash>`). The short `k:05ac:0281` form also
+  grabs the trackpad, which shares that vendor:product, and kills the pointer.
+  Panic exit: **Backspace+Escape+Enter**.
 - **`nz(mao)`** (xkeyboard-config) is US Latin plus
   `RAlt + a e i o u → ā ē ī ō ū` (with Shift for capitals), and
   **Shift+Right Option = Compose** for Omarchy's emoji/text shortcuts (Caps is
@@ -317,7 +343,7 @@ list aarch64; each compiles from source).
 | ical-buddy | Skipped for now (gcalcli failed in the VM; `mise use -g pipx:gcalcli@4.5.1` to retry) |
 | git-credential-manager | x86-only. Use `gh auth setup-git` |
 | Bazecor | No Linux arm64 build. Not needed (keymap lives in the Raise). |
-| DisplayLink | Experimental AUR (`evdi-dkms` + `displaylink`), commented out |
+| DisplayLink | Not needed: the monitor runs straight off USB-C (§1.1). AUR `evdi-dkms` + `displaylink` stay commented out |
 | Citrix, Outlook, Teams | Not needed on Linux (your call) |
 | Dropped with Nix | `nil` (Nix LSP), Nix itself. `racket` was already commented out in your flake. `steel` could be `cargo:steel-interpreter` if you want it. |
 
@@ -412,7 +438,7 @@ Validation done so far, from this Mac:
 | 2 Install | Installer → Recovery → first boot | Logged in |
 | 3 Bootstrap | Omarchy | §3.5 + §4.3 pass on real hardware |
 | 4 Live in it | Omarchy | A week of daily use; add any bindings you miss to `bindings.lua` |
-| 5 Refine | Omarchy | Optional: keyd at disk unlock, DisplayLink, kanata |
+| 5 Refine | Omarchy | Optional: keyd at disk unlock, kanata |
 
 ## 10. Decisions
 

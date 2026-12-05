@@ -212,6 +212,8 @@ Copy the code, press Enter, and paste it in the browser that opens.
 | `omarchy update`: "conflicting files … exists in filesystem" | Check the file with `pacman -Qo <path>`. If no package owns it (a leftover), `sudo mv <path> /tmp/` and run `omarchy update` again. If a package owns it, ask in the Omarchy Discord. **Don't run the bootstrap until the update succeeds.** |
 | Bootstrap says "N package(s) are waiting to be upgraded" | The last `omarchy update` didn't finish. Fix that first, then re-run the bootstrap. |
 | Keys behave wrong | **Backspace+Escape+Enter** stops keyd. To turn it off: `sudo systemctl disable --now keyd` |
+| Trackpad dead, external mice fine | keyd has grabbed the trackpad. `journalctl -b -u keyd \| grep 'Apple SPI'` should show only the **Keyboard** as `match`. Put the keyboard's full id (`05ac:0281:<hash>` from that log) in `[ids]` of `/etc/keyd/default.conf`, then `sudo keyd reload` |
+| Monitor dark on the Dell D6000's DisplayPort ports | Those ports need DisplayLink. Plug the monitor straight into the Mac with USB-C → HDMI for 1440p at 144 Hz (the dock's HDMI port tops out at 1440p at 60 Hz). See PLAN.md §1.1 |
 | Hyprland shows config errors | Run `hyprctl configerrors`. Restore the `~/.config/hypr/*.bak.*` copy or delete the bad line, then `hyprctl reload` |
 | An update broke something | **Super+Space → System → Snapshots**, pick the one from before the update (it reboots into it); keep it with *Restore This Snapshot* |
 | Need macOS | Shut down → **hold power** → choose macOS |

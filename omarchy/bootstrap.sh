@@ -34,7 +34,7 @@ DOTFILES_BRANCH=${DOTFILES_BRANCH:-main}
 DOTFILES_DIR=${DOTFILES_DIR:-$HOME/Dotfiles}
 # Stow packages that are already cross-platform. Add ghostty once its config
 # includes linux.conf (see ghostty/linux.conf).
-STOW_PACKAGES=${STOW_PACKAGES:-"helix nushell zellij tmux starship harper"}
+STOW_PACKAGES=${STOW_PACKAGES:-"helix nushell zellij tmux starship harper mods"}
 
 log() { printf '\n\033[1;35m==> %s\033[0m\n' "$*"; }
 warn() { printf '\033[1;33m!!  %s\033[0m\n' "$*" >&2; }
@@ -290,6 +290,10 @@ if ! skip DOTFILES; then
   if [[ -d $backup ]]; then echo "Omarchy's replaced defaults are backed up in $backup"; fi
   if [[ -f $HERE/ghostty/linux.conf ]]; then
     put "$HERE/ghostty/linux.conf" "$HOME/.config/ghostty/linux.conf"
+    # Load it from Ghostty's main config (Nushell as the shell).
+    if [[ -f $HOME/.config/ghostty/config ]] && ! grep -q '^config-file = ?linux.conf' "$HOME/.config/ghostty/config"; then
+      printf '\n# Linux-only settings (Nushell as the shell), installed by bootstrap.sh\nconfig-file = ?linux.conf\n' >>"$HOME/.config/ghostty/config"
+    fi
   fi
 fi
 
@@ -342,8 +346,6 @@ cat <<'EOF'
   - omarchy-install-service-tailscale      (log in)
   - gh auth login && gh auth setup-git
   - restore ~/.ssh, ~/.gnupg, ~/.password-store, ~/.azure, ~/.databrickscfg
-  - Ghostty: add 'config-file = ?linux.conf' to your ghostty config
-  - nushell: put mise's shims on PATH (see PLAN.md §5.4)
 EOF
 
 exit
