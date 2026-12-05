@@ -8,3 +8,8 @@
 -- the shot is saved to ~/Pictures/Screenshots and copied to the clipboard.
 -- Replaces Omarchy's Google Maps web-app shortcut on this key.
 o.rebind("SUPER + SHIFT + S", "Screenshot", "omarchy-capture-screenshot")
+
+-- Windows-style workspace switching. Replaces grouped-window focus on these
+-- two chords; Super+Tab and Super+Shift+Tab still switch workspaces too.
+o.rebind("SUPER + CTRL + LEFT", "Previous workspace", hl.dsp.focus({ workspace = "m-1" }))
+o.rebind("SUPER + CTRL + RIGHT", "Next workspace", hl.dsp.focus({ workspace = "m+1" }))

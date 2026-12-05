@@ -188,11 +188,13 @@ Copy the code, press Enter, and paste it in the browser that opens.
 - [ ] Re-install your own uv tools (databricks-repl, pykatas, …) with `uv tool install`
 
 ### D5. Dotfile tweaks (commit to dotfiles `main` afterwards)
-- [ ] Ghostty: add `config-file = ?linux.conf` to your Ghostty config
-- [ ] nushell: put mise's tools on PATH:
-  ```nu
-  $env.PATH = ($env.PATH | prepend ($env.HOME | path join ".local/share/mise/shims"))
-  ```
+- [x] Bootstrap includes Ghostty's `linux.conf` (Nushell and tmux-style shortcuts).
+  Press `Ctrl+B`, release it, then press `c` for a new tab, `'` / `"` to split
+  right / down, an arrow to focus a split, `o` to cycle splits, `z` to zoom,
+  `n` / `p` for next / previous tab, or `x` to close the focused pane.
+  Ghostty handles these before tmux. With close confirmation disabled, `x`
+  closes the pane immediately, including any program running there.
+- [x] The stowed Nushell config puts mise's tools on PATH.
 - [ ] WezTerm: use Ctrl+= / Ctrl+- for font size (Omarchy's Super+= / Super+- resize windows)
 
 ### D6. Later, whenever
@@ -207,13 +209,18 @@ Copy the code, press Enter, and paste it in the browser that opens.
 ## Backlog (as of 2026-12-05)
 
 Done on the real machine: install, bootstrap, keyboard + trackpad, monitor
-(PLAN.md §1.1), Nushell + Ghostty, mise tools, gh login, screenshot and Zen DRM checks.
+(PLAN.md §1.1), Nushell + Ghostty, mise tools, gh login, screenshot and Zen DRM checks,
+and reboot through the QWERTY disk-unlock prompt.
+
+Bootstrap also restores Windows-style workspace switching (`Super+Ctrl+←/→`);
+`Super+Tab` and `Super+Shift+Tab` still work. After a fresh install, check the
+monitor's saved refresh rate and Superwhisper's input device separately; their
+per-device settings aren't restored by bootstrap.
 
 - [ ] Tailscale: `omarchy-install-service-tailscale` (asks for your password, then a browser login)
 - [ ] Restore `~/.ssh` (`chmod 700 ~/.ssh && chmod 600 ~/.ssh/id_*`), GPG keys, `~/.password-store`, `~/.azure`, `~/.databrickscfg`
 - [ ] `az login`, `databricks auth login`
 - [ ] Re-install your own uv tools (databricks-repl, pykatas, …)
-- [ ] Reboot test (disk-unlock screen is QWERTY)
 - [ ] Optional: `bootstrap.sh later`, Steam, WezTerm Ctrl+=/- keys
 
 ---
