@@ -147,18 +147,37 @@ if [[ ${1:-} == later ]]; then
 fi
 
 # --- KEYBOARD -----------------------------------------------------------------
-# Print keyd ids (k:vvvv:pppp) of Apple-made keyboards with a "kbd" handler.
+# Print full keyd ids (vvvv:pppp:hash) of Apple-made keyboards with a "kbd" handler.
+# The built-in keyboard and trackpad share vendor:product 05ac:0281, and keyd's
+# k: prefix still matches the trackpad, which breaks it. The hash is keyd's own
+# per-node id (djb2 over key count, ABS/REL masks and name; see generate_uid in
+# keyd's src/device.c), so it is computed here before keyd is installed.
 apple_keyboard_ids() {
-  awk '
-    /^I:/ { vendor = ""; product = ""
-            for (i = 1; i <= NF; i++) {
-              if ($i ~ /^Vendor=/)  vendor  = substr($i, 8)
-              if ($i ~ /^Product=/) product = substr($i, 9)
-            } }
-    /^N:/ { name = $0 }
-    /^H:/ { if (vendor == "05ac" && tolower(name) ~ /keyboard/ && $0 ~ /kbd/)
-              print "k:" vendor ":" product }
-  ' /proc/bus/input/devices | sort -u
+  python3 - <<'PY'
+import re
+for block in open("/proc/bus/input/devices").read().strip().split("\n\n"):
+    info, bits, name, handlers = {}, {}, "", ""
+    for line in block.splitlines():
+        if line.startswith("I:"):
+            info.update(f.split("=", 1) for f in line[3:].split())
+        elif line.startswith("N:"):
+            m = re.match(r'N: Name="(.*)"', line)
+            name = m.group(1) if m else ""
+        elif line.startswith("H:"):
+            handlers = line
+        elif line.startswith("B:"):
+            key, value = line[3:].split("=", 1)
+            bits[key] = value.split()
+    if info.get("Vendor") != "05ac" or "keyboard" not in name.lower() or "kbd" not in handlers.split():
+        continue
+    num_keys = sum(bin(int(w, 16)).count("1") for w in bits.get("KEY", ["0"]))
+    absmask = int(bits.get("ABS", ["0"])[-1], 16) & 0xFF
+    relmask = int(bits.get("REL", ["0"])[-1], 16) & 0xFF
+    h = 5183
+    for b in [(num_keys >> s) & 0xFF for s in (24, 16, 8, 0)] + [absmask, relmask] + list(name.encode()):
+        h = (h * 33 + b) & 0xFFFFFFFF
+    print(f"{info['Vendor']}:{info['Product']}:{h:08x}")
+PY
 }
 
 if ! skip KEYBOARD; then
