@@ -201,6 +201,18 @@ Copy the code, press Enter, and paste it in the browser that opens.
 - [x] The stowed Nushell config puts mise's tools on PATH.
 - [ ] WezTerm: use Ctrl+= / Ctrl+- for font size (Omarchy's Super+= / Super+- resize windows)
 
+### CPU and RAM on the top bar
+
+Bootstrap's `BAR` step installs `kmichaels.resources` and places it on the
+right of the top bar when run from the desktop session. It reads local CPU and
+available-memory counters every three seconds while visible. CPU needs two
+samples to show a percentage. Click the label to open `btop`.
+
+After reinstall, check that both percentages appear and clicking opens `btop`.
+If bootstrap ran outside the desktop session, place it after login with
+`omarchy bar put kmichaels.resources --section right`. To opt out on reinstall,
+use `SKIP_BAR=1`; to hide it now, run `omarchy plugin disable kmichaels.resources`.
+
 ### Desk and battery idle behavior
 
 Bootstrap's `POWER` step installs `omarchy-idle-power.timer` as a user timer.

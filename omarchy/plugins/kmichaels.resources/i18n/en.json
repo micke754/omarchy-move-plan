@@ -1,0 +1,5 @@
+{
+  "label": "CPU %1 · RAM %2",
+  "tooltip": "System usage · Click to open btop",
+  "percent": "%1%"
+}

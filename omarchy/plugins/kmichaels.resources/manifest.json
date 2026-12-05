@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "kmichaels.resources",
+  "name": "CPU and RAM",
+  "version": "1.0.0",
+  "author": "kmichaels",
+  "description": "Shows CPU and RAM usage and opens btop.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "CPU and RAM",
+    "description": "Compact system resource usage",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
