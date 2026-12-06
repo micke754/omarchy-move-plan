@@ -74,7 +74,7 @@ ruff
 pyright
 
 # --- media / apps ---
-ncspot
+# ncspot is installed by bootstrap's APPS step (pinned ARM64 OAuth build).
 wiremix
 
 # --- browsers ---

@@ -1,0 +1,25 @@
+# Repackage the upstream binary because Arch Linux ARM ships pre-OAuth ncspot.
+pkgname=ncspot
+pkgver=1.5.1
+pkgrel=1
+pkgdesc='Terminal Spotify client with browser authentication'
+arch=('aarch64')
+url='https://github.com/hrkfdn/ncspot'
+license=('BSD-2-Clause')
+depends=('glibc' 'gcc-libs' 'libpulse' 'openssl')
+options=('!strip' '!debug')
+source=("$url/releases/download/v$pkgver/ncspot-v$pkgver-linux-arm64.tar.gz"
+        "ncspot-$pkgver-LICENSE::https://raw.githubusercontent.com/hrkfdn/ncspot/v$pkgver/LICENSE"
+        "ncspot-$pkgver.desktop::https://raw.githubusercontent.com/hrkfdn/ncspot/v$pkgver/misc/ncspot.desktop"
+        "ncspot-$pkgver.svg::https://raw.githubusercontent.com/hrkfdn/ncspot/v$pkgver/images/logo.svg")
+sha256sums=('5ea93ebb4d7c3fcb0c32a9c62a43024aba10a5c581f2153cdb8042293e91576d'
+            '8f714d4457e3a3c9028a6c9c75f030c6dd4fe451b8eeeaa52d8cfe055dab723c'
+            '9b12436373220f1499586eff6c8152bc59bfbf347d666e3021666c84f55535d2'
+            '434d3daae2d9ca7d34b0f9a77eaef8949362de7a05e1c07d9fd1085ac70ad7c2')
+
+package() {
+  install -Dm755 ncspot "$pkgdir/usr/bin/ncspot"
+  install -Dm644 "ncspot-$pkgver-LICENSE" "$pkgdir/usr/share/licenses/ncspot/LICENSE"
+  install -Dm644 "ncspot-$pkgver.desktop" "$pkgdir/usr/share/applications/ncspot.desktop"
+  install -Dm644 "ncspot-$pkgver.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/ncspot.svg"
+}

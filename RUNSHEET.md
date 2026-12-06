@@ -247,6 +247,14 @@ To opt out on reinstall, use `SKIP_POWER=1`. On an installed system, disable
 it with `systemctl --user disable --now omarchy-idle-power.timer` and reset
 `idle.lock` to `300` in `~/.config/omarchy/shell.json` if needed.
 
+### Spotify in the terminal
+
+On ARM64, bootstrap's `APPS` step installs the pinned upstream ncspot release
+from `omarchy/packages/ncspot/PKGBUILD` instead of the pre-OAuth repo version.
+Run `ncspot --version` to check it. To sign in, run `ncspot` and follow its
+browser authorization prompts on this machine. Spotify Premium is required;
+verify login and playback yourself. Bootstrap doesn't handle credentials.
+
 ### D6. Later, whenever
 - [ ] Optional apps (extra fonts, Zed, VS Code, Emacs, WezTerm, Alacritty, calibre, …):
   `bash ~/omarchy-move-plan/omarchy/bootstrap.sh later` (~1.7 GB), or one at a time with `omarchy pkg add <name>`

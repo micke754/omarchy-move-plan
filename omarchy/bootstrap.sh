@@ -228,8 +228,32 @@ if ! skip PACKAGES; then
   fi
 fi
 
+# Build the pinned upstream ARM64 release rather than the pre-OAuth repo package.
+install_ncspot() (
+  local_recipe="$HERE/packages/ncspot/PKGBUILD"
+  minimum=$(awk -F= '$1 == "pkgver" {print $2; exit}' "$local_recipe")
+  installed=$(pacman -Q ncspot 2>/dev/null | awk '{print $2}' || true)
+  if [[ -n $installed ]] && (( $(vercmp "$installed" "$minimum") >= 0 )); then
+    return 0
+  fi
+  omarchy pkg add libpulse openssl
+  build_dir=$(mktemp -d)
+  trap 'rm -rf -- "$build_dir"' EXIT
+  cp -- "$local_recipe" "$build_dir/PKGBUILD"
+  cd "$build_dir"
+  makepkg --noconfirm
+  package=$(makepkg --packagelist)
+  sudo pacman -U --needed --noconfirm -- "$package"
+)
+
 # --- APPS ---------------------------------------------------------------------
 if ! skip APPS; then
+  if [[ $(uname -m) == aarch64 ]]; then
+    log "ncspot: browser OAuth support"
+    install_ncspot
+  else
+    omarchy pkg add ncspot
+  fi
   log "Omarchy installers"
   # Zen is the default browser. Chrome (shipped by Omarchy) stays for DRM and
   # runs Omarchy's web apps, which need a Chromium-based browser.

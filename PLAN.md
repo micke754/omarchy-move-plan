@@ -353,7 +353,7 @@ list aarch64; each compiles from source).
 | Amphetamine / Caffeine | Omarchy's idle toggle |
 | Zen, Brave | **Zen** is the default browser (day one), with DRM via the system Widevine (bootstrap adds the prefs + `MOZ_GMP_PATH`; test it). **Chrome** comes with Omarchy, bundles its own Widevine, and runs Omarchy's web apps (WhatsApp, Spotify, Zoom), which need a Chromium browser. Brave dropped (Chrome covers it). |
 | Ghostty, WezTerm, Alacritty, Zed, VS Code, Obsidian, LibreOffice, calibre, Moonlight | native aarch64 packages |
-| Spotify | Omarchy web app (default), or ncspot / spotify-player. No arm64 desktop client. |
+| Spotify | Web player, or ncspot. Bootstrap packages the pinned upstream ARM64 ncspot build for browser OAuth because the system repo ships the older password-based client. |
 | WhatsApp, Zoom | Omarchy web apps (default). No arm64 Zoom client. |
 | Steam | `omarchy-install-gaming-steam` (native Steam through FEX). Test your games and watch the 8 GB. |
 | SoundSource | wiremix (per-app volume) + easyeffects (EQ) |
