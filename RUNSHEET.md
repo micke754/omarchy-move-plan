@@ -213,6 +213,25 @@ If bootstrap ran outside the desktop session, place it after login with
 `omarchy bar put kmichaels.resources --section right`. To opt out on reinstall,
 use `SKIP_BAR=1`; to hide it now, run `omarchy plugin disable kmichaels.resources`.
 
+### Desk docking and black-screen recovery
+
+Use the direct USB-C → HDMI cable for the ViewSonic and the powered Dell D6000
+for peripherals and charging. **Display first, dock second:**
+
+1. Keep the lid open. Plug in the direct display cable and wait for the picture.
+2. Plug in the dock on the other Mac port. Give its peripherals about 10 seconds
+   to appear, then close the lid.
+3. If the monitor stays black with both connected, **unplug only the dock**.
+   Leave the display cable in place. Wait for the picture, then reconnect the
+   dock. If there is still no picture, reseat only the display cable with the
+   dock disconnected.
+
+Check `hyprctl monitors` for `2560x1440` at about `143.912 Hz`, and confirm the
+keyboard, mouse, and charging still work. The kernel clue is `waits for a free
+external display pipeline` (`journalctl -b -k --no-pager -g 'free external display pipeline'`).
+This is a manual plug-order workaround, not something bootstrap applies.
+See `PLAN.md` §1.1 for the diagnosis and the separate USB 2 speed limitation.
+
 ### Desk and battery idle behavior
 
 Bootstrap's `POWER` step installs `omarchy-idle-power.timer` as a user timer.
@@ -265,6 +284,7 @@ per-device settings aren't restored by bootstrap.
 | Bootstrap says "N package(s) are waiting to be upgraded" | The last `omarchy update` didn't finish. Fix that first, then re-run the bootstrap. |
 | Keys behave wrong | **Backspace+Escape+Enter** stops keyd. To turn it off: `sudo systemctl disable --now keyd` |
 | Trackpad dead, external mice fine | keyd has grabbed the trackpad. `journalctl -b -u keyd \| grep 'Apple SPI'` should show only the **Keyboard** as `match`. Put the keyboard's full id (`05ac:0281:<hash>` from that log) in `[ids]` of `/etc/keyd/default.conf`, then `sudo keyd reload` |
+| Direct USB-C → HDMI monitor stays black with the Dell D6000 connected | Unplug only the dock, wait for the picture, then reconnect the dock. See **Desk docking and black-screen recovery** above. |
 | Monitor dark on the Dell D6000's DisplayPort ports | Those ports need DisplayLink. Plug the monitor straight into the Mac with USB-C → HDMI for 1440p at 144 Hz (the dock's HDMI port tops out at 1440p at 60 Hz). See PLAN.md §1.1 |
 | Hyprland shows config errors | Run `hyprctl configerrors`. Restore the `~/.config/hypr/*.bak.*` copy or delete the bad line, then `hyprctl reload` |
 | An update broke something | **Super+Space → System → Snapshots**, pick the one from before the update (it reboots into it); keep it with *Restore This Snapshot* |

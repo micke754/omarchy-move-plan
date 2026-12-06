@@ -80,9 +80,26 @@ Why not run the monitor through the dock:
   is about 300 MHz of pixel rate (Dell rates this port at 4K at 30 Hz), most
   likely an HDMI 1.4-class converter inside the dock. 1440p at 120 Hz needs
   about 500 MHz, so no setting can unlock it.
-- Harmless log noise: on each connect, the first `dcp_dptx_connect: failed to
-  assert AP HPD: -110` times out, then the retry brings the display up.
+- The display driver sometimes logs `dcp_dptx_connect: failed to assert AP HPD:
+  -110` during hotplug, even when the display comes up shortly afterward. This
+  is distinct from the persistent black screen below.
 - The M1 Air has only two USB-C ports, so this setup uses both.
+
+**Plug order matters (verified 2026-12-06 on Aurora `7.3.0-7-1-ARCH`).**
+With the D6000 plugged in first and its video outputs unused, the direct
+adapter negotiated DisplayPort Alt Mode but the ViewSonic stayed black.
+The kernel said the display on `USB-C Left-back` was waiting for a free external
+pipeline; leaving both cables in place and waiting did not help. Unplugging
+only the dock restored 1440p at 144 Hz; reconnecting it afterward restored power
+and peripherals without knocking out the display. Clamshell then worked.
+
+Both USB-C partners reported Alt Mode active. The likely explanation is that
+the D6000 can claim the M1 Air's single native external display pipeline when
+connected first, even without a monitor plugged into the dock. Use **display
+first, dock second** (see `RUNSHEET.md` §Desk docking and black-screen recovery).
+No driver or DisplayLink changes were needed. The dock's upstream connection
+was **480 Mb/s (USB 2)** even with the display unplugged, so treat USB speed as
+a separate issue.
 
 ---
 
