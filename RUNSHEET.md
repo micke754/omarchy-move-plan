@@ -232,6 +232,19 @@ external display pipeline` (`journalctl -b -k --no-pager -g 'free external displ
 This is a manual plug-order workaround, not something bootstrap applies.
 See `PLAN.md` §1.1 for the diagnosis and the separate USB 2 speed limitation.
 
+### ViewSonic color output
+
+Bootstrap's `HYPR` step installs `omarchy/hypr/monitors.lua` and enables 10-bit
+output on `DP-2`. Omarchy's monitor panel still controls mode and scaling.
+This avoids Hyprland's wide-gamut warning with Asahi's EDID color management.
+The override names the port because the panel's port rule took precedence over
+a description-based rule during validation. If the connector changes, update
+the port in the repo source and live config.
+
+Verified `XRGB2101010` output at 2560×1440, 143.912 Hz and scale 1.6 with
+`hyprctl monitors -j`. After reconnecting or rebooting, check that format again
+and confirm the warning is absent and the picture looks correct.
+
 ### Desk and battery idle behavior
 
 Bootstrap's `POWER` step installs `omarchy-idle-power.timer` as a user timer.

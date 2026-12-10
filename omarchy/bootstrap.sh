@@ -331,9 +331,10 @@ fi
 
 # --- HYPR -----------------------------------------------------------------------
 if ! skip HYPR; then
-  log "Hyprland: input + keybinding overrides"
+  log "Hyprland: input, keybinding and monitor overrides"
   put "$HERE/hypr/input.lua" "$HOME/.config/hypr/input.lua"
   put "$HERE/hypr/bindings.lua" "$HOME/.config/hypr/bindings.lua"
+  put "$HERE/hypr/monitors.lua" "$HOME/.config/hypr/monitors.lua"
   if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then
     hyprctl reload >/dev/null
     errors=$(hyprctl configerrors 2>/dev/null || true)
