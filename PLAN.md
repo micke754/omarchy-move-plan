@@ -101,6 +101,13 @@ No driver or DisplayLink changes were needed. The dock's upstream connection
 was **480 Mb/s (USB 2)** even with the display unplugged, so treat USB speed as
 a separate issue.
 
+### 1.2 Sleep battery drain
+
+See [M1 Air sleep research](docs/m1-sleep.md) for the live firmware findings,
+upstream deep-sleep and hibernation work, and the decision about upgrades.
+Do not force deep sleep on the installed kernel or reinstall to change firmware.
+No sleep settings changed during the research.
+
 ---
 
 ## 2. Install flow and the keyboard traps
