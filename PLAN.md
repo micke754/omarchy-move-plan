@@ -32,7 +32,7 @@ and keyd. The files in `omarchy/` are drafts that follow this plan.
    - `packages/pacman.txt` (49 day-one packages) + `pacman-later.txt` (16
      optional, installed with `bootstrap.sh later`). The lists were checked
      against aarch64 repos during planning. Chawan was later installed from stable.
-   - `mise/config.toml` (31 **exact-pinned** dev tools, with a checksummed
+   - `mise/config.toml` (32 **exact-pinned** tools, with a checksummed
      `mise.lock`; all resolve for linux-arm64)
    - `packages/aur-later.txt` (3 optional; nothing on day one compiles from the AUR)
 6. **Versions:** Omarchy's *stable* channel uses a **frozen snapshot** of
@@ -332,7 +332,7 @@ Omarchy's `tldr` both own `/usr/bin/tldr`, which would abort pacman.)
 **Gaps in Arch Linux ARM's repos** (x86 Arch has them, ARM doesn't): deno,
 pandoc, tinymist, harper, rust-analyzer, ghc/racket and more. All of these are
 in **`mise/config.toml`** instead, pinned. `mise lock --platform linux-arm64`
-(run from this Mac) resolved **all 31**:
+(run from this Mac) resolved the original **31**:
 
 - 21 prebuilt linux-arm64 downloads with checksums: node 22.23.3, go 1.27.2,
   bun, deno, pandoc, carapace, tinymist, harper-ls, ghcup, quarto, PowerShell,
@@ -343,6 +343,9 @@ in **`mise/config.toml`** instead, pinned. `mise lock --platform linux-arm64`
   ansible-language-server, basedpyright), PyPI via uv (sqlfmt, gitingest,
   ocrmypdf, ty). gcalcli was dropped: it failed to install in the VM and isn't
   needed (add back with `mise use -g pipx:gcalcli@4.5.1`).
+
+Terminal-browser was later added through mise using the pinned upstream ARM64
+release. The AUR package was behind the upstream release when checked.
 
 `ty` moved from pacman to mise after Arch Linux ARM dropped it from its live
 repos; the Try Omarchy rehearsal (edge channel) caught it. The bootstrap now

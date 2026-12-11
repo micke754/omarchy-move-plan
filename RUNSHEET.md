@@ -266,6 +266,13 @@ Bootstrap's `PACKAGES` step installs Chawan. Run `cha https://example.com` to
 browse, or `cha --version` to check the installation after reinstalling. Zen
 remains the default browser.
 
+### Graphical browser in the terminal
+
+Bootstrap's `MISE` step installs the pinned ARM64 release of terminal-browser.
+In Ghostty, run `terminal-browser open https://example.com` and check that the
+page renders and accepts input. This is separate from the text browser Chawan.
+Update the mise pin and lockfile rather than running `terminal-browser upgrade`.
+
 ### Spotify in the terminal
 
 On ARM64, bootstrap's `APPS` step installs the pinned upstream ncspot release

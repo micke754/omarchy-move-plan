@@ -46,6 +46,7 @@ ghcup = "0.2.6.2"
 "github:nushell/nufmt" = "0.1.6"
 "github:bugzmanov/bookokrat" = "0.3.14"
 "github:facebook/pyrefly" = "1.5.2"
+"github:zenbu-labs/terminal-browser" = { version = "0.19.0", asset_pattern = "terminal-browser-linux-arm64.tar.gz", strip_components = 1, bin_path = "bin" }
 
 # --- built from source (needs rustup / go, both handled by bootstrap) -------
 # Only what Helix uses. Toys (wiki-tui, speedtest-rs, bk, porsmo) were dropped

@@ -267,6 +267,20 @@ checksum_source = "mise-versions"
 url = "https://github.com/tweag/topiary/releases/download/v0.8.0/topiary-cli-aarch64-unknown-linux-gnu.tar.xz"
 url_api = "https://api.github.com/repos/tweag/topiary/releases/assets/604089746"
 
+[[tools."github:zenbu-labs/terminal-browser"]]
+version = "0.19.0"
+backend = "github:zenbu-labs/terminal-browser"
+specifiers = ["0.19.0"]
+
+[tools."github:zenbu-labs/terminal-browser".options]
+asset_pattern = "terminal-browser-linux-arm64.tar.gz"
+
+[tools."github:zenbu-labs/terminal-browser"."platforms.linux-arm64"]
+checksum = "sha256:3788d15c0c80c9db25e0acc4532a7f250b0c692079a8c9aaa517c4bf2d2d644f"
+checksum_source = "mise-versions"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.19.0/terminal-browser-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/847856067"
+
 [[tools.go]]
 version = "1.27.2"
 backend = "core:go"
