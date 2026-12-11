@@ -21,7 +21,7 @@
 #   MISE      pinned dev tools (mise/config.toml + mise.lock + mise/locks/)
 #   DOTFILES  stow your dotfiles over Omarchy's defaults (backs up what it replaces)
 #   HYPR      input.lua (touchpad) + bindings.lua (stock Omarchy keys + Super+Shift+S screenshot)
-#   BAR       compact CPU/RAM widget (placed when Omarchy Shell is running)
+#   BAR       saved bar layout and compact CPU/RAM widget
 #   POWER     15-minute idle lock on AC, 5-minute lock on battery
 #   BASH      vi keybindings in bash (a marked block appended to ~/.bashrc)
 
@@ -346,16 +346,15 @@ fi
 
 # --- BAR -------------------------------------------------------------------------
 if ! skip BAR; then
-  log "Bar: install CPU and RAM widget"
+  log "Bar: restore layout and install CPU and RAM widget"
   plugin="$HERE/plugins/kmichaels.resources"
   plugin_dest="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/plugins/kmichaels.resources"
   for file in BarWidget.qml i18n/en.json manifest.json; do
     put "$plugin/$file" "$plugin_dest/$file"
   done
-  if ! omarchy-shell shell rescanPlugins >/dev/null 2>&1 ||
-     ! omarchy bar put kmichaels.resources --section right; then
-    warn "Widget installed but not placed. In the desktop session, run: omarchy bar put kmichaels.resources --section right"
-  fi
+  bash "$HERE/bar/restore.sh"
+  omarchy-shell shell rescanPlugins >/dev/null 2>&1 ||
+    warn "Shell not available to rescan plugins; the bar will load on login."
 fi
 
 # --- POWER -----------------------------------------------------------------------

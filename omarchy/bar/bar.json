@@ -1,0 +1,50 @@
+{
+  "background": "opaque",
+  "layout": {
+    "center": [],
+    "centerBegin": [
+      {
+        "format": "dddd HH:mm",
+        "formatAlt": "d MMMM 'W'ww yyyy",
+        "id": "omarchy.clock",
+        "verticalFormat": "HH\n—\nmm"
+      },
+      {"id": "omarchy.indicators"}
+    ],
+    "centerEnd": [
+      {
+        "id": "omarchy.elsewhen",
+        "cities": [
+          {"name": "Auckland", "zone": "Pacific/Auckland"},
+          {"name": "Perth", "zone": "Australia/Perth"},
+          {"name": "Chennai", "zone": "Asia/Kolkata"},
+          {"name": "Los Angeles", "zone": "America/Los_Angeles"},
+          {"name": "New York", "zone": "America/New_York"},
+          {"name": "London", "zone": "Europe/London"}
+        ]
+      },
+      {"id": "omarchy.weather"},
+      {"id": "omarchy.system-update"}
+    ],
+    "left": [
+      {"id": "omarchy.menu"},
+      {"id": "omarchy.workspaces"}
+    ],
+    "right": [
+      {"id": "omarchy.tray"},
+      {"id": "kmichaels.resources"},
+      {"id": "omarchy.keyboard-layout"},
+      {"id": "omarchy.agents"},
+      {"id": "omarchy.bluetooth"},
+      {"id": "omarchy.network"},
+      {"id": "omarchy.mv7plus"},
+      {"id": "omarchy.audio"},
+      {"id": "omarchy.monitor"},
+      {"id": "omarchy.power"}
+    ],
+    "tray": [
+      {"id": "superwhisper.panel"}
+    ]
+  },
+  "position": "top"
+}

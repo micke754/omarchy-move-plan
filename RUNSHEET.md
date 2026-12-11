@@ -203,15 +203,17 @@ Copy the code, press Enter, and paste it in the browser that opens.
 
 ### CPU and RAM on the top bar
 
-Bootstrap's `BAR` step installs `kmichaels.resources` and places it on the
-right of the top bar when run from the desktop session. It reads local CPU and
-available-memory counters every three seconds while visible. CPU needs two
-samples to show a percentage. Click the label to open `btop`.
+Bootstrap's `BAR` step restores the saved bar layout from `omarchy/bar/bar.json`
+and installs `kmichaels.resources`. It leaves dock, idle and Superwhisper
+settings alone. The widget reads local CPU and available-memory counters every
+three seconds while visible. CPU needs two samples to show a percentage. Click
+the label to open `btop`.
 
-After reinstall, check that both percentages appear and clicking opens `btop`.
-If bootstrap ran outside the desktop session, place it after login with
-`omarchy bar put kmichaels.resources --section right`. To opt out on reinstall,
-use `SKIP_BAR=1`; to hide it now, run `omarchy plugin disable kmichaels.resources`.
+After reinstall, check the clock, world-clock cities and widget order. Check that
+both resource percentages appear and clicking opens `btop`. Edit the saved bar
+file if you want to keep later layout changes: bootstrap restores it on each
+run. To opt out, use `SKIP_BAR=1`; to hide the widget now, run
+`omarchy plugin disable kmichaels.resources`.
 
 ### Desk docking and black-screen recovery
 
@@ -234,16 +236,14 @@ See `PLAN.md` §1.1 for the diagnosis and the separate USB 2 speed limitation.
 
 ### ViewSonic color output
 
-Bootstrap's `HYPR` step installs `omarchy/hypr/monitors.lua` and enables 10-bit
-output on `DP-2`. Omarchy's monitor panel still controls mode and scaling.
-This avoids Hyprland's wide-gamut warning with Asahi's EDID color management.
-The override names the port because the panel's port rule took precedence over
-a description-based rule during validation. If the connector changes, update
-the port in the repo source and live config.
+Bootstrap's `HYPR` step installs `omarchy/hypr/monitors.lua` and requests 10-bit
+output on `DP-1` and `DP-2`. Omarchy's monitor panel still controls mode and
+scaling. This avoids Hyprland's wide-gamut warning with Asahi's EDID color
+management. The rules also apply to other displays connected on those ports.
 
-Verified `XRGB2101010` output at 2560×1440, 143.912 Hz and scale 1.6 with
-`hyprctl monitors -j`. After reconnecting or rebooting, check that format again
-and confirm the warning is absent and the picture looks correct.
+Verified `XRGB2101010` on `DP-1` at 2560×1440, 143.912 Hz and scale 1.6 with
+`hyprctl monitors -j`. The earlier `DP-2` rule was also verified. After
+reconnecting or rebooting, check the format, the picture and any warning.
 
 ### Desk and battery idle behavior
 

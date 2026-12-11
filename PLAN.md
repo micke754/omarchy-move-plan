@@ -67,6 +67,11 @@ partial hardware video decode; no Touch ID.
 **2560x1440 at 144 Hz**, and Omarchy remembers the mode for this monitor
 (`~/.local/state/omarchy/monitors/settings`).
 
+The connector has appeared as both `DP-1` and `DP-2`. Bootstrap requests 10-bit
+output on both because the monitor panel's port rule took precedence over a
+rule matching the ViewSonic's description. This also requests 10-bit for any
+other display on those ports.
+
 Why not run the monitor through the dock:
 
 - The dock's **DisplayPort** outputs are driven by a **DisplayLink** chip
