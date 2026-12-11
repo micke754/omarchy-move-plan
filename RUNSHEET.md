@@ -260,6 +260,12 @@ To opt out on reinstall, use `SKIP_POWER=1`. On an installed system, disable
 it with `systemctl --user disable --now omarchy-idle-power.timer` and reset
 `idle.lock` to `300` in `~/.config/omarchy/shell.json` if needed.
 
+### Chawan in the terminal
+
+Bootstrap's `PACKAGES` step installs Chawan. Run `cha https://example.com` to
+browse, or `cha --version` to check the installation after reinstalling. Zen
+remains the default browser.
+
 ### Spotify in the terminal
 
 On ARM64, bootstrap's `APPS` step installs the pinned upstream ncspot release

@@ -29,9 +29,9 @@ and keyd. The files in `omarchy/` are drafts that follow this plan.
 5. **Software:** everything you use on this Mac has an aarch64 Linux source
    **except** Bazecor (not needed), SoundSource, the Spotify/Zoom desktop apps
    (web apps instead) and git-credential-manager (use `gh`). Text files:
-   - `packages/pacman.txt` (48 day-one packages) + `pacman-later.txt` (16
-     optional, installed with `bootstrap.sh later`). All exist for aarch64 on
-     stable **and** edge, with no file conflicts.
+   - `packages/pacman.txt` (49 day-one packages) + `pacman-later.txt` (16
+     optional, installed with `bootstrap.sh later`). The lists were checked
+     against aarch64 repos during planning. Chawan was later installed from stable.
    - `mise/config.toml` (31 **exact-pinned** dev tools, with a checksummed
      `mise.lock`; all resolve for linux-arm64)
    - `packages/aur-later.txt` (3 optional; nothing on day one compiles from the AUR)
@@ -303,11 +303,11 @@ installed by hand, list entries not installed, missing or outdated mise tools.
 Everything you have installed via Homebrew, your three Nix flakes, `cargo
 install`, `uv tool` and `/Applications` was checked:
 
-**pacman, day one (48, `pacman.txt`):** keyd, stow, ghostty, helix, nushell,
+**pacman, day one (49, `pacman.txt`):** keyd, stow, ghostty, helix, nushell,
 fish, zellij, yazi, delta, gitui, gh, gitleaks, mosh, pass, azure-cli, opencode,
 codex, gemini-cli, dust, lsd, tokei, entr, fx, glow, presenterm, ttyper, typst,
 typstyle, uutils-coreutils, rustup, lua/yaml/markdown-oxide/taplo/ccls/clang
-LSPs, stylua, vale, sqlfluff, ruff, pyright, ncspot, wiremix, Zen (+ widevine), Martian
+LSPs, stylua, vale, sqlfluff, ruff, pyright, ncspot, wiremix, Chawan, Zen (+ widevine), Martian
 Mono Nerd Font.
 
 **pacman, later (16, `pacman-later.txt`):** the other four Nerd Fonts (~2.3 GB

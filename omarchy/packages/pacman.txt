@@ -78,6 +78,7 @@ pyright
 wiremix
 
 # --- browsers ---
+chawan
 # Zen = default (set up via omarchy-install-browser zen). Chrome comes with
 # Omarchy, bundles its own Widevine (DRM), and runs Omarchy's web apps.
 # widevine is in Omarchy's Mac defaults; listed so the VM gets it too (Zen DRM).
