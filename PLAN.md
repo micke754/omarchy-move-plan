@@ -29,9 +29,10 @@ and keyd. The files in `omarchy/` are drafts that follow this plan.
 5. **Software:** everything you use on this Mac has an aarch64 Linux source
    **except** Bazecor (not needed), SoundSource, the Spotify/Zoom desktop apps
    (web apps instead) and git-credential-manager (use `gh`). Text files:
-   - `packages/pacman.txt` (49 day-one packages) + `pacman-later.txt` (16
+   - `packages/pacman.txt` (51 day-one packages) + `pacman-later.txt` (14
      optional, installed with `bootstrap.sh later`). The lists were checked
-     against aarch64 repos during planning. Chawan was later installed from stable.
+     against aarch64 repos during planning; Chawan and `lsp-plugins-lv2` were
+     later added from stable.
    - `mise/config.toml` (32 **exact-pinned** tools, with a checksummed
      `mise.lock`; all resolve for linux-arm64)
    - `packages/aur-later.txt` (3 optional; nothing on day one compiles from the AUR)
@@ -308,19 +309,19 @@ installed by hand, list entries not installed, missing or outdated mise tools.
 Everything you have installed via Homebrew, your three Nix flakes, `cargo
 install`, `uv tool` and `/Applications` was checked:
 
-**pacman, day one (49, `pacman.txt`):** keyd, stow, ghostty, helix, nushell,
+**pacman, day one (51, `pacman.txt`):** keyd, stow, ghostty, helix, nushell,
 fish, zellij, yazi, delta, gitui, gh, gitleaks, mosh, pass, azure-cli, opencode,
 codex, gemini-cli, dust, lsd, tokei, entr, fx, glow, presenterm, ttyper, typst,
 typstyle, uutils-coreutils, rustup, lua/yaml/markdown-oxide/taplo/ccls/clang
-LSPs, stylua, vale, sqlfluff, ruff, pyright, ncspot, wiremix, Chawan, Zen (+ widevine), Martian
-Mono Nerd Font.
+LSPs, stylua, vale, sqlfluff, ruff, pyright, ncspot, wiremix, EasyEffects and
+its LSP equalizer plugin, Chawan, Zen (+ widevine), Martian Mono Nerd Font.
 
-**pacman, later (16, `pacman-later.txt`):** the other four Nerd Fonts (~2.3 GB
+**pacman, later (14, `pacman-later.txt`):** the other four Nerd Fonts (~2.3 GB
 installed), WezTerm, Alacritty, Zed, VS Code, Emacs, calibre, Moonlight,
-spotify-player, easyeffects, mermaid-cli, duckdb.
+spotify-player, mermaid-cli, duckdb.
 
 The split came out of the Try Omarchy rehearsal, where the full install was
-slow. Measured against the edge repos, counting new dependencies, day one
+slow. Before adding EasyEffects, measured against the edge repos, day one
 downloads **~0.9 GB (3.4 GB installed)**. That's down from 2.5 GB (9.4 GB), and
 nothing is lost. Packages are never reinstalled: `omarchy pkg add` skips
 anything Omarchy already ships. Omarchy itself already installs bat, eza, fd, fzf, ripgrep, zoxide,

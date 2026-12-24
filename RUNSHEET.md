@@ -273,6 +273,12 @@ In Ghostty, run `terminal-browser open https://example.com` and check that the
 page renders and accepts input. This is separate from the text browser Chawan.
 Update the mise pin and lockfile rather than running `terminal-browser upgrade`.
 
+### Audio equalizer
+
+Bootstrap's `PACKAGES` step installs EasyEffects and its LSP equalizer plugin.
+Open EasyEffects after reinstalling and check that the equalizer is available.
+Bootstrap does not configure an EQ preset, startup at login, or a DAC profile.
+
 ### Spotify in the terminal
 
 On ARM64, bootstrap's `APPS` step installs the pinned upstream ncspot release

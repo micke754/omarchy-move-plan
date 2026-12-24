@@ -22,7 +22,6 @@ emacs-wayland
 calibre
 moonlight-qt
 spotify-player
-easyeffects
 
 # --- Heavier CLI tools ---
 mermaid-cli

@@ -76,6 +76,9 @@ pyright
 # --- media / apps ---
 # ncspot is installed by bootstrap's APPS step (pinned ARM64 OAuth build).
 wiremix
+easyeffects
+# EasyEffects' equalizer uses the LSP LV2 plugins, an optional dependency.
+lsp-plugins-lv2
 
 # --- browsers ---
 chawan
