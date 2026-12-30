@@ -528,6 +528,11 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   GPU's colour matrix instead, and the kernel reported the exact values it set.
 - **A menu before a panel.** `oberon-display` uses the same launcher as the other menus. A
   Quickshell bar with sliders could replace Waybar and the menus later.
+- **A keyring without a password.** Hyprland had no place for apps to save sign-ins, and T3
+  Code refused to connect ("Desktop secure storage is unavailable"). Oberon now has Omarchy's
+  setup: `gnome-keyring` with a default keyring that is always unlocked, because autologin
+  has no password to unlock it with. The Mac's disk is encrypted and Oberon's isn't, so
+  whoever has Oberon's disk can read the sign-ins saved there.
 - **KDE set to Breeze Dark.** Plasma writes its colours to the user's `kdeglobals`, which
   Hyprland's KDE apps read too, so a separate dark setting for Hyprland doesn't work.
 

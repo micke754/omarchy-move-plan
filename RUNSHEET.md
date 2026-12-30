@@ -337,6 +337,11 @@ dotfiles. By hand afterwards:
 - [ ] `gh auth login`, `git config --global user.name` and `user.email`
 - [ ] Zen: finish the welcome screen, sign in. Spotify: run `ncspot` and sign in
 - [ ] Zellij: press `y` once when its status bar asks for permission
+- [ ] T3 Code: Settings, Sharing & access. Sign in, turn on T3 Connect, then turn on
+      "Require approval for new devices"
+
+If an app says secure storage or the keyring is unavailable, quit it fully and open it again.
+If that doesn't help, check `systemctl --user status gnome-keyring-daemon`.
 
 ### Switch desktop
 

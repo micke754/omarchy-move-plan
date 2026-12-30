@@ -16,6 +16,7 @@ hyprsunset
 hyprlock
 hyprpicker
 hyprpolkitagent
+gnome-keyring
 waybar
 fuzzel
 mako
@@ -52,6 +53,7 @@ docker-compose
 
 # --- apps ---
 zen-browser-bin
+t3code-bin
 ncspot
 
 # --- fonts ---

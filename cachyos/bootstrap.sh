@@ -75,9 +75,11 @@ if ! skip HYPR; then
   oberon-display files
   for f in hypr/hyprland.lua hypr/bindings.lua hypr/hypridle.conf hypr/hyprlock.conf \
            waybar/config.jsonc waybar/style.css mako/config fuzzel/fuzzel.ini ghostty/config \
-           btop/themes/catppuccin.theme; do
+           btop/themes/catppuccin.theme xdg-desktop-portal/hyprland-portals.conf; do
     put "$HERE/$f" "$HOME/.config/$f"
   done
+  put "$HERE/t3code/t3code-flags.conf" "$HOME/.config/t3code-flags.conf"
+  bash "$HERE/keyring/default-keyring.sh"
   sudo install -Dm644 "$HERE/session/mise-shims.sh" /etc/profile.d/mise-shims.sh
   # btop rewrites its own config, so only seed it.
   [[ -f $HOME/.config/btop/btop.conf ]] || put "$HERE/btop/btop.conf" "$HOME/.config/btop/btop.conf"
