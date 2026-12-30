@@ -26,30 +26,30 @@ lockfile = true
 node = "22.24.0"
 go = "1.27.5"
 bun = "1.4.3"
-deno = "2.9.8"
+deno = "2.9.10"
 gleam = "1.19.2"
 erlang = "28.5.0.11"
 rebar = "3.28.1"
 
 # --- prebuilt binaries (GitHub releases / aqua registry) --------------------
-pandoc = "3.14"
-carapace = "1.8.5"
-tinymist = "0.15.12"
-harper-ls = "3.3.0"
+pandoc = "3.15"
+carapace = "1.8.6"
+tinymist = "0.15.14"
+harper-ls = "3.4.0"
 ghcup = "0.2.6.2"
-"github:quarto-dev/quarto-cli" = "1.11.9"
-"github:PowerShell/PowerShell" = "7.7.0"
+"github:quarto-dev/quarto-cli" = "1.11.10"
+"github:PowerShell/PowerShell" = "7.7.1"
 # mise picks the 32-bit Linux build on x86_64 without the explicit name.
-"github:pgaskin/kepubify" = { version = "5.0.0", platforms = { linux-x64 = { asset_pattern = "kepubify-linux-64bit" }, linux-arm64 = { asset_pattern = "kepubify-linux-arm64" } } }
+"github:pgaskin/kepubify" = { version = "5.1.0", platforms = { linux-x64 = { asset_pattern = "kepubify-linux-64bit" }, linux-arm64 = { asset_pattern = "kepubify-linux-arm64" } } }
 "github:databricks/cli" = "1.30.0"
 "github:exercism/cli" = "3.5.9"
 "github:tweag/topiary" = "0.8.0"
-"github:errata-ai/vale-ls" = "0.6.0"
+"github:errata-ai/vale-ls" = "0.6.2"
 "github:charmbracelet/mods" = "1.8.1"
 "github:maaslalani/slides" = "0.9.0"
 "github:nushell/nufmt" = "0.1.6"
 "github:bugzmanov/bookokrat" = "0.3.14"
-"github:facebook/pyrefly" = "1.5.2"
+"github:facebook/pyrefly" = "1.5.3"
 "github:zenbu-labs/terminal-browser" = { version = "0.19.0", strip_components = 1, bin_path = "bin", platforms = { linux-x64 = { asset_pattern = "terminal-browser-linux-x64.tar.gz" }, linux-arm64 = { asset_pattern = "terminal-browser-linux-arm64.tar.gz" } } }
 
 # --- built from source (needs rustup / go, both handled by bootstrap) -------
@@ -57,15 +57,15 @@ ghcup = "0.2.6.2"
 # to keep install time down; add one back with e.g. mise use -g cargo:wiki-tui@0.9.2
 "cargo:https://github.com/estin/simple-completion-language-server" = "rev:9dfbecdcf2491bb12beafc27f21e47000eded406"
 "go:github.com/sqls-server/sqls" = "0.2.48"
-"go:golang.org/x/tools/gopls" = "0.24.0"
+"go:golang.org/x/tools/gopls" = "0.25.0"
 
 # --- npm ---------------------------------------------------------------------
 "npm:@fsouza/prettierd" = "0.29.0"
 "npm:@ansible/ansible-language-server" = "26.6.0"
-"npm:basedpyright" = "1.40.2"
+"npm:basedpyright" = "1.40.3"
 
 # --- PyPI (installed with uv) --------------------------------------------------
 "pipx:shandy-sqlfmt" = "0.32.0"
 "pipx:gitingest" = "0.3.1"
-"pipx:ocrmypdf" = "17.14.2"
+"pipx:ocrmypdf" = "17.16.0"
 "pipx:ty" = "1.1.0"  # dropped from Arch Linux ARM repos (Dec 2026)
