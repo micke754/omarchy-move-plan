@@ -29,11 +29,11 @@ and keyd. The files in `omarchy/` are drafts that follow this plan.
 5. **Software:** everything you use on this Mac has an aarch64 Linux source
    **except** Bazecor (not needed), SoundSource, the Spotify/Zoom desktop apps
    (web apps instead) and git-credential-manager (use `gh`). Text files:
-   - `packages/pacman.txt` (51 day-one packages) + `pacman-later.txt` (14
+   - `shared/packages/arch.txt` + `packages/pacman.txt` (51 day-one packages) + `pacman-later.txt` (14
      optional, installed with `bootstrap.sh later`). The lists were checked
      against aarch64 repos during planning; Chawan and `lsp-plugins-lv2` were
      later added from stable.
-   - `mise/config.toml` (32 **exact-pinned** tools, with a checksummed
+   - `shared/mise/config.toml` (32 **exact-pinned** tools, with a checksummed
      `mise.lock`; all resolve for linux-arm64)
    - `packages/aur-later.txt` (3 optional; nothing on day one compiles from the AUR)
 6. **Versions:** Omarchy's *stable* channel uses a **frozen snapshot** of
@@ -293,8 +293,8 @@ Terminals use Ctrl+Shift+C/V, or Omarchy's Super+C/V.
 
 | Layer | File | How versions behave |
 |---|---|---|
-| System + apps (pacman) | `packages/pacman.txt` | No per-package pins (Arch is rolling), **but** Omarchy's *stable* channel points at a **frozen snapshot** of Arch Linux ARM (`arm-stable-mirror.omarchy.org`). Today that's **20 Oct 2026**: ~4,400 of ~13,000 packages are older than live (e.g. Hyprland 0.56.2 vs 0.57.2, Firefox 158 vs 161). Nothing changes until you run `omarchy update`, which **takes a snapper snapshot** first. If an update breaks something, boot the snapshot from the boot menu. |
-| Dev tools (mise) | `mise/config.toml` + `mise.lock` | **Exact versions + checksums.** `omarchy update` runs `mise up`, which leaves exact pins alone. Move a tool deliberately with `mise up --bump <tool>`. Commit both files. |
+| System + apps (pacman) | `shared/packages/arch.txt`, `packages/pacman.txt` | No per-package pins (Arch is rolling), **but** Omarchy's *stable* channel points at a **frozen snapshot** of Arch Linux ARM (`arm-stable-mirror.omarchy.org`). Today that's **20 Oct 2026**: ~4,400 of ~13,000 packages are older than live (e.g. Hyprland 0.56.2 vs 0.57.2, Firefox 158 vs 161). Nothing changes until you run `omarchy update`, which **takes a snapper snapshot** first. If an update breaks something, boot the snapshot from the boot menu. |
+| Dev tools (mise) | `shared/mise/config.toml` + `mise.lock` | **Exact versions + checksums.** `omarchy update` runs `mise up`, which leaves exact pins alone. Move a tool deliberately with `mise up --bump <tool>`. Commit both files. |
 | AUR (yay) | `packages/aur.txt` | **Not pinned**: rebuilt when upstream moves during `omarchy update`. That's why day one has none; the 3 optional ones are in `aur-later.txt`. |
 
 The Mac manual says Mac updates come from "the live Arch Linux ARM mirrors",
@@ -332,7 +332,7 @@ Omarchy's `tldr` both own `/usr/bin/tldr`, which would abort pacman.)
 
 **Gaps in Arch Linux ARM's repos** (x86 Arch has them, ARM doesn't): deno,
 pandoc, tinymist, harper, rust-analyzer, ghc/racket and more. All of these are
-in **`mise/config.toml`** instead, pinned. `mise lock --platform linux-arm64`
+in **`shared/mise/config.toml`** instead, pinned. `mise lock --platform linux-arm64`
 (run from this Mac) resolved the original **31**:
 
 - 21 prebuilt linux-arm64 downloads with checksums: node 22.23.3, go 1.27.2,

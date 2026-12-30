@@ -1,4 +1,5 @@
-# Pacman packages on top of stock Omarchy (Apple Silicon / aarch64).
+# Pacman packages only Omarchy needs (Apple Silicon / aarch64). Most of the
+# day-one list is in shared/packages/arch.txt.
 # Every name checked against the aarch64 package databases (omarchy, core,
 # extra, alarm) on 2026-12-04.
 #
@@ -14,7 +15,7 @@
 # Checked: nothing below has a file conflict with Omarchy's own packages.
 #
 # Pinned dev tools/runtimes (node, go, deno, pandoc, LSPs, ...) live in
-# mise/config.toml instead. Never list a tool in both.
+# shared/mise/config.toml instead. Never list a tool in both.
 #
 # This is the day-one list. Heavier or occasional apps live in
 # pacman-later.txt (install with: bash bootstrap.sh later).
@@ -22,71 +23,12 @@
 # --- keyboard (Karabiner replacement) ---
 keyd
 
-# --- dotfiles ---
-stow
-
-# --- terminals / editors ---
-ghostty
-helix
-
-# --- shells & CLI (from your Nix flakes + brew) ---
-nushell
-fish
-zellij
-yazi
-git-delta
-gitui
-github-cli
-gitleaks
-mosh
-pass
-pass-otp
-pinentry
-azure-cli
-opencode
-openai-codex
-gemini-cli
-dust
-lsd
-tokei
-entr
-fx
-glow
-presenterm
-ttyper
-typst
-typstyle
-uutils-coreutils
-cargo-binstall
-rustup
-
-# --- language servers / formatters available as packages ---
-lua-language-server
-yaml-language-server
-taplo-cli
-markdown-oxide
-ccls
-clang
-stylua
-vale
-sqlfluff
-ruff
-pyright
-
 # --- media / apps ---
 # ncspot is installed by bootstrap's APPS step (pinned ARM64 OAuth build).
-wiremix
-easyeffects
-# EasyEffects' equalizer uses the LSP LV2 plugins, an optional dependency.
-lsp-plugins-lv2
 
 # --- browsers ---
-chawan
 # Zen = default (set up via omarchy-install-browser zen). Chrome comes with
 # Omarchy, bundles its own Widevine (DRM), and runs Omarchy's web apps.
 # widevine is in Omarchy's Mac defaults; listed so the VM gets it too (Zen DRM).
 zen-browser-bin
 widevine
-
-# --- fonts you use on macOS ---
-ttf-martian-mono-nerd

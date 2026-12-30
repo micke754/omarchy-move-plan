@@ -1,0 +1,67 @@
+# Packages every Arch-based target installs, on aarch64 and x86_64.
+# Checked 2026-12-30 against Omarchy stable (aarch64) and Arch (x86_64).
+# Target-only packages: omarchy/packages/pacman.txt and cachyos/packages.txt.
+# Pinned dev tools live in shared/mise/config.toml. Never list a tool in both.
+
+# --- dotfiles ---
+stow
+
+# --- terminals / editors ---
+ghostty
+helix
+
+# --- shells & CLI (from your Nix flakes + brew) ---
+nushell
+fish
+zellij
+yazi
+git-delta
+gitui
+github-cli
+gitleaks
+mosh
+pass
+pass-otp
+pinentry
+azure-cli
+opencode
+openai-codex
+gemini-cli
+dust
+lsd
+tokei
+entr
+fx
+glow
+presenterm
+ttyper
+typst
+typstyle
+uutils-coreutils
+cargo-binstall
+rustup
+
+# --- language servers / formatters available as packages ---
+lua-language-server
+yaml-language-server
+taplo-cli
+markdown-oxide
+ccls
+clang
+stylua
+vale
+sqlfluff
+ruff
+pyright
+
+# --- media / apps ---
+wiremix
+easyeffects
+# EasyEffects' equalizer uses the LSP LV2 plugins, an optional dependency.
+lsp-plugins-lv2
+
+# --- browsers ---
+chawan
+
+# --- fonts you use on macOS ---
+ttf-martian-mono-nerd
