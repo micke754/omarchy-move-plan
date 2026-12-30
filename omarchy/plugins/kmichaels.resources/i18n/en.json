@@ -1,5 +1,7 @@
 {
-  "label": "CPU %1 · RAM %2",
+  "barCpu": "CPU %1",
+  "barGpu": " · GPU %1",
+  "barRam": " · RAM %1",
   "tooltip": "System usage",
   "percent": "%1%",
   "temperature": " · %1°",
