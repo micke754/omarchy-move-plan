@@ -57,6 +57,7 @@ docker-compose
 zen-browser-bin
 t3code-bin
 ncspot
+pi-coding-agent         # small coding agent, suits the local model
 superwhisper-bin        # dictation, from Omarchy's repo like on the MacBook
 
 # --- local AI model (cachyos/model) ---
