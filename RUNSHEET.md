@@ -315,6 +315,61 @@ per-device settings aren't restored by bootstrap.
 
 ---
 
+## Oberon (PS5, CachyOS)
+
+KDE Plasma is the default desktop. Hyprland, set up like Omarchy, is installed beside it.
+Why it is built this way: PLAN.md, section 11.
+
+### Set up from scratch
+
+On a booted PS5-CachyOS image, as user `steam`, with no upgrades pending:
+
+```bash
+git clone https://github.com/micke754/omarchy-move-plan ~/omarchy-move-plan
+bash ~/omarchy-move-plan/cachyos/bootstrap.sh
+```
+
+It restores packages, both desktops' settings, session switching, Docker, mise tools and
+dotfiles. By hand afterwards:
+
+- [ ] Full boot once, so your user gets Docker access
+- [ ] Wallpaper: copy an image to `~/.config/hypr/background` (any format, no extension)
+- [ ] `gh auth login`, `git config --global user.name` and `user.email`
+- [ ] Zen: finish the welcome screen, sign in. Spotify: run `ncspot` and sign in
+- [ ] Zellij: press `y` once when its status bar asks for permission
+
+### Switch desktop
+
+Switching closes open apps, and Steam gets up to 30 seconds to save.
+
+| To | Do this |
+|---|---|
+| Hyprland, from KDE | App launcher, "Switch to Hyprland", or `ps5-session hyprland` |
+| KDE or Gaming Mode, from Hyprland | Super+Escape |
+| Make Hyprland the default | `ps5-session default hyprland` |
+| Back to KDE as default | `ps5-session default plasma` |
+
+Black screen: run `ps5-session plasma` over SSH. Without SSH, power cycle and boot Linux
+again. Logs are in `/tmp/ps5-hyprland-session.log`.
+
+### Hyprland shortcuts
+
+The keys match Omarchy, and Super+K lists them. Differences:
+
+- Super+Ctrl+H opens PS5 Hardware Control.
+- ChatGPT, YouTube, X, Google Photos, WhatsApp and Google Messages open as Zen windows.
+- Super+Escape has Warm reboot, which restarts Linux. Restart and Shut down leave Linux, and
+  the PS5 then needs the jailbreak again.
+- Omarchy's theme, background, sharing and screen recording menus don't exist here.
+- Personal tweaks go in `~/.config/hypr/local.lua`, which bootstrap never touches.
+
+### Not tested yet
+
+- [ ] Suspend and resume while in Hyprland
+- [ ] `ps5-session warm-reboot`
+- [ ] The default desktop after a real power-on (only simulated by restarting the tty1 login)
+- [ ] A game started from Hyprland
+
 ## If something goes wrong
 
 | Problem | Do this |

@@ -1,0 +1,87 @@
+#!/bin/bash
+# ps5-session: switch Oberon between KDE Plasma, Hyprland and Gaming Mode.
+#
+#   ps5-session plasma|hyprland|gamescope           switch now (closes open apps)
+#   ps5-session default plasma|hyprland|gamescope   what a fresh boot starts
+#   ps5-session status
+#   ps5-session warm-reboot                         restart Linux without PS5 OS
+#
+# The image has no login manager. tty1 logs in automatically and a profile.d
+# script starts whatever ~/.config/ps5-next-session names.
+set -euo pipefail
+
+config=${XDG_CONFIG_HOME:-${HOME:-}/.config} # _switch runs as root without HOME and gets the path passed in
+default_file=$config/ps5-default-session
+
+valid() { case ${1:-} in plasma|hyprland|gamescope) ;; *) sed -n '2,7s/^# \{0,1\}//p' "$0" >&2; exit 2 ;; esac; }
+
+# Runs as root in its own system unit, so it outlives the session it closes.
+# Same order as the image's ps5-warm-desktop: stop getty first so it can't
+# respawn a login halfway, let Steam save, then wait for the GPU to be released.
+switch_as_root() {
+  local user=$1 target=$2 file=$3 user_ctl i
+  local compositors='gamescope-wl|gamescope|Xwayland|kwin_wayland_wr|kwin_wayland|plasmashell|Hyprland|start-hyprland'
+  user_ctl=(systemctl --user -M "$user@")
+
+  systemctl stop getty@tty1.service
+  pkill -TERM -u "$user" -x steam || true
+  for ((i = 0; i < 60; i++)); do pgrep -u "$user" -x steam >/dev/null || break; sleep 0.5; done
+  # Hyprland's launcher dumps core when it is killed, so ask Hyprland to quit first.
+  if pgrep -u "$user" -x Hyprland >/dev/null; then
+    runuser -u "$user" -- env XDG_RUNTIME_DIR="/run/user/$(id -u "$user")" \
+      hyprctl --instance 0 dispatch 'hl.dsp.exit()' >/dev/null || true
+    for ((i = 0; i < 20; i++)); do pgrep -u "$user" -x start-hyprland >/dev/null || break; sleep 0.5; done
+  fi
+  timeout 20 "${user_ctl[@]}" stop graphical-session.target || true
+  pkill -TERM -u "$user" -x "$compositors" || true
+  for ((i = 0; i < 20; i++)); do pgrep -u "$user" -x "$compositors" >/dev/null || break; sleep 0.5; done
+  pkill -KILL -u "$user" -x "$compositors|steam" || true
+  for ((i = 0; i < 40; i++)); do
+    [[ -z $("${user_ctl[@]}" list-jobs --no-legend 2>/dev/null) ]] && break
+    sleep 0.5
+  done
+  "${user_ctl[@]}" reset-failed || true
+
+  # Last, because the image's launcher writes "gamescope" when Plasma exits.
+  printf '%s\n' "$target" >"$file"
+  chown "$user:" "$file"
+  # The login hook applies the boot default until this marker exists.
+  [[ -e /tmp/ps5-session-booted-$(id -u "$user") ]] || touch "/tmp/ps5-session-booted-$(id -u "$user")"
+  systemctl start getty@tty1.service
+  chvt 1
+}
+
+# Same steps as the Warm Reboot button in PS5 Hardware Control. The Wi-Fi and
+# Bluetooth drivers go first, because their chip isn't reset on this path.
+warm_reboot_as_root() {
+  local boot=/boot/efi module
+  kexec -l "$boot/bzImage" --initrd="$boot/initrd.img" --append="$(<"$boot/cmdline.txt")"
+  systemctl stop bluetooth.service || true
+  for module in btusb moal mlan; do
+    if [[ -d /sys/module/$module ]]; then modprobe -r "$module" || true; fi
+  done
+  systemctl kexec -i
+}
+
+case ${1:-status} in
+  _switch) switch_as_root "$2" "$3" "$4" ;;
+  _warm-reboot) warm_reboot_as_root ;;
+  warm-reboot)
+    sudo systemd-run --quiet --no-block --collect --unit=ps5-warm-reboot "$(readlink -f "$0")" _warm-reboot
+    ;;
+  status)
+    echo "default: $(cat "$default_file" 2>/dev/null || echo plasma)"
+    echo "next:    $(cat "$config/ps5-next-session" 2>/dev/null || echo unset)"
+    ;;
+  default)
+    valid "${2:-}"
+    printf '%s\n' "$2" >"$default_file"
+    echo "A fresh boot will start: $2"
+    ;;
+  *)
+    valid "$1"
+    if [[ $1 == hyprland ]] && ! command -v Hyprland >/dev/null; then echo "Hyprland is not installed." >&2; exit 1; fi
+    sudo systemd-run --quiet --no-block --collect --unit="ps5-session-$$" \
+      "$(readlink -f "$0")" _switch "$(id -un)" "$1" "$config/ps5-next-session"
+    ;;
+esac

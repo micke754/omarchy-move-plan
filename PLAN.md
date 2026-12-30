@@ -486,6 +486,30 @@ Validation done so far, from this Mac:
 
 No open questions. Next step: §7 prep, then the Try Omarchy rehearsal.
 
+## 11. Oberon: the PS5 on CachyOS
+
+The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while building `cachyos/`:
+
+- **Hyprland without Omarchy.** Omarchy's package pulls in Limine, changes the initramfs and
+  blocks `pacman -Syu`. The PS5 boots its own kernel through the jailbreak, so
+  `cachyos/hypr/` copies the look and keys onto standalone tools instead.
+- **Kernel guard.** `bootstrap.sh` reads the whole pacman transaction first and stops if it
+  contains another kernel, a bootloader or a login manager.
+- **Session files beside the image's own.** The PS5 updater patches `ps5-tty-session.sh`, so
+  ours is a separate `/etc/profile.d` file that sorts before it.
+- **KDE after any failure.** The hook writes `plasma` as the next session before it starts
+  Hyprland, so a crash lands in KDE. It also applies the default on each boot, because the
+  image otherwise returns to Gaming Mode after a shutdown from KDE.
+- **tty1 marked as graphical.** With an SSH login open during a switch, logind made SSH the
+  main session, and KDE asked for a password to use Wi-Fi.
+- **Notifications.** mako registers itself for D-Bus activation and took over KDE's
+  notifications. A user-level D-Bus file points the name back at Plasma, and Hyprland starts
+  mako itself.
+- **8-bit sRGB, no VRR, screen never switched off.** The PS5's HDMI chip blanks on HDR, wide
+  gamut and 10-bit signals. Idle only locks.
+- **KDE set to Breeze Dark.** Plasma writes its colours to the user's `kdeglobals`, which
+  Hyprland's KDE apps read too, so a separate dark setting for Hyprland doesn't work.
+
 ## Sources
 
 - Omarchy: `default/hypr/bindings/*.lua`, `helpers.lua`, `keyboard.lua`,

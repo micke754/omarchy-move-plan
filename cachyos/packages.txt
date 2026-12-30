@@ -1,0 +1,54 @@
+# Packages only the CachyOS target needs. Mostly what Omarchy already ships on
+# the MacBook. The rest is in shared/packages/arch.txt.
+# Never list wine or another kernel: they replace linux-ps5 (bootstrap.sh checks).
+
+# --- Hyprland session ---
+hyprland
+uwsm
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+hypridle
+hyprlock
+hyprpicker
+hyprpolkitagent
+waybar
+fuzzel
+mako
+swaybg
+swayosd
+grim
+slurp
+satty
+wl-clipboard
+cliphist
+playerctl
+jq
+bluetui
+
+# --- terminal tools Omarchy ships ---
+mise
+neovim
+tmux
+starship
+zoxide
+fzf
+fd
+bat
+eza
+btop
+lazygit
+lazydocker
+socat
+base-devel
+uv
+docker
+docker-buildx
+docker-compose
+
+# --- apps ---
+zen-browser-bin
+ncspot
+
+# --- fonts ---
+ttf-jetbrains-mono-nerd
+ttf-firacode-nerd

@@ -1,0 +1,74 @@
+#!/bin/bash
+# oberon-menu: the menus Omarchy's shell would provide, drawn with fuzzel.
+#   oberon-menu system | keys | clipboard | idle | screenshot region|screen
+set -euo pipefail
+
+pick() { fuzzel --dmenu --prompt "$1  " "${@:2}" || true; }
+
+system_menu() {
+  # Restart and Shut down leave Linux: the PS5 starts its own OS and needs the
+  # jailbreak again. Suspend and Warm reboot don't.
+  case $(printf '%s\n' "Lock" "Suspend" "Switch to KDE" "Switch to Gaming Mode" \
+      "Warm reboot (stays in Linux)" "Restart (back to PS5 OS)" "Shut down" | pick System --lines 7) in
+    Lock) loginctl lock-session ;;
+    Suspend) systemctl suspend ;;
+    "Switch to KDE") ps5-session plasma ;;
+    "Switch to Gaming Mode") ps5-session gamescope ;;
+    Warm*) ps5-session warm-reboot ;;
+    Restart*) systemctl reboot ;;
+    "Shut down") systemctl poweroff ;;
+  esac
+}
+
+keys() {
+  hyprctl binds -j | jq -r '
+    def mods: . as $m | [["Super",64],["Ctrl",4],["Alt",8],["Shift",1]]
+      | map(select(($m / .[1] | floor) % 2 == 1) | .[0]);
+    def keyname: if . == "code:20" then "-" elif . == "code:21" then "=" elif . == "code:19" then "0"
+      elif test("^code:1[0-8]$") then (.[5:] | tonumber - 9 | tostring) else . end;
+    .[] | select(.description != "")
+    | ((.modmask | mods) + [(if .key != "" then .key else "code:\(.keycode)" end) | keyname] | join(" + "))
+      + "\t" + .description' |
+    awk -F'\t' '{ printf "%-38s %s\n", $1, $2 }' | pick Keys --width 80 --lines 20 >/dev/null
+}
+
+screenshot() {
+  local file geometry=()
+  file=$(xdg-user-dir PICTURES)/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png
+  mkdir -p "$(dirname "$file")"
+  if [[ ${1:-region} == region ]]; then
+    # Drag a region, or click a window.
+    local region
+    region=$(hyprctl clients -j | jq -r --argjson ws "$(hyprctl activeworkspace -j | jq .id)" \
+      '.[] | select(.workspace.id == $ws) | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"' | slurp) || exit 0
+    geometry=(-g "$region")
+  fi
+  grim "${geometry[@]}" "$file"
+  wl-copy --type image/png <"$file"
+  notify-send --icon "$file" "Screenshot copied" "$file"
+}
+
+clipboard() {
+  local entry
+  entry=$(cliphist list | pick Clipboard --width 90)
+  if [[ -n $entry ]]; then cliphist decode <<<"$entry" | wl-copy; fi
+}
+
+# hypridle is what locks the screen after a while.
+idle() {
+  if pkill -x hypridle; then
+    notify-send "Idle lock off" "The screen stays unlocked until you turn this back on"
+  else
+    uwsm app -- hypridle &
+    notify-send "Idle lock on"
+  fi
+}
+
+case ${1:-} in
+  system) system_menu ;;
+  keys) keys ;;
+  clipboard) clipboard ;;
+  idle) idle ;;
+  screenshot) screenshot "${2:-region}" ;;
+  *) sed -n '2,3s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
+esac
