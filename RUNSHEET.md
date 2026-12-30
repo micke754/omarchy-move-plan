@@ -413,7 +413,7 @@ Click an icon in the bar, or use the keys:
 | Display | Super+Ctrl+D | Dimming ("Brightness"), text size, scale, refresh rate |
 | Audio | Super+Ctrl+A | Volume, output and input |
 | Wi-Fi | Super+Ctrl+N | Networks and their speed |
-| Bluetooth | Super+Ctrl+B | Devices |
+| Bluetooth | Super+Ctrl+B | Devices, with battery and audio codec |
 | Toggles | Super+Ctrl+O | Night light, stay awake, silence notifications |
 
 - A new refresh rate goes back by itself after 15 seconds unless you press "Keep".

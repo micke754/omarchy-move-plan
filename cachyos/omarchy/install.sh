@@ -72,6 +72,22 @@ edit bin/omarchy-monitor-state 'availableModes:(.availableModes // [])' \
 edit bin/omarchy-display-text-size 'set_terminal_size "$(term_pt_for "$size")"' 'oberon-display text "$size"'
 # shellcheck disable=SC2016
 edit bin/omarchy-display-text-size 'set_terminal_size "$TERM_DEFAULT_PT"' 'oberon-display text 12'
+# Show the audio codec beside the battery level of a connected Bluetooth device. The tracker
+# is needed because Quickshell only fills in a node's properties while something tracks it.
+bluetooth=shell/plugins/panels/bluetooth/Panel.qml
+edit $bluetooth '  function setDefaultAudioSink(sink) {' '  PwObjectTracker { objects: root.opened ? root.audioSinks() : [] }
+
+  function codecLabel(device) {
+    var codec = String(Model.nodeProps(bluetoothAudioSink(device))["api.bluez5.codec"] || "")
+    var names = { sbc_xq: "SBC-XQ", aptx: "aptX", aptx_hd: "aptX HD", aptx_ll: "aptX LL", msbc: "mSBC", opus_g: "Opus" }
+    return names[codec] || codec.toUpperCase().replace(/_/g, " ")
+  }
+
+  function setDefaultAudioSink(sink) {'
+edit $bluetooth '        if (dev.batteryAvailable) return Commons.I18n.formatNumber(Math.round(dev.battery * 100)) + "%"' \
+  '        var codec = root.codecLabel(dev)
+        if (dev.batteryAvailable) return Commons.I18n.formatNumber(Math.round(dev.battery * 100)) + "%" + (codec ? " · " + codec : "")
+        if (codec) return codec'
 
 # The menu has one entry per line. Keep the ones that work here. menu.jsonc adds ours.
 python3 -I - "$tree/default/omarchy/omarchy-menu.jsonc" "$HERE/menu-hidden.txt" <<'PY'

@@ -512,6 +512,9 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   changes boot, drives, logins or system files. `cachyos/omarchy/bin/` replaces the ones that
   touch the screen. The installer stops if a new Omarchy version has another command that can
   turn the screen off.
+- **The codec in the Bluetooth panel.** `install.sh` patches Omarchy's panel to show the codec
+  PipeWire reports for a connected device. If a new version doesn't fit the patch, the
+  installer warns and the panel stays as Omarchy made it.
 - **Omarchy's build of Quickshell.** Arch's is built against another Qt than the one it runs
   with, and warns that it may crash. `extra` comes before Omarchy's repo in pacman, so a newer
   Arch version could replace it. `pkg-drift.sh` reports that and bootstrap puts it back.
