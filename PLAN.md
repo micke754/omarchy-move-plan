@@ -577,7 +577,15 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   does the regulating, so no program has to keep running. Tested by putting the quiet curve back:
   the fan sat at 2% while the idle chip warmed from 45 to 49 °C in 35 seconds. Our service took it
   to 25%. Not tested yet: a restart and sleep.
-- **Qwen 3.5 9B as the local model.** Memory decides it: 13 GB, shared by programs and graphics.
+- **512 MB kept for graphics.** Graphics borrows normal memory when it needs more, so the image's
+  2 GB mostly sat aside. Since 31 Dec 2026 Linux has 14.1 GB, up from 12.6 GB. That leaves more
+  room for programs, not for bigger models: `ttm.pages_limit=3145728` still caps borrowing at
+  12 GB. The PS5 loader reads the size, so only a full start applies it.
+- **All 40 graphics units.** The PS5 ships with 4 of them turned off, and these may be faulty on
+  some consoles, so test each one. On Oberon about four hours of near-constant AI work on
+  31 Dec 2026 gave no graphics errors and at most 68 °C. One model went from about 36 to 38 tokens
+  a second. Not tested yet: a demanding game.
+- **Qwen 3.5 9B as the local model.** Memory decides it: 14 GB, shared by programs and graphics.
   Qwen 4 exists in one open size, 35B-A3B, which needs 21 GB or more. Qwen 3.5 9B (4-bit) takes
   6 GB. Measured here on 30 Dec 2026 with stock `llama-cpp` on Vulkan: 48 to 53 tokens a second, 460
   to 480 when reading, 10 to 15 seconds to load, 72 °C, about 3 GB left with T3 Code open and
@@ -591,7 +599,7 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   `/opt/omarchy`, so bootstrap repeats its steps.
 - **A small panel instead of btop.** The CPU and RAM widget opens its own panel, drawn by the shell
   in the current theme. Its memory figures leave out libraries that programs share, so they are
-  lower than btop's. The GPU row's memory adds the GPU's reserved 2 GB to what it borrows from
+  lower than btop's. The GPU row's memory adds the GPU's reserved 512 MB to what it borrows from
   normal memory, so it overlaps the Memory row and is higher than "Graphics and local AI", which
   counts only the borrowed part.
 - **No `docker` group.** Membership is root without a password. Use `sudo docker`.

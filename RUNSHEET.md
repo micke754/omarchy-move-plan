@@ -397,6 +397,23 @@ package with the repo it comes from. PLAN.md section 5.1 says where to get what.
   checks for new PS5 kernels daily. Neither installs anything.
 - A program that vanished may have been closed to save memory: `journalctl -u earlyoom | grep sending`.
 
+### Graphics memory and graphics units
+
+Two startup settings on the PS5's boot partition. Bootstrap doesn't set them, because a mistake in
+`cmdline.txt` can stop Linux from starting. Back up each file first (`sudo cp FILE FILE.bak`).
+
+| Setting | File | Value |
+|---|---|---|
+| 512 MB kept for graphics, not 2 GB | `/boot/efi/vram.txt` | `20000000` (2 GB is `80000000`) |
+| All 40 graphics units, not 36 | `/boot/efi/cmdline.txt` | add `amdgpu.ps5_cu_unlock=3` to the end of its one line |
+
+- [ ] Set both by hand on a new machine, then shut down and start through the jailbreak again.
+      Warm reboot doesn't apply the memory setting.
+- Check: `cat /sys/class/drm/card*/device/mem_info_vram_total` shows `536870912`, and
+  `cat /sys/module/amdgpu/parameters/ps5_cu_unlock` shows `3`.
+- If games or the picture glitch or hang, remove `amdgpu.ps5_cu_unlock=3` first and start again.
+- Why, and what was tested: PLAN.md section 11.
+
 ### Fan and heat
 
 The fan follows a temperature curve at all times: at startup, on the lock screen and after sleep.
@@ -519,6 +536,7 @@ Docker's published ports skip the firewall: use `-p 127.0.0.1:8080:80` to keep o
       T3 Code blocks suspend while an agent is working
 - [ ] `ps5-session warm-reboot`
 - [ ] The default desktop after a real power-on (only simulated by restarting the tty1 login)
+- [ ] A demanding game for 30 to 60 minutes with all 40 graphics units on
 - [ ] A game started from Hyprland (`vkcube` works, both native and through XWayland)
 - [ ] The new bar and panels by hand: change the refresh rate once, open a KDE app after a
       theme change, and log in to Hyprland once from KDE
