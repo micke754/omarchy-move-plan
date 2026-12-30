@@ -44,8 +44,8 @@ omarchy_preinstalled_bindings = false
 omarchy_monitor_panel_settings = false
 for _, module in ipairs({
   "monitor-workspaces",
-  "bindings.media", "bindings.clipboard", "bindings.tiling", "bindings.utilities", "bindings.applications",
-  "envs", "looknfeel", "qconsole", "input", "windows", "pop",
+  "bindings.media", "bindings.clipboard", "bindings.tiling", "bindings.utilities", "bindings.dictation", "bindings.applications",
+  "envs", "looknfeel", "qconsole", "input", "windows", "pop", "dictation-backend",
 }) do
   require("default.hypr." .. module)
 end

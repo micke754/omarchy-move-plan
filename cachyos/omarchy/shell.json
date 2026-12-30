@@ -84,7 +84,7 @@
           "id": "omarchy.monitor"
         }
       ],
-      "tray": []
+      "tray": [{ "id": "superwhisper.panel" }]
     },
     "position": "top"
   },

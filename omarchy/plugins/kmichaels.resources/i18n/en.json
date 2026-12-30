@@ -1,6 +1,17 @@
 {
   "label": "CPU %1 · RAM %2",
-  "tooltip": "System usage · Click to open btop",
+  "tooltip": "System usage",
   "percent": "%1%",
-  "temperature": " · %1°"
+  "temperature": " · %1°",
+  "cpu": "CPU",
+  "memory": "Memory",
+  "degrees": "%1 °C",
+  "of": "%1 of %2",
+  "gigabytes": "%1 GB",
+  "megabytes": "%1 MB",
+  "top": "Using the most",
+  "graphics": "Graphics and local AI",
+  "quit": "Quit",
+  "confirmQuit": "Really quit?",
+  "details": "More in btop"
 }

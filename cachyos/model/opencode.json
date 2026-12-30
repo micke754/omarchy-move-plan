@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "oberon": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Oberon (local)",
+      "options": { "baseURL": "http://127.0.0.1:8090/v1" },
+      "models": {
+        "qwen3.5-9b": {
+          "name": "Qwen 3.5 9B",
+          "limit": { "context": 24576, "output": 6144 }
+        }
+      }
+    }
+  }
+}

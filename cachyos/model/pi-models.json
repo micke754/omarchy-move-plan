@@ -1,0 +1,21 @@
+{
+  "providers": {
+    "oberon": {
+      "baseUrl": "http://127.0.0.1:8090/v1",
+      "api": "openai-completions",
+      "apiKey": "none",
+      "compat": { "supportsDeveloperRole": false, "supportsReasoningEffort": false },
+      "models": [
+        {
+          "id": "qwen3.5-9b",
+          "name": "Qwen 3.5 9B (on Oberon)",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 24576,
+          "maxTokens": 6144,
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+        }
+      ]
+    }
+  }
+}

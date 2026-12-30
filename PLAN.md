@@ -561,6 +561,21 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   network. Neither changes the machine.
 - **A shortcut that survives a broken config.** Hyprland stops reading its settings at the first
   error, which would leave no keys at all. Ctrl+Alt+T is set before Omarchy's files load.
+- **Qwen 3.5 9B as the local model.** Memory decides it: 13 GB, shared by programs and graphics.
+  Qwen 4 exists in one open size, 35B-A3B, which needs 21 GB or more. Qwen 3.5 9B (4-bit) takes
+  6 GB. Measured here on 30 Dec 2026 with stock `llama-cpp` on Vulkan: 48 to 53 tokens a second, 460
+  to 480 when reading, 10 to 15 seconds to load, 72 °C, about 3 GB left with T3 Code open and
+  dictation loaded. Pi fixed two small bugs with it in 19 seconds. It is good for small edits,
+  shell commands and private text, not for large changes: use Claude or Codex for those.
+- **llama.cpp as a user service, not Omarchy's `omarchy models`.** That one needs Podman, and
+  Oberon has Docker. The context stays at 24K because people with the same graphics chip report
+  hangs above 28K. The model is the first thing Linux stops if memory runs out.
+- **Superwhisper offline, in its small version.** The full offline models would take 2 GB more
+  beside the local model. Omarchy's installer script is one of the commands left out of
+  `/opt/omarchy`, so bootstrap repeats its steps.
+- **A small panel instead of btop.** The CPU and RAM widget opens its own panel, drawn by the shell
+  in the current theme. Its memory figures leave out libraries that programs share, so they are
+  lower than btop's.
 - **No `docker` group.** Membership is root without a password. Use `sudo docker`.
 - **KDE turns Bluetooth on at login.** By default KDE restores the adapter's last state. It had
   saved "off" and appears to have reapplied it at each login, which left Bluetooth off in

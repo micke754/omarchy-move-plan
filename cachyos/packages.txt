@@ -57,6 +57,11 @@ docker-compose
 zen-browser-bin
 t3code-bin
 ncspot
+superwhisper-bin        # dictation, from Omarchy's repo like on the MacBook
+
+# --- local AI model (cachyos/model) ---
+llama-cpp
+ggml-vulkan             # runs it on the graphics chip
 
 # --- fonts ---
 ttf-jetbrains-mono-nerd

@@ -7,6 +7,8 @@
 # Safe to run again. Skip a step with SKIP_<STEP>=1:
 #   PACKAGES  pacman lists (shared/packages/arch.txt, cachyos/packages.txt)
 #   HYPR      Hyprland with Omarchy's shell and themes, lock screen, Ghostty
+#   DICTATION Superwhisper, set up like on the MacBook
+#   MODEL     local AI model (downloads 5.7 GB)
 #   SESSION   ps5-session, the boot default and the sudo password (PS5 only)
 #   DOCKER    start Docker on demand (use it with sudo)
 #   MISE      pinned dev tools (shared/mise/)
@@ -82,6 +84,8 @@ if ! skip HYPR; then
   for f in themed/hyprlock.conf.tpl hooks/theme-set.d/kde-colours; do
     put "$HERE/omarchy/$f" "$HOME/.config/omarchy/$f"
   done
+  # Tells Omarchy that Right Alt types macrons, so a short press never starts dictation.
+  put "$HERE/omarchy/keyboard-layouts" "$HOME/.config/omarchy/keyboard-layouts"
   put "$HERE/omarchy/menu.jsonc" "$HOME/.config/omarchy/extensions/omarchy-menu.jsonc"
   # The MacBook's CPU and memory widget. Here it shows the temperature too.
   for f in BarWidget.qml i18n/en.json manifest.json; do
@@ -132,6 +136,52 @@ if ! skip HYPR; then
     OMARCHY_THEME_HEADLESS=1 omarchy-theme-set "$theme"
     omarchy-hook theme-set "$theme"
   fi
+fi
+
+# --- DICTATION ------------------------------------------------------------------
+# What omarchy-install-dictation-superwhisper does on the MacBook.
+if ! skip DICTATION && command -v superwhisper >/dev/null; then
+  log "Superwhisper"
+  export OMARCHY_PATH=/opt/omarchy PATH=/opt/omarchy/bin:$PATH
+  prefs=$HOME/.config/superwhisper/preferences.json
+  if [[ ! -e $prefs ]]; then
+    # The microphone opens only while you dictate, as on the MacBook.
+    mkdir -p "$(dirname "$prefs")"
+    install -m600 /dev/stdin "$prefs" <<<'{"toggleRecordingShortcut":"Ctrl+Alt+Space","pushToTalkShortcut":"","cancelRecordingShortcut":"Escape","keepMicrophoneReady":false}'
+    if bash /usr/share/superwhisper/setup-user; then
+      superwhisper models select offline_lite >/dev/null
+      superwhisper general set linux.autoUnloadModels true >/dev/null
+      for model in cohere-transcription-nano voice-detection vocabulary; do
+        superwhisper models download "$model" >/dev/null
+      done
+    else
+      warn "Superwhisper didn't start. Run: bash /usr/share/superwhisper/setup-user"
+    fi
+  fi
+  omarchy-dictation-use superwhisper
+  if pgrep -u "$USER" -x Hyprland >/dev/null; then hyprctl --instance 0 reload || true; fi
+fi
+
+# --- MODEL ----------------------------------------------------------------------
+if ! skip MODEL; then
+  log "Local AI model"
+  models=$HOME/.local/share/models file=Qwen3.5-9B-Q4_K_M.gguf
+  if [[ ! -f $models/$file ]]; then
+    mkdir -p "$models"
+    if curl -fL --retry 5 -C - -o "$models/$file.part" "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/$file" &&
+       echo "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8  $models/$file.part" | sha256sum -c --quiet; then
+      mv "$models/$file.part" "$models/$file"
+    else
+      warn "The model didn't download. Re-run to continue."
+    fi
+  fi
+  put "$HERE/model/models.ini" "$HOME/.config/oberon/models.ini"
+  put "$HERE/model/oberon-model.service" "$HOME/.config/systemd/user/oberon-model.service"
+  # These also hold your own providers, so only seed them.
+  [[ -e $HOME/.pi/agent/models.json ]] || put "$HERE/model/pi-models.json" "$HOME/.pi/agent/models.json"
+  [[ -e $HOME/.config/opencode/opencode.json ]] || put "$HERE/model/opencode.json" "$HOME/.config/opencode/opencode.json"
+  systemctl --user daemon-reload
+  systemctl --user enable --now oberon-model.service
 fi
 
 # --- SESSION --------------------------------------------------------------------

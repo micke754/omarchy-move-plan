@@ -207,10 +207,12 @@ Bootstrap's `BAR` step restores the saved bar layout from `omarchy/bar/bar.json`
 and installs `kmichaels.resources`. It leaves dock, idle and Superwhisper
 settings alone. The widget reads local CPU and available-memory counters every
 three seconds while visible. CPU needs two samples to show a percentage. Click
-the label to open `btop`.
+the label for a small panel: CPU, memory, and the six programs that use the most.
+Point at a row to quit that program, with a second press to confirm. "More in
+btop" opens the full monitor.
 
 After reinstall, check the clock, world-clock cities and widget order. Check that
-both resource percentages appear and clicking opens `btop`. Edit the saved bar
+both resource percentages appear and clicking opens the panel. Edit the saved bar
 file if you want to keep later layout changes: bootstrap restores it on each
 run. To opt out, use `SKIP_BAR=1`; to hide the widget now, run
 `omarchy plugin disable kmichaels.resources`.
@@ -416,6 +418,29 @@ No bar after an update: press Super+Enter and run `omarchy-restart-shell`. If th
 with `journalctl --user -t omarchy-shell`, then re-run the bootstrap. If no shortcut works at all,
 Ctrl+Alt+T still opens a terminal. `ps5-session plasma` in it goes back to KDE.
 
+### Dictation: Superwhisper
+
+Installed from Omarchy's repo and set up by bootstrap like on the Mac. It also starts in KDE.
+
+- Alt+Space starts and stops. Or hold Right Alt on its own, talk, and let go: a short press still
+  types macrons. In KDE use Ctrl+Alt+Space.
+- It runs on Oberon ("Offline Lite", 0.7 GB), so no sound leaves the machine. For more accuracy
+  pick Offline (2 GB more) or Cloud in its settings.
+- The microphone opens only while you dictate. Pick which one in the settings.
+- [ ] By hand: click its bar icon, sign in or activate your licence, pick the microphone, and copy
+      your vocabulary from the Mac (`superwhisper vocab export`, then `import`)
+
+### Local AI model
+
+Qwen 3.5 9B runs on the PS5's graphics chip at `http://127.0.0.1:8090`, for this machine only.
+The first question loads it, and 10 idle minutes free its 6 GB again.
+
+- Chat: open http://127.0.0.1:8090 in Zen.
+- Code: `pi --model oberon/qwen3.5-9b`, or pick "Oberon (local)" in `opencode`. Pi suits it better,
+  because its instructions take less of the model's small memory.
+- Before a game: `systemctl --user stop oberon-model`. Afterwards: the same with `start`.
+- Another model: add it to `cachyos/model/models.ini`. Why this one: PLAN.md section 11.
+
 ### Hyprland shortcuts
 
 The keys are Omarchy's own. Super+Space opens the menu, Super+Alt+Space the apps, and Super+K
@@ -459,7 +484,7 @@ Docker's published ports skip the firewall: use `-p 127.0.0.1:8080:80` to keep o
 - [ ] `ps5-session warm-reboot`
 - [ ] The default desktop after a real power-on (only simulated by restarting the tty1 login)
 - [ ] A game started from Hyprland (`vkcube` works, both native and through XWayland)
-- [ ] The new bar and panels by hand: unlock, change the refresh rate once, open a KDE app after a
+- [ ] The new bar and panels by hand: change the refresh rate once, open a KDE app after a
       theme change, and log in to Hyprland once from KDE
 - [ ] Bluetooth stays on after logging in to KDE (bootstrap sets this)
 

@@ -1,0 +1,19 @@
+[Unit]
+Description=Local AI model on http://127.0.0.1:8090
+
+[Service]
+# models.ini gives paths from here.
+WorkingDirectory=%h
+# Websites can't use it (cors-origins). Starts empty. The first request loads the model, and 10 idle minutes unload it.
+ExecStart=/usr/bin/llama-server --host 127.0.0.1 --port 8090 --offline \
+  --cors-origins localhost \
+  --models-preset %h/.config/oberon/models.ini --models-max 1 --sleep-idle-seconds 600
+Restart=on-failure
+RestartSec=5
+# If memory runs out, stop the model before anything else.
+OOMScoreAdjust=900
+Nice=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
