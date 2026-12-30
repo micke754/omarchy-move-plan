@@ -319,7 +319,8 @@ per-device settings aren't restored by bootstrap.
 
 ## Oberon (PS5, CachyOS)
 
-KDE Plasma is the default desktop. Hyprland, set up like Omarchy, is installed beside it.
+Oberon starts in Hyprland, set up like Omarchy. KDE Plasma stays installed as the backup.
+Only one of them runs at a time.
 Why it is built this way: PLAN.md, section 11.
 
 ### Set up from scratch
@@ -361,8 +362,11 @@ Switching closes open apps, and Steam gets up to 30 seconds to save.
 |---|---|
 | Hyprland, from KDE | App launcher, "Switch to Hyprland", or `ps5-session hyprland` |
 | KDE or Gaming Mode, from Hyprland | Super+Escape |
-| Make Hyprland the default | `ps5-session default hyprland` |
-| Back to KDE as default | `ps5-session default plasma` |
+| Start in KDE from now on | `ps5-session default plasma` |
+| Back to starting in Hyprland | `ps5-session default hyprland` |
+
+If Hyprland crashes or you log out, KDE starts. If it hangs at startup, every start would hang the
+same way, so run `ps5-session default plasma` over SSH before you restart.
 
 Black screen: run `ps5-session plasma` over SSH. Without SSH, power cycle and boot Linux
 again. Logs are in `/tmp/ps5-hyprland-session.log`.

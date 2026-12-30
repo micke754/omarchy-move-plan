@@ -1,6 +1,6 @@
 #!/bin/bash
 # Sets up a CachyOS machine like the Omarchy MacBook. Written for Oberon, the PS5
-# running the PS5-CachyOS image. KDE Plasma stays the default session.
+# running the PS5-CachyOS image. Hyprland is the default session, KDE Plasma the backup.
 #
 #   git clone <this repo> ~/omarchy-move-plan && bash ~/omarchy-move-plan/cachyos/bootstrap.sh
 #
@@ -230,7 +230,7 @@ if ! skip SESSION && is_ps5; then
     } >"$HOME/.bashrc.new"
     mv "$HOME/.bashrc.new" "$HOME/.bashrc"
   fi
-  [[ -f $HOME/.config/ps5-default-session ]] || ps5-session default plasma
+  [[ -f $HOME/.config/ps5-default-session ]] || ps5-session default hyprland
   # After the files above, which it refers to. A broken file here would disable sudo.
   sudo visudo -cqf "$HERE/session/sudoers"
   sudo install -m440 "$HERE/session/sudoers" /etc/sudoers.d/zz-oberon

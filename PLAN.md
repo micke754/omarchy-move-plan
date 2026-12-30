@@ -530,6 +530,8 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   Oberon is newer. If one of its apps stops starting after an update, suspect this first.
 - **Session files beside the image's own.** The PS5 updater patches `ps5-tty-session.sh`, so
   ours is a separate `/etc/profile.d` file that sorts before it.
+- **Hyprland by default (from 31 Dec 2026).** KDE was the default while Hyprland was new. None of
+  KDE's desktop runs behind Hyprland. The one KDE program that does is KDE Connect, for the phone.
 - **KDE after any failure.** The hook writes `plasma` as the next session before it starts
   Hyprland, so a crash lands in KDE. It also applies the default on each boot, because the
   image otherwise returns to Gaming Mode after a shutdown from KDE.
