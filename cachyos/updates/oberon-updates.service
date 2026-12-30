@@ -1,0 +1,9 @@
+[Unit]
+Description=Look for updates and show a notification
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/oberon-updates notify
+# The network may not be up yet right after login.
+Restart=on-failure
+RestartSec=10min

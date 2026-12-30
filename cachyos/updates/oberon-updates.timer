@@ -1,0 +1,10 @@
+[Unit]
+Description=Look for updates once a week
+
+[Timer]
+OnCalendar=Mon 10:00
+# If Oberon was off then, look the next time it is on.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

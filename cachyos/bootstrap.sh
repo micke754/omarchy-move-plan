@@ -9,6 +9,7 @@
 #   HYPR      Hyprland with Omarchy's shell and themes, lock screen, Ghostty
 #   DICTATION Superwhisper, set up like on the MacBook
 #   MODEL     local AI model (downloads 5.7 GB)
+#   UPKEEP    memory guard, weekly notice about updates
 #   SESSION   ps5-session, the boot default and the sudo password (PS5 only)
 #   DOCKER    start Docker on demand (use it with sudo)
 #   MISE      pinned dev tools (shared/mise/)
@@ -182,6 +183,20 @@ if ! skip MODEL; then
   [[ -e $HOME/.config/opencode/opencode.json ]] || put "$HERE/model/opencode.json" "$HOME/.config/opencode/opencode.json"
   systemctl --user daemon-reload
   systemctl --user enable --now oberon-model.service
+fi
+
+# --- UPKEEP ---------------------------------------------------------------------
+if ! skip UPKEEP; then
+  log "Memory guard and update notice"
+  sudo install -Dm644 "$HERE/memory/earlyoom" /etc/default/earlyoom
+  sudo systemctl enable earlyoom.service
+  sudo systemctl restart earlyoom.service
+  put_exec "$HERE/bin/oberon-updates"
+  for unit in oberon-updates.service oberon-updates.timer; do
+    put "$HERE/updates/$unit" "$HOME/.config/systemd/user/$unit"
+  done
+  systemctl --user daemon-reload
+  systemctl --user enable --now oberon-updates.timer
 fi
 
 # --- SESSION --------------------------------------------------------------------

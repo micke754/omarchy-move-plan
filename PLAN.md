@@ -561,6 +561,10 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   network. Neither changes the machine.
 - **A shortcut that survives a broken config.** Hyprland stops reading its settings at the first
   error, which would leave no keys at all. Ctrl+Alt+T is set before Omarchy's files load.
+- **`earlyoom` instead of `systemd-oomd`.** PS5 users report full freezes when memory runs out, and
+  a freeze here can cost a trip through the jailbreak. systemd-oomd closes whole groups, and T3 Code
+  with all its agents is one group. earlyoom closes one program: the local model, then the biggest.
+  Checked with dry runs only, not with a full memory.
 - **Qwen 3.5 9B as the local model.** Memory decides it: 13 GB, shared by programs and graphics.
   Qwen 4 exists in one open size, 35B-A3B, which needs 21 GB or more. Qwen 3.5 9B (4-bit) takes
   6 GB. Measured here on 30 Dec 2026 with stock `llama-cpp` on Vulkan: 48 to 53 tokens a second, 460

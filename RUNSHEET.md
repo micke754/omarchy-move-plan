@@ -374,6 +374,13 @@ package with the repo it comes from. PLAN.md section 5.1 says where to get what.
 - "BLOCKED: this would change how the PS5 boots" means the guard worked. Pick another package.
 - If a download fails, run `ps5-update` and try again.
 
+### Updates and memory
+
+- `oberon-updates` lists newer versions of Omarchy, system packages and dev tools. It checks every
+  Monday too, or the next time Oberon is on, and shows a notification if there is news. The image
+  checks for new PS5 kernels daily. Neither installs anything.
+- A program that vanished may have been closed to save memory: `journalctl -u earlyoom | grep sending`.
+
 ### Themes and backgrounds
 
 All 24 Omarchy themes and their still backgrounds are here. Moving and intro backgrounds aren't.
@@ -438,6 +445,8 @@ The first question loads it, and 10 idle minutes free its 6 GB again.
 - Chat: open http://127.0.0.1:8090 in Zen.
 - Code: `pi --model oberon/qwen3.5-9b`, or pick "Oberon (local)" in `opencode`. Pi suits it better,
   because its instructions take less of the model's small memory.
+- T3 Code: pick Pi as the provider, then "Qwen 3.5 9B (on Oberon)". On a new machine, first turn
+  Pi on under Settings, Providers.
 - Before a game: `systemctl --user stop oberon-model`. Afterwards: the same with `start`.
 - Another model: add it to `cachyos/model/models.ini`. Why this one: PLAN.md section 11.
 

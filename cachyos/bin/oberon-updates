@@ -1,0 +1,44 @@
+#!/bin/bash
+# oberon-updates: lists newer versions. It never installs anything.
+#   oberon-updates           print the list
+#   oberon-updates notify    one notification if there is something (weekly timer)
+# The image has its own daily check for new PS5 kernels.
+set -euo pipefail
+
+# checkupdates downloads the package lists to a folder of its own, so pacman's stay as
+# they are and need no password. It ends with 2 when nothing is newer.
+db=$(mktemp -d)
+trap 'rm -rf -- "${db:?}"' EXIT
+status=0
+packages=$(CHECKUPDATES_DB=$db checkupdates --nocolor) || status=$?
+if ((status != 0 && status != 2)); then echo "Couldn't download the package lists." >&2; exit 1; fi
+
+omarchy=""
+ours=$(cat /opt/omarchy/oberon-version 2>/dev/null || true)
+latest=$(pacman -Sddp --dbpath "$db" --print-format '%v' omarchy/omarchy)
+if [[ -n $ours && $ours != "$latest" ]]; then omarchy="Omarchy $ours -> $latest"; fi
+
+# The last line is a pinned revision, which always looks outdated.
+tools=$(cd "$HOME" && mise outdated --bump --json 2>/dev/null |
+  jq -r 'to_entries[] | select(.value.latest != "HEAD") | "\(.key) \(.value.current) -> \(.value.latest)"') || tools=""
+
+if [[ ${1:-} != notify ]]; then
+  echo "== Omarchy's shell (RUNSHEET.md, \"Bar and settings panels\"):"; echo "${omarchy:-up to date}"
+  echo; echo "== System packages (ps5-update):"; echo "${packages:-up to date}"
+  echo; echo "== Dev tools (mise up --bump <tool>):"; echo "${tools:-up to date}"
+  exit
+fi
+
+parts=()
+if [[ -n $omarchy ]]; then parts+=("$omarchy"); fi
+if [[ -n $packages ]]; then parts+=("System packages: $(wc -l <<<"$packages")"); fi
+if [[ -n $tools ]]; then parts+=("Dev tools: $(wc -l <<<"$tools")"); fi
+if ((${#parts[@]} == 0)); then exit 0; fi
+# Some versions are held back on purpose, so say each thing only once.
+seen=${XDG_STATE_HOME:-$HOME/.local/state}/oberon/updates-seen
+news=$(printf '%s\n' "$omarchy" "$packages" "$tools")
+if [[ $news == "$(cat "$seen" 2>/dev/null)" ]]; then exit 0; fi
+notify-send --app-name Updates --icon system-software-update "Updates are available" \
+  "$(printf '%s\n' "${parts[@]}" "Run oberon-updates in a terminal to see them.")"
+mkdir -p "$(dirname "$seen")"
+printf '%s\n' "$news" >"$seen"

@@ -1,0 +1,5 @@
+# /etc/default/earlyoom: closes one program before a full memory can freeze Oberon.
+# Acts when less than 6% of memory and 40% of swap are free. The local AI model goes
+# first, because its service asks for that.
+# It never picks the desktop, sound, SSH or T3 Code's server, which runs the agents.
+EARLYOOM_ARGS="-r 3600 -m 6,3 -s 40,20 --avoid '^(systemd|dbus-broker|sshd|sshd-session|Hyprland|start-hyprland|quickshell|Xwayland|hyprlock|kwin_wayland|plasmashell|pipewire|pipewire-pulse|wireplumber|uwsm|t3)$'"

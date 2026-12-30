@@ -8,8 +8,9 @@ WorkingDirectory=%h
 ExecStart=/usr/bin/llama-server --host 127.0.0.1 --port 8090 --offline \
   --cors-origins localhost \
   --models-preset %h/.config/oberon/models.ini --models-max 1 --sleep-idle-seconds 600
-Restart=on-failure
-RestartSec=5
+# Also after the memory guard stopped it.
+Restart=always
+RestartSec=30
 # If memory runs out, stop the model before anything else.
 OOMScoreAdjust=900
 Nice=5
