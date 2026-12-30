@@ -113,6 +113,9 @@ fi
 # --- DOCKER ---------------------------------------------------------------------
 if ! skip DOCKER; then
   log "Docker"
+  # The image runs NetworkManager but also waits for systemd-networkd, which has no
+  # network to manage. Docker's first start would hang on that for two minutes.
+  if systemctl is-active -q NetworkManager; then sudo systemctl disable systemd-networkd-wait-online.service; fi
   sudo systemctl enable --now docker.socket
   # Same as Omarchy. Members of this group can act as root.
   sudo usermod -aG docker "$USER"
