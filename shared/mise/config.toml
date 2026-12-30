@@ -23,12 +23,12 @@ lockfile = true
 
 [tools]
 # --- runtimes ---------------------------------------------------------------
-node = "22.23.3"
-go = "1.27.2"
+node = "22.24.0"
+go = "1.27.5"
 bun = "1.4.3"
 deno = "2.9.8"
 gleam = "1.19.2"
-erlang = "28.5"
+erlang = "28.5.0.11"
 rebar = "3.28.1"
 
 # --- prebuilt binaries (GitHub releases / aqua registry) --------------------

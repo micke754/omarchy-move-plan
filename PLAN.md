@@ -348,7 +348,7 @@ pandoc, tinymist, harper, rust-analyzer, ghc/racket and more. All of these are
 in **`shared/mise/config.toml`** instead, pinned. `mise lock --platform linux-arm64`
 (run from this Mac) resolved the original **31**:
 
-- 21 prebuilt linux-arm64 downloads with checksums: node 22.23.3, go 1.27.2,
+- 21 prebuilt linux-arm64 downloads with checksums (versions then): node 22.23.3, go 1.27.2,
   bun, deno, pandoc, carapace, tinymist, harper-ls, ghcup, quarto, PowerShell,
   kepubify, databricks CLI, exercism, topiary, vale-ls, mods, slides, nufmt,
   bookokrat, pyrefly
