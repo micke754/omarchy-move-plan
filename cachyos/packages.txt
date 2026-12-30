@@ -60,6 +60,10 @@ ncspot
 pi-coding-agent         # small coding agent, suits the local model
 superwhisper-bin        # dictation, from Omarchy's repo like on the MacBook
 
+# --- games (Steam comes with the image) ---
+proton-cachyos-slr      # Proton that can add newer FSR and XeSS versions to games
+heroic-games-launcher   # Epic, GOG and Amazon games
+
 # --- upkeep ---
 earlyoom                # closes one program before a full memory freezes everything
 pacman-contrib          # checkupdates, for oberon-updates

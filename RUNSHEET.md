@@ -494,6 +494,18 @@ The first question loads it, and 10 idle minutes free its 6 GB again.
 - Before a game: `systemctl --user stop oberon-model`. Afterwards: the same with `start`.
 - Another model: add it to `cachyos/model/models.ini`. Why this one: PLAN.md section 11.
 
+### Games
+
+Steam has your Steam games, Heroic the ones from Epic, GOG and Amazon. Bootstrap installs both.
+
+- [ ] By hand: sign in to Steam, and to Epic or GOG in Heroic
+- Use "proton-cachyos" as the compatibility tool or Wine version. It can add newer upscalers.
+- To show FPS and use GameMode, set a Steam game's launch options to `gamemoderun mangohud %command%`.
+  Heroic has a switch for each in the game's settings.
+- `PROTON_FSR4_UPGRADE=1` before `gamemoderun` swaps a game's FSR 3.1 for FSR 4. Expect it to be
+  slow on this chip. Don't change upscalers in online games: anti-cheat can ban for it.
+- Stop the local model before a big game (see above), because it can take 6 GB.
+
 ### Hyprland shortcuts
 
 The keys are Omarchy's own. Super+Space opens the menu, Super+Alt+Space the apps, and Super+K
