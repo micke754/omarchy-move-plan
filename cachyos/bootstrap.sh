@@ -99,6 +99,8 @@ if ! skip HYPR; then
   mkdir -p "$HOME/.local/state/omarchy/defaults"
   [[ -f $HOME/.local/state/omarchy/defaults/editor ]] || echo helix >"$HOME/.local/state/omarchy/defaults/editor"
   put "$HERE/t3code/t3code-flags.conf" "$HOME/.config/t3code-flags.conf"
+  # Read when WirePlumber next starts.
+  put "$HERE/wireplumber/50-bluetooth-session.conf" "$HOME/.config/wireplumber/wireplumber.conf.d/50-bluetooth-session.conf"
   bash "$HERE/keyring/default-keyring.sh"
   sudo install -Dm644 "$HERE/session/mise-shims.sh" /etc/profile.d/mise-shims.sh
   # btop rewrites its own config, so only seed it and point it at the current theme.

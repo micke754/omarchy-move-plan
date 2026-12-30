@@ -596,6 +596,10 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
 - **KDE turns Bluetooth on at login.** By default KDE restores the adapter's last state. It had
   saved "off" and appears to have reapplied it at each login, which left Bluetooth off in
   Hyprland too. Bootstrap sets `launchState=enable` in `bluedevilglobalrc`.
+- **Bluetooth audio ignores session changes.** WirePlumber restarts its Bluetooth part whenever
+  the login session changes. After switching to KDE and back within 20 seconds it logged
+  "Address already in use", and earbuds connected without an audio output.
+  `cachyos/wireplumber/50-bluetooth-session.conf` turns that off, as Oberon has one user.
 
 ## Sources
 

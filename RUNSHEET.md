@@ -346,6 +346,8 @@ If an app says secure storage or the keyring is unavailable, quit it fully and o
 If that doesn't help, check `systemctl --user status gnome-keyring-daemon`.
 
 If the Bluetooth menu says "Resource Not Ready", the adapter is off: run `bluetoothctl power on`.
+If earbuds are connected but missing from the audio outputs, run
+`systemctl --user restart wireplumber`, then reconnect them.
 
 Wi-Fi is off by choice, because Oberon has a network cable and its Wi-Fi shares a chip with
 Bluetooth. Bootstrap doesn't set this. Off: `nmcli radio wifi off`. Without a cable, use `on`.
@@ -514,6 +516,7 @@ Docker's published ports skip the firewall: use `-p 127.0.0.1:8080:80` to keep o
 - [ ] The new bar and panels by hand: change the refresh rate once, open a KDE app after a
       theme change, and log in to Hyprland once from KDE
 - [ ] Bluetooth stays on after logging in to KDE (bootstrap sets this)
+- [ ] Earbuds still work as an output after switching to KDE and back (bootstrap sets this)
 
 ## If something goes wrong
 
