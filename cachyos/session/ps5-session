@@ -10,16 +10,28 @@
 # script starts whatever ~/.config/ps5-next-session names.
 set -euo pipefail
 
-config=${XDG_CONFIG_HOME:-${HOME:-}/.config} # _switch runs as root without HOME and gets the path passed in
+self=/usr/local/bin/ps5-session
+config=${HOME:-}/.config # unset in the root commands, which don't use it
 default_file=$config/ps5-default-session
 
 valid() { case ${1:-} in plasma|hyprland|gamescope) ;; *) sed -n '2,7s/^# \{0,1\}//p' "$0" >&2; exit 2 ;; esac; }
+
+# The only part sudo allows without a password (session/sudoers). Everything it acts on
+# comes from sudo or from the fixed list of targets, never from the caller.
+start_as_root() {
+  local target=${1:-} user=${SUDO_USER:?run this through sudo}
+  if [[ $target == warm-reboot ]]; then
+    exec systemd-run --quiet --no-block --collect --unit=ps5-warm-reboot "$self" _warm-reboot
+  fi
+  valid "$target"
+  exec systemd-run --quiet --no-block --collect --unit=ps5-session-switch "$self" _switch "$user" "$target"
+}
 
 # Runs as root in its own system unit, so it outlives the session it closes.
 # Same order as the image's ps5-warm-desktop: stop getty first so it can't
 # respawn a login halfway, let Steam save, then wait for the GPU to be released.
 switch_as_root() {
-  local user=$1 target=$2 file=$3 user_ctl i
+  local user=$1 target=$2 user_ctl i
   local compositors='gamescope-wl|gamescope|Xwayland|kwin_wayland_wr|kwin_wayland|plasmashell|Hyprland|start-hyprland'
   user_ctl=(systemctl --user -M "$user@")
 
@@ -42,11 +54,14 @@ switch_as_root() {
   done
   "${user_ctl[@]}" reset-failed || true
 
-  # Last, because the image's launcher writes "gamescope" when Plasma exits.
-  printf '%s\n' "$target" >"$file"
-  chown "$user:" "$file"
-  # The login hook applies the boot default until this marker exists.
-  [[ -e /tmp/ps5-session-booted-$(id -u "$user") ]] || touch "/tmp/ps5-session-booted-$(id -u "$user")"
+  # Last, because the image's launcher writes "gamescope" when Plasma exits. As the user,
+  # because root would follow a link placed there. The markers tell the login hook that
+  # the boot default is dealt with and that this switch was asked for.
+  runuser -u "$user" -- sh -c '
+    printf "%s\n" "$1" >"$2/.config/ps5-next-session"
+    [ -e "/tmp/ps5-session-booted-$(id -u)" ] || : >"/tmp/ps5-session-booted-$(id -u)"
+    : >"/tmp/ps5-session-requested-$(id -u)"
+  ' sh "$target" "$(getent passwd "$user" | cut -d: -f6)" || true
   systemctl start getty@tty1.service
   chvt 1
 }
@@ -64,10 +79,11 @@ warm_reboot_as_root() {
 }
 
 case ${1:-status} in
-  _switch) switch_as_root "$2" "$3" "$4" ;;
+  _start) start_as_root "${2:-}" ;;
+  _switch) switch_as_root "$2" "$3" ;;
   _warm-reboot) warm_reboot_as_root ;;
   warm-reboot)
-    sudo systemd-run --quiet --no-block --collect --unit=ps5-warm-reboot "$(readlink -f "$0")" _warm-reboot
+    sudo -n "$self" _start warm-reboot
     ;;
   status)
     echo "default: $(cat "$default_file" 2>/dev/null || echo plasma)"
@@ -81,7 +97,6 @@ case ${1:-status} in
   *)
     valid "$1"
     if [[ $1 == hyprland ]] && ! command -v Hyprland >/dev/null; then echo "Hyprland is not installed." >&2; exit 1; fi
-    sudo systemd-run --quiet --no-block --collect --unit="ps5-session-$$" \
-      "$(readlink -f "$0")" _switch "$(id -un)" "$1" "$config/ps5-next-session"
+    sudo -n "$self" _start "$1"
     ;;
 esac

@@ -332,7 +332,6 @@ bash ~/omarchy-move-plan/cachyos/bootstrap.sh
 It restores packages, both desktops' settings, session switching, Docker, mise tools and
 dotfiles. By hand afterwards:
 
-- [ ] Full boot once, so your user gets Docker access
 - [ ] Wallpaper: copy an image to `~/.config/hypr/background` (any format, no extension)
 - [ ] `gh auth login`, `git config --global user.name` and `user.email`
 - [ ] Zen: finish the welcome screen, sign in. Spotify: run `ncspot` and sign in
@@ -342,6 +341,10 @@ dotfiles. By hand afterwards:
 
 If an app says secure storage or the keyring is unavailable, quit it fully and open it again.
 If that doesn't help, check `systemctl --user status gnome-keyring-daemon`.
+
+`sudo` asks for the login password, and Docker needs `sudo docker`. Changing the PS5's colour
+mode and opening PS5 Hardware Control show a password window. If `sudo` itself breaks, use
+`pkexec rm /etc/sudoers.d/zz-oberon` in a desktop terminal.
 
 ### Switch desktop
 

@@ -1,0 +1,12 @@
+#!/bin/bash
+# Steam's "Switch to Desktop" and the "Return to Gaming Mode" icon call this by name.
+# It comes before the image's /usr/bin version, which sudo refuses (see sudoers).
+set -euo pipefail
+case ${1:-gamescope} in
+  gamescope)
+    /usr/local/bin/ps5-splash gaming --mark-only 2>/dev/null || true
+    exec /usr/local/bin/ps5-session gamescope
+    ;;
+  desktop|plasma|plasma-wayland|plasmax11) exec /usr/local/bin/ps5-session plasma ;;
+  *) echo "steamos-session-select: unrecognised session '$1'" >&2; exit 1 ;;
+esac

@@ -1,0 +1,16 @@
+# /etc/sudoers.d/zz-oberon: sudo asks for a password. The last matching rule wins,
+# and "zz" sorts after the image's "wheel" file, which allows everything without one.
+%wheel ALL=(ALL:ALL) PASSWD: ALL
+
+# These run without a terminal to type in. The exact arguments are the whole list, so
+# never add a wildcard, or a script that writes to a file the user picks.
+%wheel ALL=(root) NOPASSWD: /usr/local/bin/ps5-session _start plasma, \
+                            /usr/local/bin/ps5-session _start hyprland, \
+                            /usr/local/bin/ps5-session _start gamescope, \
+                            /usr/local/bin/ps5-session _start warm-reboot
+
+# The image runs this when Gaming Mode ends by itself. As root it changes the owner of a
+# file in the user's home, which can be a link to any file. Refuse it without asking for a
+# password on a blank screen. ps5-hyprland-session.sh then starts KDE.
+Defaults!/usr/bin/steamos-session-select !authenticate
+%wheel ALL=(root) !/usr/bin/steamos-session-select

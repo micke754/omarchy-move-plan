@@ -296,8 +296,8 @@ Terminals use Ctrl+Shift+C/V, or Omarchy's Super+C/V.
 3. **pacman, Omarchy's repo.** Already there on the Mac. On Oberon it is last in
    `/etc/pacman.conf`, so Oberon's versions win when both have a package.
 4. **Flathub**, for desktop apps, preferring ones marked verified. x86 only in practice.
-5. **AUR**, only as a one-off after reading the recipe together. Anyone can publish there, and
-   Oberon's `sudo` needs no password, so Oberon has no AUR helper.
+5. **AUR**, only as a one-off after reading the recipe together. Anyone can publish there, so
+   Oberon has no AUR helper.
 
 Keep each tool in one place, and add it to a list here before installing it. `pkg-drift.sh` in
 `omarchy/` and `cachyos/` shows what was missed.
@@ -533,6 +533,13 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   setup: `gnome-keyring` with a default keyring that is always unlocked, because autologin
   has no password to unlock it with. The Mac's disk is encrypted and Oberon's isn't, so
   whoever has Oberon's disk can read the sign-ins saved there.
+- **`sudo` asks for a password.** The image allows everything without one, so any agent could
+  become root. Desktop switching and warm reboot are exempt, by exact argument
+  (`cachyos/session/sudoers`). The image's `steamos-session-select` is refused instead of
+  exempt, because as root it changes the owner of a file that the user can replace with a
+  link. Ours takes its place on the PATH, and the login hook covers a Gaming Mode crash.
+  This stops accidents and careless agents, not code that waits to steal the password.
+- **No `docker` group.** Membership is root without a password. Use `sudo docker`.
 - **KDE set to Breeze Dark.** Plasma writes its colours to the user's `kdeglobals`, which
   Hyprland's KDE apps read too, so a separate dark setting for Hyprland doesn't work.
 

@@ -7,8 +7,8 @@
 # Safe to run again. Skip a step with SKIP_<STEP>=1:
 #   PACKAGES  pacman lists (shared/packages/arch.txt, cachyos/packages.txt)
 #   HYPR      Hyprland, Waybar, launcher, notifications, lock screen, Ghostty
-#   SESSION   ps5-session and the boot default (PS5 only)
-#   DOCKER    start Docker on demand and let this user run it
+#   SESSION   ps5-session, the boot default and the sudo password (PS5 only)
+#   DOCKER    start Docker on demand (use it with sudo)
 #   MISE      pinned dev tools (shared/mise/)
 #   DOTFILES  stow your dotfiles (backs up what they replace)
 #   BASH      vi keybindings in ~/.bashrc
@@ -112,6 +112,7 @@ fi
 if ! skip SESSION && is_ps5; then
   log "Session switching"
   put_exec "$HERE/session/ps5-session"
+  put_exec "$HERE/session/steamos-session-select"
   sudo install -Dm644 "$HERE/session/ps5-hyprland-session.sh" /etc/profile.d/ps5-hyprland-session.sh
   sudo install -Dm644 "$HERE/applications/switch-to-hyprland.desktop" /usr/local/share/applications/switch-to-hyprland.desktop
   sudo install -Dm644 "$HERE/session/getty-session-type.conf" /etc/systemd/system/getty@tty1.service.d/session-type.conf
@@ -128,6 +129,9 @@ if ! skip SESSION && is_ps5; then
     mv "$HOME/.bashrc.new" "$HOME/.bashrc"
   fi
   [[ -f $HOME/.config/ps5-default-session ]] || ps5-session default plasma
+  # After the files above, which it refers to. A broken file here would disable sudo.
+  sudo visudo -cqf "$HERE/session/sudoers"
+  sudo install -m440 "$HERE/session/sudoers" /etc/sudoers.d/zz-oberon
 fi
 
 # --- DOCKER ---------------------------------------------------------------------
@@ -137,8 +141,8 @@ if ! skip DOCKER; then
   # network to manage. Docker's first start would hang on that for two minutes.
   if systemctl is-active -q NetworkManager; then sudo systemctl disable systemd-networkd-wait-online.service; fi
   sudo systemctl enable --now docker.socket
-  # Same as Omarchy. Members of this group can act as root.
-  sudo usermod -aG docker "$USER"
+  # Unlike Omarchy. This group gives root without a password, so use "sudo docker".
+  if id -nG "$USER" | grep -qw docker; then sudo gpasswd -d "$USER" docker; fi
 fi
 
 if ! skip MISE; then step_mise; fi

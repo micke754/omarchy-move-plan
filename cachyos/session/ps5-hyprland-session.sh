@@ -10,16 +10,27 @@ _ps5_hyprland_session() {
 
   local config=${XDG_CONFIG_HOME:-$HOME/.config}
   local next=$config/ps5-next-session booted=/tmp/ps5-session-booted-$(id -u)
+  local requested=/tmp/ps5-session-requested-$(id -u)
   local log=/tmp/ps5-hyprland-session.log session i rv=0
 
   # The image writes "gamescope" whenever Plasma exits, shutdown included, so
   # without this a restart from KDE comes back in Gaming Mode. /tmp is a tmpfs.
   if [ ! -e "$booted" ]; then
-    : >"$booted"
+    : >"$booted"; : >"$requested"
     cat "$config/ps5-default-session" 2>/dev/null >"$next" || echo plasma >"$next"
   fi
 
   read -r session <"$next" 2>/dev/null
+
+  # Nobody asked for Gaming Mode, so the last one crashed or Steam was closed. Go to KDE,
+  # as the image intends. Its own way there needs root (see session/sudoers).
+  if [ "$session" = gamescope ] && [ ! -e "$requested" ]; then
+    echo "$(date) Gaming Mode ended by itself, starting KDE" >>"$log"
+    if ps5-session plasma; then sleep 120; exit 0; fi
+    echo plasma >"$next"
+  fi
+  rm -f "$requested"
+
   [ "$session" = hyprland ] || return 0
 
   # Whatever happens to Hyprland, the next login on tty1 is KDE.
