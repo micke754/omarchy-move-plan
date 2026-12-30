@@ -346,6 +346,9 @@ If that doesn't help, check `systemctl --user status gnome-keyring-daemon`.
 
 If the Bluetooth menu says "Resource Not Ready", the adapter is off: run `bluetoothctl power on`.
 
+Wi-Fi is off by choice, because Oberon has a network cable and its Wi-Fi shares a chip with
+Bluetooth. Bootstrap doesn't set this. Off: `nmcli radio wifi off`. Without a cable, use `on`.
+
 `sudo` asks for the login password, and Docker needs `sudo docker`. Changing the PS5's colour
 mode and opening PS5 Hardware Control show a password window. If `sudo` itself breaks, use
 `pkexec rm /etc/sudoers.d/zz-oberon` in a desktop terminal.
