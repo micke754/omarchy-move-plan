@@ -16,13 +16,16 @@ warn() { printf '\033[1;33m!!  %s\033[0m\n' "$*" >&2; }
 skip() { local var="SKIP_$1"; [[ ${!var:-0} == 1 ]]; }
 list() { sed -e 's/[[:space:]]*#.*$//' -e '/^[[:space:]]*$/d' "$1"; }
 
-# Install a file, keeping a .bak of an existing different one.
+# Install a file, keeping a .bak of an existing different one. The rename means a
+# program watching its config, such as Hyprland, never sees the file missing.
 put() {
   local src=$1 dest=$2
-  if [[ -f $dest && ! -L $dest ]] && ! cmp -s "$src" "$dest"; then
+  if [[ -f $dest && ! -L $dest ]]; then
+    if cmp -s "$src" "$dest"; then return 0; fi
     cp "$dest" "$dest.bak.$(date +%s)"
   fi
-  install -Dm644 "$src" "$dest"
+  install -Dm644 "$src" "$dest.new"
+  mv -fT "$dest.new" "$dest"
 }
 
 clone_dotfiles() {
