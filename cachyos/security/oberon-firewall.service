@@ -1,0 +1,14 @@
+[Unit]
+Description=Oberon's firewall
+Wants=network-pre.target
+Before=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/nft -f /etc/oberon/firewall.nft
+ExecReload=/usr/bin/nft -f /etc/oberon/firewall.nft
+ExecStop=/usr/bin/nft destroy table inet oberon
+
+[Install]
+WantedBy=multi-user.target

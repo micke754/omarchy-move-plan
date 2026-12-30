@@ -45,6 +45,8 @@ cp -P "$work"/usr/bin/omarchy* "$tree/bin/"
     omarchy-device-{gpu,keyboard}* omarchy-crash-watch omarchy-toggle-{hybrid-gpu,suspend,crash-capture} \
     omarchy-theme-set-{browser-policy,splash-*}
 )
+# The launcher's own "remove this app". It asks first, and the pacman guard applies.
+cp -P "$work"/usr/bin/omarchy-remove-launcher-entry "$tree/bin/"
 rm -rf "${tree:?}/install" "${tree:?}/migrations" "${tree:?}/etc-overrides"
 
 # Oberon's versions of the commands that would touch the screen, the session or root.

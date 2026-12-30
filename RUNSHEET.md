@@ -405,10 +405,16 @@ Click an icon in the bar, or use the keys:
   only creates the second one if it is missing, and doesn't restore the first.
 
 The shell doesn't update with the system. Run `cachyos/bootstrap.sh` again to get the newest
-stable version. `pkg-drift.sh` says when there is one.
+stable version. `pkg-drift.sh` says when there is one. To check it for problems first:
+
+```bash
+sudo pacman -Swdd omarchy/omarchy omarchy/omarchy-settings
+bash ~/omarchy-move-plan/tests/cachyos-omarchy.sh
+```
 
 No bar after an update: press Super+Enter and run `omarchy-restart-shell`. If that fails, see why
-with `journalctl --user -t omarchy-shell`, then re-run the bootstrap.
+with `journalctl --user -t omarchy-shell`, then re-run the bootstrap. If no shortcut works at all,
+Ctrl+Alt+T still opens a terminal. `ps5-session plasma` in it goes back to KDE.
 
 ### Hyprland shortcuts
 
@@ -423,6 +429,27 @@ lists every key. Differences from Omarchy:
   screen recording and laptop entries are left out.
 - The DNS buttons in the Wi-Fi panel only tell you to use KDE's settings or `nmtui`.
 - Personal tweaks go in `~/.config/hypr/local.lua`, which bootstrap never touches.
+
+### Security: key-only SSH and the firewall
+
+Not on yet, and bootstrap doesn't turn it on. Do this at Oberon, with a second computer that
+logs in to it:
+
+1. On the other computer: `ssh-copy-id steam@oberon.local`. If it has no key, run `ssh-keygen` first.
+2. On Oberon: `bash ~/omarchy-move-plan/cachyos/security/lockdown.sh try`. Both go off again after
+   10 minutes, so a mistake can't lock you out.
+3. Check T3 Code from the other computer and your phone, KDE Connect and Steam Remote Play.
+4. On the other computer, log in again with `ssh`, then run `lockdown.sh keep` there (same path).
+
+Without step 4, a restart within those 10 minutes leaves SSH on keys only, with no firewall.
+`lockdown.sh undo` turns both off, at any time.
+
+The home network can still reach SSH, T3 Code, KDE Connect, Steam Remote Play and Steam's local
+transfers. For another port, such as a dev server you open on your phone, add it to
+`cachyos/security/firewall.nft` and run `try` and `keep` again. T3 Connect needs no port.
+Docker's published ports skip the firewall: use `-p 127.0.0.1:8080:80` to keep one private.
+
+- [ ] SSH key added and `lockdown.sh keep` done
 
 ### Not tested yet
 

@@ -551,6 +551,16 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   exempt, because as root it changes the owner of a file that the user can replace with a
   link. Ours takes its place on the PATH, and the login hook covers a Gaming Mode crash.
   This stops accidents and careless agents, not code that waits to steal the password.
+- **SSH and firewall settings that undo themselves.** `cachyos/security/lockdown.sh` turns them on
+  for 10 minutes, and only keeps them from a new SSH login that used a key. SSH is the way back
+  from a black screen, so a lock-out would cost a trip through the jailbreak. The rules use
+  their own nftables table and never flush the others, which would delete Docker's.
+- **Tests for Omarchy updates.** `tests/cachyos-omarchy.sh` builds the copy in a temporary folder
+  and looks for commands that are called but missing, edits that no longer fit, and settings
+  Hyprland rejects. `tests/cachyos-security.sh` tries the firewall and SSH rules in a private
+  network. Neither changes the machine.
+- **A shortcut that survives a broken config.** Hyprland stops reading its settings at the first
+  error, which would leave no keys at all. Ctrl+Alt+T is set before Omarchy's files load.
 - **No `docker` group.** Membership is root without a password. Use `sudo docker`.
 - **KDE turns Bluetooth on at login.** By default KDE restores the adapter's last state. It had
   saved "off" and appears to have reapplied it at each login, which left Bluetooth off in

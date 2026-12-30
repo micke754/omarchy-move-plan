@@ -1,0 +1,33 @@
+#!/usr/bin/nft -f
+# Oberon's firewall: only the home network can start a connection to this machine.
+# It has a table of its own and never flushes the others, which would break Docker.
+# Connections that Oberon starts (T3 Connect, Steam, downloads) are not limited.
+# Ports that Docker publishes don't pass through here. Publish on 127.0.0.1 to keep
+# one private: docker run -p 127.0.0.1:8080:80
+destroy table inet oberon
+table inet oberon {
+  chain input {
+    type filter hook input priority filter; policy drop;
+
+    ct state established,related accept
+    ct state invalid drop
+    iif lo accept
+    iifname { "docker0", "br-*" } accept comment "containers to this machine"
+    meta l4proto { icmp, icmpv6 } accept
+    udp sport 67 udp dport 68 accept comment "DHCP"
+    ip6 saddr fe80::/10 udp dport 546 accept comment "DHCPv6"
+
+    ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16 } jump home
+    ip6 saddr { fe80::/10, fc00::/7 } jump home
+  }
+
+  chain home {
+    tcp dport 22 accept comment "SSH"
+    tcp dport 3773 accept comment "T3 Code, direct connections"
+    udp dport 5353 accept comment "finding devices by name (mDNS)"
+    tcp dport 1714-1764 accept comment "KDE Connect"
+    udp dport 1714-1764 accept comment "KDE Connect"
+    tcp dport { 27036, 27037, 27040 } accept comment "Steam Remote Play and local game transfers"
+    udp dport 27031-27036 accept comment "Steam Remote Play"
+  }
+}

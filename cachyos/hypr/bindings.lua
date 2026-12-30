@@ -33,6 +33,8 @@ for _, keys in ipairs({
   "SUPER + CTRL + P", "SUPER + CTRL + ALT + B", -- battery
   "SUPER + CTRL + Delete", "SUPER + CTRL + ALT + Delete", -- laptop screen
   "SUPER + SHIFT + CTRL + ALT + C", "ALT + PRINT", "SUPER + ALT + code:34", "SUPER + ALT + code:35", -- screen recording
+  "XF86KbdBrightnessUp", "XF86KbdBrightnessDown", "XF86KbdLightOnOff", -- keyboard backlight
+  "CTRL + XF86MonBrightnessUp", "CTRL + XF86MonBrightnessDown",
 }) do
   hl.unbind(keys)
 end

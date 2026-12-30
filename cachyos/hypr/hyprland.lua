@@ -28,6 +28,12 @@ end
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 oberon_monitor(display.scale, display.refresh)
 
+-- --- rescue -------------------------------------------------------------------
+-- Hyprland stops at the first error in here, for example when an Omarchy update has
+-- moved a file. What was set before that still works, so have a terminal by now.
+-- "ps5-session plasma" in it goes back to KDE.
+hl.bind("CTRL + ALT + T", hl.dsp.exec_cmd("ghostty"), { description = "Terminal (always works)" })
+
 -- --- Omarchy --------------------------------------------------------------------
 -- The same list as default/hypr/omarchy.lua, without its autostart and monitor rules.
 dofile(omarchy .. "/default/hypr/bootstrap.lua")
