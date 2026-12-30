@@ -36,7 +36,8 @@ harper-ls = "3.3.0"
 ghcup = "0.2.6.2"
 "github:quarto-dev/quarto-cli" = "1.11.9"
 "github:PowerShell/PowerShell" = "7.7.0"
-"github:pgaskin/kepubify" = "5.0.0"
+# mise picks the 32-bit Linux build on x86_64 without the explicit name.
+"github:pgaskin/kepubify" = { version = "5.0.0", platforms = { linux-x64 = { asset_pattern = "kepubify-linux-64bit" }, linux-arm64 = { asset_pattern = "kepubify-linux-arm64" } } }
 "github:databricks/cli" = "1.30.0"
 "github:exercism/cli" = "3.5.9"
 "github:tweag/topiary" = "0.8.0"
@@ -46,7 +47,7 @@ ghcup = "0.2.6.2"
 "github:nushell/nufmt" = "0.1.6"
 "github:bugzmanov/bookokrat" = "0.3.14"
 "github:facebook/pyrefly" = "1.5.2"
-"github:zenbu-labs/terminal-browser" = { version = "0.19.0", asset_pattern = "terminal-browser-linux-arm64.tar.gz", strip_components = 1, bin_path = "bin" }
+"github:zenbu-labs/terminal-browser" = { version = "0.19.0", strip_components = 1, bin_path = "bin", platforms = { linux-x64 = { asset_pattern = "terminal-browser-linux-x64.tar.gz" }, linux-arm64 = { asset_pattern = "terminal-browser-linux-arm64.tar.gz" } } }
 
 # --- built from source (needs rustup / go, both handled by bootstrap) -------
 # Only what Helix uses. Toys (wiki-tui, speedtest-rs, bk, porsmo) were dropped

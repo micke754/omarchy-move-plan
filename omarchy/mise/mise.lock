@@ -15,6 +15,26 @@ url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.3/bun-linux-aar
 checksum = "sha256:8de8a0003cc2707bb555887e3d450e24e1edf3f605f491393e89ed61a8853420"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.3/bun-linux-aarch64-musl.zip"
 
+[tools.bun."platforms.linux-x64"]
+checksum = "sha256:3e730528d89775f03f87f05c06787c4df4099d0a37f3f252e7b829cb23816e18"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.3/bun-linux-x64.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/626788717"
+
+[tools.bun."platforms.linux-x64-baseline"]
+checksum = "sha256:1fc2edac843102909e3a1be1d8d9802cc6071cf074e67e88231f4ffe0f8b397b"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.3/bun-linux-x64-baseline.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/626789490"
+
+[tools.bun."platforms.linux-x64-musl"]
+checksum = "sha256:6e9ea98554ea0d05efda5840ae292618aaa3adefd66b0853520c5c86a37eac9c"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.3/bun-linux-x64-musl.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/626789157"
+
+[tools.bun."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:4b5b0b5503f6ebf15161e8c56eb5a263134c05cd98a86dc11ee43ac5bda9862e"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.3/bun-linux-x64-musl-baseline.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/626788960"
+
 [[tools.carapace]]
 version = "1.8.5"
 backend = "aqua:carapace-sh/carapace-bin"
@@ -31,6 +51,12 @@ checksum = "sha256:20e535215f9eeeb8257b3a2d5e9be909e676ca8bdb54cf2b26c03542337fe
 checksum_source = "mise-versions"
 url = "https://github.com/carapace-sh/carapace-bin/releases/download/v1.8.5/carapace-bin_1.8.5_linux_arm64.tar.gz"
 url_api = "https://api.github.com/repos/carapace-sh/carapace-bin/releases/assets/782913291"
+
+[tools.carapace."platforms.linux-x64"]
+checksum = "sha256:e0543a02199ecec90fc4f0dc2c5bd52bdc995b72a9f3c4788f82b13d62669436"
+checksum_source = "mise-versions"
+url = "https://github.com/carapace-sh/carapace-bin/releases/download/v1.8.5/carapace-bin_1.8.5_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/carapace-sh/carapace-bin/releases/assets/782913494"
 
 [[tools."cargo:https://github.com/estin/simple-completion-language-server"]]
 version = "rev:9dfbecdcf2491bb12beafc27f21e47000eded406"
@@ -50,6 +76,10 @@ url = "https://dl.deno.land/release/v2.9.8/deno-aarch64-unknown-linux-gnu.zip"
 checksum = "sha256:2664fcd6a58a37676449e5750ef2140cd46c18f2bbc08be0e03cbcb26ca4de22"
 url = "https://dl.deno.land/release/v2.9.8/deno-aarch64-unknown-linux-gnu.zip"
 
+[tools.deno."platforms.linux-x64"]
+checksum = "sha256:a39762429792913fe762ef0b59c9cba41dbd38195984da99221a193b13d97b40"
+url = "https://dl.deno.land/release/v2.9.8/deno-x86_64-unknown-linux-gnu.zip"
+
 [[tools.ghcup]]
 version = "0.2.6.2"
 backend = "aqua:haskell/ghcup-hs"
@@ -62,6 +92,10 @@ url = "https://downloads.haskell.org/~ghcup/0.2.6.2/aarch64-linux-ghcup-0.2.6.2"
 [tools.ghcup."platforms.linux-arm64-musl"]
 checksum = "sha256:65a5f05120288ee4f1a81d28825374b6af317456a351a586adfce90c6dc29e3b"
 url = "https://downloads.haskell.org/~ghcup/0.2.6.2/aarch64-linux-ghcup-0.2.6.2"
+
+[tools.ghcup."platforms.linux-x64"]
+checksum = "sha256:9ed5da5449b48043a0d17e767c05d2ef585e25a639bb934329496c6d2fad9cf8"
+url = "https://downloads.haskell.org/~ghcup/0.2.6.2/x86_64-linux-ghcup-0.2.6.2"
 
 [[tools."github:PowerShell/PowerShell"]]
 version = "7.7.0"
@@ -80,6 +114,12 @@ checksum_source = "mise-versions"
 url = "https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/powershell-7.7.0-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/PowerShell/PowerShell/releases/assets/732755412"
 
+[tools."github:PowerShell/PowerShell"."platforms.linux-x64"]
+checksum = "sha256:c89d9c682d2c403dfe726f3df948e359675235a5bd6fab535776de69729ca0cb"
+checksum_source = "mise-versions"
+url = "https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/powershell-7.7.0-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/PowerShell/PowerShell/releases/assets/732755786"
+
 [[tools."github:bugzmanov/bookokrat"]]
 version = "0.3.14"
 backend = "github:bugzmanov/bookokrat"
@@ -96,6 +136,12 @@ checksum = "sha256:ef58db0044988d2576950ff97944e626f844d50b45c5b4ce668a0bce3b9dc
 checksum_source = "mise-versions"
 url = "https://github.com/bugzmanov/bookokrat/releases/download/v0.3.14/bookokrat-v0.3.14-aarch64-unknown-linux-gnu.tar.gz"
 url_api = "https://api.github.com/repos/bugzmanov/bookokrat/releases/assets/650557727"
+
+[tools."github:bugzmanov/bookokrat"."platforms.linux-x64"]
+checksum = "sha256:9f166acf8eab272ed517cca5225bbcae436b347f17e139a7b3b29bda78466e60"
+checksum_source = "mise-versions"
+url = "https://github.com/bugzmanov/bookokrat/releases/download/v0.3.14/bookokrat-v0.3.14-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/bugzmanov/bookokrat/releases/assets/650555495"
 
 [[tools."github:charmbracelet/mods"]]
 version = "1.8.1"
@@ -114,6 +160,12 @@ checksum_source = "mise-versions"
 url = "https://github.com/charmbracelet/mods/releases/download/v1.8.1/mods_1.8.1_Linux_arm64.tar.gz"
 url_api = "https://api.github.com/repos/charmbracelet/mods/releases/assets/271757205"
 
+[tools."github:charmbracelet/mods"."platforms.linux-x64"]
+checksum = "sha256:a3313f3064f7c104835e1f9c53788524cfafc1675c1e18fca786b7051766745d"
+checksum_source = "mise-versions"
+url = "https://github.com/charmbracelet/mods/releases/download/v1.8.1/mods_1.8.1_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/mods/releases/assets/271757207"
+
 [[tools."github:databricks/cli"]]
 version = "1.30.0"
 backend = "github:databricks/cli"
@@ -129,6 +181,12 @@ provenance = "github-attestations"
 checksum = "sha256:4b4e994f8de2f1772716d7cda29987497f7f73f6c4333049fbe42a1e5c7141fd"
 url = "https://github.com/databricks/cli/releases/download/v1.30.0/databricks_cli_1.30.0_linux_arm64.tar.gz"
 url_api = "https://api.github.com/repos/databricks/cli/releases/assets/827729106"
+provenance = "github-attestations"
+
+[tools."github:databricks/cli"."platforms.linux-x64"]
+checksum = "sha256:3f0d357ff57834e0fb46819ab1e02444a3c9df062060a0a527f4335f2deecb38"
+url = "https://github.com/databricks/cli/releases/download/v1.30.0/databricks_cli_1.30.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/databricks/cli/releases/assets/827729028"
 provenance = "github-attestations"
 
 [[tools."github:errata-ai/vale-ls"]]
@@ -148,6 +206,12 @@ checksum_source = "mise-versions"
 url = "https://github.com/errata-ai/vale-ls/releases/download/v0.6.0/vale-ls-aarch64-unknown-linux-gnu.zip"
 url_api = "https://api.github.com/repos/errata-ai/vale-ls/releases/assets/603872206"
 
+[tools."github:errata-ai/vale-ls"."platforms.linux-x64"]
+checksum = "sha256:1cf1c3dc56554b2fbf9df8795fa99e1cbf6abf76ab99e801346ee683ad18bc73"
+checksum_source = "mise-versions"
+url = "https://github.com/errata-ai/vale-ls/releases/download/v0.6.0/vale-ls-x86_64-unknown-linux-gnu.zip"
+url_api = "https://api.github.com/repos/errata-ai/vale-ls/releases/assets/603871987"
+
 [[tools."github:exercism/cli"]]
 version = "3.5.9"
 backend = "github:exercism/cli"
@@ -164,6 +228,12 @@ checksum = "sha256:f4959f5bfa6ee4b2ac198b103a92d23c7be0bd39bd0e7ace02962ad7d7ad8
 checksum_source = "mise-versions"
 url = "https://github.com/exercism/cli/releases/download/v3.5.9/exercism-3.5.9-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/exercism/cli/releases/assets/660208120"
+
+[tools."github:exercism/cli"."platforms.linux-x64"]
+checksum = "sha256:c1e1f71451e34575afe9c83d0b9a4a0d1497b0f57f2016679bed3773f89f867d"
+checksum_source = "mise-versions"
+url = "https://github.com/exercism/cli/releases/download/v3.5.9/exercism-3.5.9-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/exercism/cli/releases/assets/660208159"
 
 [[tools."github:facebook/pyrefly"]]
 version = "1.5.2"
@@ -182,6 +252,12 @@ checksum_source = "mise-versions"
 url = "https://github.com/facebook/pyrefly/releases/download/1.5.2/pyrefly-linux-arm64-musl.tar.gz"
 url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/825608371"
 
+[tools."github:facebook/pyrefly"."platforms.linux-x64"]
+checksum = "sha256:bab1950aa4487bb7500d5752ac25b8f4fa70b837cfb34c2a79485c92877b1559"
+checksum_source = "mise-versions"
+url = "https://github.com/facebook/pyrefly/releases/download/1.5.2/pyrefly-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/825608471"
+
 [[tools."github:maaslalani/slides"]]
 version = "0.9.0"
 backend = "github:maaslalani/slides"
@@ -198,6 +274,12 @@ checksum = "sha256:00a84b2ccd12554bd27983ba46dbdab3542d4af6e4858e1929c7f93785880
 checksum_source = "mise-versions"
 url = "https://github.com/maaslalani/slides/releases/download/v0.9.0/slides_0.9.0_linux_arm64.tar.gz"
 url_api = "https://api.github.com/repos/maaslalani/slides/releases/assets/77736986"
+
+[tools."github:maaslalani/slides"."platforms.linux-x64"]
+checksum = "sha256:3ceccd36310d6f9e0db4983acff5248c7a03d168c6ff7d90dee89448d9083235"
+checksum_source = "mise-versions"
+url = "https://github.com/maaslalani/slides/releases/download/v0.9.0/slides_0.9.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/maaslalani/slides/releases/assets/77736983"
 
 [[tools."github:nushell/nufmt"]]
 version = "0.1.6"
@@ -216,6 +298,12 @@ checksum_source = "mise-versions"
 url = "https://github.com/nushell/nufmt/releases/download/v0.1.6/nufmt-aarch64-unknown-linux-gnu.tar.xz"
 url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/662848923"
 
+[tools."github:nushell/nufmt"."platforms.linux-x64"]
+checksum = "sha256:c572171305370f766917aa03795032d52202cd11ebc82e0a3324bbe23892f64e"
+checksum_source = "mise-versions"
+url = "https://github.com/nushell/nufmt/releases/download/v0.1.6/nufmt-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/662848998"
+
 [[tools."github:pgaskin/kepubify"]]
 version = "5.0.0"
 backend = "github:pgaskin/kepubify"
@@ -231,6 +319,20 @@ provenance = "github-attestations"
 checksum = "sha256:6d6b44725f3161f3fa9f364c3c7cabd810a67e90420e18c84fe9f366c80d6782"
 url = "https://github.com/pgaskin/kepubify/releases/download/v5.0.0/kepubify-linux-arm64"
 url_api = "https://api.github.com/repos/pgaskin/kepubify/releases/assets/723796859"
+provenance = "github-attestations"
+
+[[tools."github:pgaskin/kepubify"]]
+version = "5.0.0"
+backend = "github:pgaskin/kepubify"
+specifiers = ["5.0.0"]
+
+[tools."github:pgaskin/kepubify".options]
+asset_pattern = "kepubify-linux-64bit"
+
+[tools."github:pgaskin/kepubify"."platforms.linux-x64"]
+checksum = "sha256:cb77fe364f780feea8de4586600f7160c7516586c21d9a80b1504c6630389069"
+url = "https://github.com/pgaskin/kepubify/releases/download/v5.0.0/kepubify-linux-64bit"
+url_api = "https://api.github.com/repos/pgaskin/kepubify/releases/assets/723796781"
 provenance = "github-attestations"
 
 [[tools."github:quarto-dev/quarto-cli"]]
@@ -250,6 +352,12 @@ checksum_source = "mise-versions"
 url = "https://github.com/quarto-dev/quarto-cli/releases/download/v1.11.9/quarto-1.11.9-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/quarto-dev/quarto-cli/releases/assets/692632706"
 
+[tools."github:quarto-dev/quarto-cli"."platforms.linux-x64"]
+checksum = "sha256:9d037baa3b38ffac7217edca1d2e53760b0fab4d5749220740a32056e03a1530"
+checksum_source = "mise-versions"
+url = "https://github.com/quarto-dev/quarto-cli/releases/download/v1.11.9/quarto-1.11.9-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/quarto-dev/quarto-cli/releases/assets/692632716"
+
 [[tools."github:tweag/topiary"]]
 version = "0.8.0"
 backend = "github:tweag/topiary"
@@ -267,6 +375,12 @@ checksum_source = "mise-versions"
 url = "https://github.com/tweag/topiary/releases/download/v0.8.0/topiary-cli-aarch64-unknown-linux-gnu.tar.xz"
 url_api = "https://api.github.com/repos/tweag/topiary/releases/assets/604089746"
 
+[tools."github:tweag/topiary"."platforms.linux-x64"]
+checksum = "sha256:42e54ff151dd6b20621166a09e3a5df2b367a108799900c3adbfc9c10dc93aa1"
+checksum_source = "mise-versions"
+url = "https://github.com/tweag/topiary/releases/download/v0.8.0/topiary-cli-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/tweag/topiary/releases/assets/604089781"
+
 [[tools."github:zenbu-labs/terminal-browser"]]
 version = "0.19.0"
 backend = "github:zenbu-labs/terminal-browser"
@@ -281,6 +395,20 @@ checksum_source = "mise-versions"
 url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.19.0/terminal-browser-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/847856067"
 
+[[tools."github:zenbu-labs/terminal-browser"]]
+version = "0.19.0"
+backend = "github:zenbu-labs/terminal-browser"
+specifiers = ["0.19.0"]
+
+[tools."github:zenbu-labs/terminal-browser".options]
+asset_pattern = "terminal-browser-linux-x64.tar.gz"
+
+[tools."github:zenbu-labs/terminal-browser"."platforms.linux-x64"]
+checksum = "sha256:9244661b7905c52df1d54a7b1e8647b316ac81e3173c8b2971b6579772d1da7b"
+checksum_source = "mise-versions"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.19.0/terminal-browser-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/847856065"
+
 [[tools.go]]
 version = "1.27.2"
 backend = "core:go"
@@ -293,6 +421,10 @@ url = "https://dl.google.com/go/go1.27.2.linux-arm64.tar.gz"
 [tools.go."platforms.linux-arm64-musl"]
 checksum = "sha256:94f3e30b8e374bc285e7dadc11e0865726b9bc6e85b841ccceaabc0214c6b7c8"
 url = "https://dl.google.com/go/go1.27.2.linux-arm64.tar.gz"
+
+[tools.go."platforms.linux-x64"]
+checksum = "sha256:ecbadb99091a3f46e31f5f934b068b1864eafa7995211b39eaddf76996045fe5"
+url = "https://dl.google.com/go/go1.27.2.linux-amd64.tar.gz"
 
 [[tools."go:github.com/sqls-server/sqls"]]
 version = "0.2.48"
@@ -321,6 +453,12 @@ checksum_source = "mise-versions"
 url = "https://github.com/Automattic/harper/releases/download/v3.3.0/harper-ls-aarch64-unknown-linux-gnu.tar.gz"
 url_api = "https://api.github.com/repos/Automattic/harper/releases/assets/765324810"
 
+[tools.harper-ls."platforms.linux-x64"]
+checksum = "sha256:db9980a3387b48b4c99cac6402fdbcaff121a1724410ebbe554500df7fa7af88"
+checksum_source = "mise-versions"
+url = "https://github.com/Automattic/harper/releases/download/v3.3.0/harper-ls-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/Automattic/harper/releases/assets/765324813"
+
 [[tools.node]]
 version = "22.23.3"
 backend = "core:node"
@@ -333,6 +471,10 @@ url = "https://nodejs.org/dist/v22.23.3/node-v22.23.3-linux-arm64.tar.gz"
 [tools.node."platforms.linux-arm64-musl"]
 checksum = "sha256:8cec03a498d883739d1dc9b924fda2f86944705b54ac707bf48a637483774c70"
 url = "https://unofficial-builds.nodejs.org/download/release/v22.23.3/node-v22.23.3-linux-arm64-musl.tar.gz"
+
+[tools.node."platforms.linux-x64"]
+checksum = "sha256:1084aa36196bba4c3a5e69a1ee388a6e4ff729dad09445fbcd434b28fe3c24af"
+url = "https://nodejs.org/dist/v22.23.3/node-v22.23.3-linux-x64.tar.gz"
 
 [[tools."npm:@ansible/ansible-language-server"]]
 version = "26.6.0"
@@ -375,6 +517,12 @@ url = "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-ar
 url_api = "https://api.github.com/repos/jgm/pandoc/releases/assets/738063997"
 provenance = "github-attestations"
 
+[tools.pandoc."platforms.linux-x64"]
+checksum = "sha256:c5f4720cdefb3f7bdc5d07202ef579feef0d1370773c873804dd8fdaa8c4f1b8"
+url = "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/jgm/pandoc/releases/assets/738063449"
+provenance = "github-attestations"
+
 [[tools."pipx:gitingest"]]
 version = "0.3.1"
 backend = "pipx:gitingest"
@@ -415,3 +563,9 @@ checksum = "sha256:e85e7eafdc5436638a98c71d88a77f08942de3cc261ec0bcca2672ff85cc8
 checksum_source = "mise-versions"
 url = "https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.12/tinymist-linux-arm64"
 url_api = "https://api.github.com/repos/Myriad-Dreamin/tinymist/releases/assets/704697496"
+
+[tools.tinymist."platforms.linux-x64"]
+checksum = "sha256:59cd0441dc6789a5715a4e7417ebdb492be07ca3d4ebdf40ade976bea1c1d1ff"
+checksum_source = "mise-versions"
+url = "https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.12/tinymist-linux-x64"
+url_api = "https://api.github.com/repos/Myriad-Dreamin/tinymist/releases/assets/704697197"
