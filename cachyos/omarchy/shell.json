@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "idle": {
+    "screensaver": 0,
+    "lock": 900
+  },
+  "bar": {
+    "background": "opaque",
+    "layout": {
+      "center": [],
+      "centerBegin": [
+        {
+          "format": "dddd HH:mm",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
+          "verticalFormat": "HH\n—\nmm"
+        },
+        {
+          "id": "omarchy.indicators"
+        }
+      ],
+      "centerEnd": [
+        {
+          "id": "omarchy.elsewhen",
+          "cities": [
+            {
+              "name": "Auckland",
+              "zone": "Pacific/Auckland"
+            },
+            {
+              "name": "Perth",
+              "zone": "Australia/Perth"
+            },
+            {
+              "name": "Chennai",
+              "zone": "Asia/Kolkata"
+            },
+            {
+              "name": "Los Angeles",
+              "zone": "America/Los_Angeles"
+            },
+            {
+              "name": "New York",
+              "zone": "America/New_York"
+            },
+            {
+              "name": "London",
+              "zone": "Europe/London"
+            }
+          ]
+        },
+        {
+          "id": "omarchy.weather"
+        }
+      ],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "omarchy.workspaces"
+        }
+      ],
+      "right": [
+        {
+          "id": "omarchy.tray"
+        },
+        {
+          "id": "kmichaels.resources"
+        },
+        {
+          "id": "omarchy.agents"
+        },
+        {
+          "id": "omarchy.bluetooth"
+        },
+        {
+          "id": "omarchy.network"
+        },
+        {
+          "id": "omarchy.audio"
+        },
+        {
+          "id": "omarchy.monitor"
+        }
+      ],
+      "tray": []
+    },
+    "position": "top"
+  },
+  "dock": {
+    "position": "bottom",
+    "background": "auto",
+    "pinned": [
+      "zen",
+      "com.mitchellh.ghostty",
+      "org.kde.dolphin",
+      "t3code",
+      "steam"
+    ]
+  },
+  "disabledPlugins": [
+    "omarchy.lock",
+    "omarchy.battery",
+    "omarchy.fingerprint",
+    "omarchy.local-models",
+    "omarchy.remote-session",
+    "omarchy.system-update"
+  ],
+  "plugins": []
+}

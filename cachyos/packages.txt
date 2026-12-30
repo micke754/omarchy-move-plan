@@ -15,21 +15,23 @@ hypridle
 hyprsunset
 hyprlock
 hyprpicker
-hyprpolkitagent
 gnome-keyring
-waybar
-fuzzel
-mako
-swaybg
-swayosd
 grim
 slurp
-satty
 wl-clipboard
-cliphist
 playerctl
 jq
 bluetui
+xdg-terminal-exec
+
+# --- Omarchy's shell and themes (omarchy/install.sh does the rest) ---
+# Omarchy's own Quickshell build. Arch's is built against another Qt and may crash.
+omarchy/quickshell
+omarchy-themes-backgrounds
+omasnap
+gum
+inotify-tools
+imagemagick
 
 # --- terminal tools Omarchy ships ---
 mise

@@ -1,0 +1,15 @@
+#!/bin/bash
+# Gives KDE apps, and KDE itself, the colours of the Omarchy theme that was just set.
+# plasma-apply-colorscheme ignores a scheme with the name it already uses, so each
+# theme gets a name of its own.
+set -euo pipefail
+
+source=$HOME/.local/state/omarchy/current/theme/qtengine.colors
+schemes=${XDG_DATA_HOME:-$HOME/.local/share}/color-schemes
+name=Omarchy-$1
+[[ -f $source ]] && command -v plasma-apply-colorscheme >/dev/null || exit 0
+
+mkdir -p "$schemes"
+sed "s/^\(ColorScheme\|Name\)=.*/\1=$name/" "$source" >"$schemes/$name.colors"
+QT_QPA_PLATFORM=offscreen plasma-apply-colorscheme "$name" >/dev/null
+find "$schemes" -maxdepth 1 -name 'Omarchy-*.colors' ! -name "$name.colors" -delete

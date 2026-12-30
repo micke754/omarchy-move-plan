@@ -1,0 +1,3 @@
+#!/bin/bash
+# omarchy:summary=Launch the file manager
+exec setsid uwsm-app -- dolphin --new-window "$@"

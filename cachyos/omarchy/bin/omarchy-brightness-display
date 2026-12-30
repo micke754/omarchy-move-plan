@@ -1,0 +1,20 @@
+#!/bin/bash
+# omarchy:summary=Show or adjust how far Oberon's screen is dimmed
+# omarchy:args=[--no-osd] [--monitor name] [+N%|N%-|N%|off|on]
+# The PS5's HDMI chip can't reach the monitor's own brightness, so this dims in software.
+osd=1
+while [[ ${1:-} == --* ]]; do
+  case $1 in
+    --no-osd) osd=0; shift ;;
+    --monitor) shift 2 ;;
+    *) exit 2 ;;
+  esac
+done
+
+case ${1:-} in
+  "") exec oberon-display dim ;;
+  # Never turn the screen off: the HDMI chip may not come back.
+  off | on) exit 0 ;;
+esac
+percent=$(oberon-display dim "$1") || exit
+if ((osd)); then omarchy-osd -i brightness -p "$percent"; fi

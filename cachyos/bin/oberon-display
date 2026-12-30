@@ -1,129 +1,119 @@
 #!/bin/bash
-# oberon-display: display settings for Hyprland, like the panel in Omarchy's bar.
-#   oberon-display          menu (Super+Ctrl+D, or the monitor icon in the bar)
-#   oberon-display files    write the text size files other configs include
-#   oberon-display start    at login: text size for GTK apps, dimming and night light
+# oberon-display: sets and saves the screen's settings, for the Display panel in the bar.
+#   oberon-display scale [1-4 | up | down]
+#   oberon-display refresh [60 | 120 | 144]   goes back after 15 seconds unless you keep it
+#   oberon-display dim [N% | +N% | N%-]       100% is not dimmed
+#   oberon-display text [9-20]                only saves it, see omarchy-display-text-size
+#   oberon-display start                      at login: text size and dimming
 #
-# Choices live in ~/.config/oberon/display. hyprland.lua reads scale, refresh and
-# text from it. Dimming is done in software: the monitor's own brightness can't be
-# reached through the PS5's HDMI chip.
+# Choices live in ~/.config/oberon/display, which hyprland.lua reads too. Dimming is
+# done in software: the monitor's own brightness can't be reached through the PS5's
+# HDMI chip.
 set -euo pipefail
 
-dir=${XDG_CONFIG_HOME:-$HOME/.config}/oberon
-state=$dir/display
+state=${XDG_CONFIG_HOME:-$HOME/.config}/oberon/display
+scales=(1 1.25 1.333333 1.6 2 3.2 4)
 
-declare -A now=([scale]=1 [refresh]=144 [text]=13 [dim]=100 [night]=off)
-if [[ -f $state ]]; then
+usage() { sed -n '2,7s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+
+declare -A now=([scale]=1 [refresh]=144 [text]=12 [dim]=100)
+load() {
+  local key value
+  [[ -f $state ]] || return 0
   while IFS='=' read -r key value; do
     if [[ -n $key && -n ${now[$key]:-} ]]; then now[$key]=$value; fi
   done <"$state"
-fi
+}
 
 save() {
+  local lock key
+  mkdir -p "$(dirname "$state")"
+  # The text size and dimming sliders can call this at the same moment.
+  exec {lock}>"$XDG_RUNTIME_DIR/oberon-display.lock"
+  flock "$lock"
+  load
   now[$1]=$2
-  mkdir -p "$dir"
-  for key in scale refresh text dim night; do echo "$key=${now[$key]}"; done >"$state.new"
+  for key in scale refresh text dim; do echo "$key=${now[$key]}"; done >"$state.new"
   mv -f "$state.new" "$state"
+  exec {lock}>&-
 }
 
-pick() { fuzzel --dmenu --prompt "$1  " "${@:2}" || true; }
+# Hyprland only takes scales that give whole pixels. All of these do at 1440p.
+nearest_scale() { printf '%s\n' "${scales[@]}" | awk -v want="$1" '{ d = $1 - want; if (d < 0) d = -d; if (NR == 1 || d < best) { best = d; scale = $1 } } END { print scale }'; }
 
-# Everything is sized relative to the bar's default of 13px.
-sized() { awk -v base="$1" -v text="${now[text]}" 'BEGIN { printf "%.4g", base * text / 13 }'; }
-
-files() {
-  mkdir -p "$dir"
-  echo "* { font-size: ${now[text]}px; }" >"$dir/waybar.css"
-  echo "font=JetBrainsMono Nerd Font:size=$(sized 13)" >"$dir/fuzzel.ini"
-  echo "font=JetBrainsMono Nerd Font $(sized 11)" >"$dir/mako"
-}
-
-# Ghostty, Zen and other GTK apps follow this one live.
-gtk_text() { gsettings set org.gnome.desktop.interface text-scaling-factor "$(sized 1)"; }
-
-apply_text() {
-  files
-  gtk_text
-  pkill -USR2 -x waybar || true
-  makoctl reload || true
-  # Reloads QT_FONT_DPI, for KDE apps opened from now on.
+set_scale() {
+  local i want=$1
+  if [[ $want == up || $want == down ]]; then
+    for i in "${!scales[@]}"; do if [[ ${scales[i]} == "${now[scale]}" ]]; then break; fi; done
+    if [[ $want == up ]]; then i=$((i + 1)); else i=$((i - 1)); fi
+    want=${scales[i < 0 ? 0 : i]:-${now[scale]}}
+  fi
+  [[ $want =~ ^[1-4](\.[0-9]+)?$ ]] || usage
+  save scale "$(nearest_scale "$want")"
   hyprctl reload >/dev/null
 }
 
-apply_colour() {
-  local temperature=6500
-  if [[ ${now[night]} == on ]]; then temperature=4000; fi
-  if ! pgrep -x hyprsunset >/dev/null; then
-    if [[ ${now[dim]} == 100 && ${now[night]} == off ]]; then return; fi
+# No answer may mean no picture, so an unanswered question brings the old rate back.
+set_refresh() {
+  local want
+  want=$(printf '%.0f' "$1")
+  [[ $want =~ ^(60|120|144)$ ]] || usage
+  if [[ $want == "${now[refresh]}" ]]; then return; fi
+  hyprctl eval "oberon_monitor(${now[scale]}, $want)" >/dev/null
+  # In the background, so the panel doesn't wait for the answer.
+  setsid "$0" confirm-refresh "$want" </dev/null >/dev/null 2>&1 &
+}
+
+confirm_refresh() {
+  local reply
+  # Prints the notification's number, then the button that was pressed.
+  mapfile -t reply < <(timeout 15 notify-send --app-name Display --urgency critical --print-id \
+    --action "keep=Keep $1 Hz" --action "back=Go back" "Keep $1 Hz?" "Goes back to ${now[refresh]} Hz in 15 seconds")
+  if [[ ${reply[1]:-} == keep ]]; then save refresh "$1"; fi
+  hyprctl reload >/dev/null
+  if [[ -n ${reply[0]:-} ]]; then
+    busctl --user call org.freedesktop.Notifications /org/freedesktop/Notifications \
+      org.freedesktop.Notifications CloseNotification u "${reply[0]}" || true
+  fi
+}
+
+apply_dim() {
+  if ! pgrep -u "$USER" -x hyprsunset >/dev/null; then
     uwsm app -- hyprsunset --identity >/dev/null 2>&1 &
     for _ in {1..20}; do hyprctl hyprsunset gamma 2>/dev/null | grep -q '^[0-9]' && break; sleep 0.1; done
   fi
-  if [[ $temperature == 6500 ]]; then hyprctl hyprsunset identity; else hyprctl hyprsunset temperature "$temperature"; fi >/dev/null
-  hyprctl hyprsunset gamma "${now[dim]}" >/dev/null
+  hyprctl hyprsunset gamma "$1" >/dev/null
 }
 
-# Shows a new mode without saving it. No answer within 15 seconds means the picture
-# may be gone, so the reload brings back the saved one.
-try_mode() {
-  local key=$1 value=$2 scale=${now[scale]} refresh=${now[refresh]} answer
-  if [[ $value == "${now[$key]}" ]]; then return; fi
-  printf -v "$key" '%s' "$value"
-  trap 'hyprctl reload >/dev/null' EXIT
-  hyprctl eval "oberon_monitor($scale, $refresh)" >/dev/null
-  sleep 1
-  answer=$(printf '%s\n' "Go back" "Keep it" |
-    timeout 15 fuzzel --dmenu --lines 2 --width 44 --prompt "Goes back in 15 seconds  " || true)
-  if [[ $answer == "Keep it" ]]; then save "$key" "$value"; fi
-  hyprctl reload >/dev/null
-  trap - EXIT
+set_dim() {
+  local value
+  case $1 in
+    +*%) value=$((now[dim] + $(tr -dc 0-9 <<<"$1"))) ;;
+    *%-) value=$((now[dim] - $(tr -dc 0-9 <<<"$1"))) ;;
+    [0-9]*) value=$((10#$(tr -dc 0-9 <<<"$1"))) ;;
+    *) usage ;;
+  esac
+  # Below 10% the screen is as good as black.
+  if ((value > 100)); then value=100; elif ((value < 10)); then value=10; fi
+  save dim "$value"
+  apply_dim "$value"
+  echo "$value"
 }
 
-# choose <title> <current value> <value=label>...: prints the picked value.
-choose() {
-  local title=$1 current=$2 option label
-  shift 2
-  label=$(for option; do
-    if [[ ${option%%=*} == "$current" ]]; then echo "● ${option#*=}"; else echo "  ${option#*=}"; fi
-  done | pick "$title" --lines $#)
-  for option; do
-    if [[ -n $label && ${label:2} == "${option#*=}" ]]; then echo "${option%%=*}"; fi
-  done
-}
-
-menu() {
-  local choice value dim_label
-  # Escape in a submenu comes back here, a click outside closes everything.
-  until oberon-menu dismissed; do
-    dim_label="${now[dim]}%"
-    if [[ ${now[dim]} == 100 ]]; then dim_label=off; fi
-    choice=$(printf '%-14s%s\n' \
-      Scale "${now[scale]}x" "Refresh rate" "${now[refresh]} Hz" "Text size" "${now[text]}px" \
-      Dimming "$dim_label" "Night light" "${now[night]}" | pick Display --lines 5)
-    case $choice in
-      Scale*)
-        value=$(choose Scale "${now[scale]}" 1=1x 1.25=1.25x 1.333333=1.33x 1.6=1.6x 2=2x)
-        if [[ -n $value ]]; then try_mode scale "$value"; fi ;;
-      Refresh*)
-        value=$(choose "Refresh rate" "${now[refresh]}" "144=144 Hz" "120=120 Hz" "60=60 Hz")
-        if [[ -n $value ]]; then try_mode refresh "$value"; fi ;;
-      Text*)
-        value=$(choose "Text size" "${now[text]}" 10=10px 11=11px 12=12px "13=13px (default)" 14=14px 15=15px 16=16px 18=18px 20=20px)
-        if [[ -n $value ]]; then save text "$value"; apply_text; fi ;;
-      Dimming*)
-        value=$(choose Dimming "${now[dim]}" 100=Off 90=90% 80=80% 70=70% 60=60% 50=50% 40=40%)
-        if [[ -n $value ]]; then save dim "$value"; apply_colour; fi ;;
-      Night*)
-        if [[ ${now[night]} == on ]]; then save night off; else save night on; fi
-        apply_colour ;;
-      *) return ;;
-    esac
-  done
-}
-
-case ${1:-menu} in
-  menu) oberon-menu closes-menu || menu ;;
-  files) files ;;
-  # Doesn't signal the bar: a signal while it is still starting kills it.
-  start) files; gtk_text; apply_colour ;;
-  *) sed -n '2,5s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
+load
+case ${1:-} in
+  scale | refresh | dim | text) if (($# == 1)); then echo "${now[$1]}"; exit 0; fi ;;&
+  scale) set_scale "$2" ;;
+  refresh) set_refresh "$2" ;;
+  confirm-refresh) confirm_refresh "$2" ;;
+  dim) set_dim "$2" ;;
+  text)
+    [[ $2 =~ ^(9|1[0-9]|20)$ ]] || usage
+    save text "$2"
+    # Reloads QT_FONT_DPI, for KDE apps opened from now on.
+    hyprctl reload >/dev/null ;;
+  start)
+    omarchy-display-text-size "${now[text]}"
+    apply_dim "${now[dim]}" ;;
+  *) usage ;;
 esac

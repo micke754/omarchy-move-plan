@@ -1,5 +1,5 @@
-# Ghostty on Oberon: Omarchy's defaults with a fixed theme.
-theme = "Catppuccin Mocha"
+# Ghostty on Oberon: Omarchy's defaults, in the colours of the current theme.
+config-file = ?"~/.local/state/omarchy/current/theme/ghostty.conf"
 font-family = "JetBrainsMono Nerd Font"
 font-size = 11
 window-padding-x = 14

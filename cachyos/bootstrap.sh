@@ -6,7 +6,7 @@
 #
 # Safe to run again. Skip a step with SKIP_<STEP>=1:
 #   PACKAGES  pacman lists (shared/packages/arch.txt, cachyos/packages.txt)
-#   HYPR      Hyprland, Waybar, launcher, notifications, lock screen, Ghostty
+#   HYPR      Hyprland with Omarchy's shell and themes, lock screen, Ghostty
 #   SESSION   ps5-session, the boot default and the sudo password (PS5 only)
 #   DOCKER    start Docker on demand (use it with sudo)
 #   MISE      pinned dev tools (shared/mise/)
@@ -70,37 +70,47 @@ clone_dotfiles
 # --- HYPR -----------------------------------------------------------------------
 if ! skip HYPR; then
   log "Hyprland desktop"
-  # First, because the configs below include the text size files it writes.
   put_exec "$HERE/bin/oberon-display"
-  oberon-display files
-  for f in hypr/hyprland.lua hypr/bindings.lua hypr/hypridle.conf hypr/hyprlock.conf \
-           waybar/config.jsonc waybar/style.css mako/config fuzzel/fuzzel.ini ghostty/config \
-           btop/themes/catppuccin.theme xdg-desktop-portal/hyprland-portals.conf; do
+  # Before the configs that load it. A running shell keeps the old files open, so it
+  # is restarted at the end.
+  bash "$HERE/omarchy/install.sh"
+  export OMARCHY_PATH=/opt/omarchy PATH=/opt/omarchy/bin:$PATH
+  for f in hypr/hyprland.lua hypr/bindings.lua hypr/hypridle.conf hypr/hyprlock.conf ghostty/config \
+           xdg-desktop-portal/hyprland-portals.conf; do
     put "$HERE/$f" "$HOME/.config/$f"
   done
+  for f in themed/hyprlock.conf.tpl hooks/theme-set.d/kde-colours; do
+    put "$HERE/omarchy/$f" "$HOME/.config/omarchy/$f"
+  done
+  put "$HERE/omarchy/menu.jsonc" "$HOME/.config/omarchy/extensions/omarchy-menu.jsonc"
+  # The MacBook's CPU and memory widget. Here it shows the temperature too.
+  for f in BarWidget.qml i18n/en.json manifest.json; do
+    put "$HERE/../omarchy/plugins/kmichaels.resources/$f" "$HOME/.config/omarchy/plugins/kmichaels.resources/$f"
+  done
+  # The shell writes to this one when you change the bar or dock, so only seed it.
+  [[ -f $HOME/.config/omarchy/shell.json ]] || put "$HERE/omarchy/shell.json" "$HOME/.config/omarchy/shell.json"
+  put "$HERE/xdg-terminals.list" "$HOME/.config/xdg-terminals.list"
+  mkdir -p "$HOME/.local/state/omarchy/defaults"
+  [[ -f $HOME/.local/state/omarchy/defaults/editor ]] || echo helix >"$HOME/.local/state/omarchy/defaults/editor"
   put "$HERE/t3code/t3code-flags.conf" "$HOME/.config/t3code-flags.conf"
   bash "$HERE/keyring/default-keyring.sh"
   sudo install -Dm644 "$HERE/session/mise-shims.sh" /etc/profile.d/mise-shims.sh
-  # btop rewrites its own config, so only seed it.
+  # btop rewrites its own config, so only seed it and point it at the current theme.
   [[ -f $HOME/.config/btop/btop.conf ]] || put "$HERE/btop/btop.conf" "$HOME/.config/btop/btop.conf"
-  # KDE apps use the same colours in both desktops. Go dark like Omarchy, unless
-  # someone has already picked a scheme.
-  if command -v plasma-apply-colorscheme >/dev/null &&
-     [[ -z $(kreadconfig6 --file kdeglobals --group General --key ColorScheme) ]]; then
-    QT_QPA_PLATFORM=offscreen plasma-apply-colorscheme BreezeDark
-  fi
+  sed -i 's/^color_theme = .*/color_theme = "current"/' "$HOME/.config/btop/btop.conf"
+  mkdir -p "$HOME/.config/btop/themes"
+  ln -sfn "$HOME/.local/state/omarchy/current/theme/btop.theme" "$HOME/.config/btop/themes/current.theme"
   # KDE restores the adapter's last state at login. Once it has saved "off", Bluetooth
   # goes off at every KDE login and stays off in Hyprland. Leave a choice already made.
   if command -v kwriteconfig6 >/dev/null &&
      [[ -z $(kreadconfig6 --file bluedevilglobalrc --group General --key launchState) ]]; then
     kwriteconfig6 --file bluedevilglobalrc --group General --key launchState enable
   fi
-  put_exec "$HERE/bin/oberon-menu"
   put_exec "$HERE/bin/oberon-once"
   put_exec "$HERE/bin/oberon-pkg"
   sudo install -Dm644 -t /usr/local/share/applications "$HERE"/applications/{install,remove}-software.desktop
-  # mako registers itself as the notification service, so D-Bus could start it inside
-  # KDE. Point that name back at KDE's own file. Hyprland starts mako itself.
+  # Other notification programs register themselves with D-Bus, which could start one
+  # inside KDE. Point the name at KDE's own file. In Hyprland the shell takes it.
   kde=/usr/share/dbus-1/services/org.kde.plasma.Notifications.service
   if [[ -f $kde ]]; then
     mkdir -p "$HOME/.local/share/dbus-1/services"
@@ -110,7 +120,17 @@ if ! skip HYPR; then
   # A running session doesn't always notice changed files by itself.
   if pgrep -u "$USER" -x Hyprland >/dev/null; then
     hyprctl --instance 0 reload || true
-    pkill -USR2 -u "$USER" -x waybar || true
+    # Its exit status is no use here: it also fails when hyprlock holds the lock.
+    omarchy-restart-shell || true
+    omarchy-shell shell ping >/dev/null || warn "Omarchy's shell didn't start. Log in to Hyprland again."
+  fi
+  # Sets every app's colours, KDE's too. Keeps the theme you last picked.
+  theme=$(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null || echo catppuccin)
+  if pgrep -u "$USER" -x Hyprland >/dev/null; then
+    OMARCHY_THEME_WAIT=1 omarchy-theme-set "$theme"
+  else
+    OMARCHY_THEME_HEADLESS=1 omarchy-theme-set "$theme"
+    omarchy-hook theme-set "$theme"
   fi
 fi
 

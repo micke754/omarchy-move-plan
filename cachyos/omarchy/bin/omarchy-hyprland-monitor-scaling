@@ -1,0 +1,5 @@
+#!/bin/bash
+# omarchy:summary=Show, set, or adjust the scale of Oberon's screen
+# omarchy:args=[--monitor NAME] [up|down|SCALE]
+if [[ ${1:-} == --monitor ]]; then shift 2; fi
+exec oberon-display scale "$@"

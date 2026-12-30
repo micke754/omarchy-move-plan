@@ -12,6 +12,8 @@ BarWidget {
 
   property int cpuPercent: -1
   property int ramPercent: -1
+  // Only on Oberon: the PS5's own sensor.
+  property int degrees: -1
   property real lastTotal: -1
   property real lastIdle: -1
 
@@ -23,8 +25,10 @@ BarWidget {
     const cpu = text.match(/^cpu[ \t]+((?:[0-9]+[ \t]+){7}[0-9]+)/m)
     const totalMemory = text.match(/^MemTotal:[ \t]+([0-9]+)[ \t]+kB$/m)
     const available = text.match(/^MemAvailable:[ \t]+([0-9]+)[ \t]+kB$/m)
+    const sensor = text.match(/^PS5Temp:[ \t]+([0-9]+)$/m)
     cpuPercent = -1
     ramPercent = -1
+    degrees = sensor ? Math.round(Number(sensor[1]) / 1000) : -1
     if (cpu) {
       // The first eight counters omit guest time (already counted in user/nice).
       const ticks = cpu[1].trim().split(/\s+/).map(Number)
@@ -58,7 +62,7 @@ BarWidget {
 
   Process {
     id: sample
-    command: ["/usr/bin/cat", "/proc/stat", "/proc/meminfo"]
+    command: ["sh", "-c", "cat /proc/stat /proc/meminfo; sed 's/^/PS5Temp: /' /sys/devices/platform/ps5-fan/hwmon/hwmon*/temp1_input 2>/dev/null"]
     stdout: StdioCollector {
       onStreamFinished: root.updateStats(text)
     }
@@ -69,6 +73,7 @@ BarWidget {
     anchors.fill: parent
     bar: root.bar
     text: strings.t("label").arg(root.percent(root.cpuPercent)).arg(root.percent(root.ramPercent))
+      + (root.degrees < 0 ? "" : strings.t("temperature").arg(Commons.I18n.formatNumber(root.degrees)))
     tooltipText: strings.t("tooltip")
     onPressed: function(mouseButton) {
       if (mouseButton === Qt.LeftButton && root.bar) root.bar.run("xdg-terminal-exec btop")

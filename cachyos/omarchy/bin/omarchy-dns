@@ -1,0 +1,6 @@
+#!/bin/bash
+# omarchy:summary=Show the DNS provider. Oberon doesn't change it from here
+# Omarchy's version rewrites the system's network files, which hasn't been tried here.
+if (($# == 0)); then echo DHCP; exit 0; fi
+omarchy-notification-send "DNS isn't changed from this panel on Oberon" "Use KDE's network settings, or nmtui in a terminal"
+exit 1

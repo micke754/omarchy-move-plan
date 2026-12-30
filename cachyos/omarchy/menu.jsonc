@@ -1,0 +1,20 @@
+// Oberon's entries in the Omarchy menu, on top of the ones cachyos/omarchy/install.sh keeps.
+{
+  "install": {"icon":"󰉉","label":"Install","keywords":["install software","package","pacman"],"action":"oberon-once TUI.install ghostty --class=TUI.install -e oberon-pkg install"},
+  "remove": {"icon":"󰭌","label":"Remove","keywords":["uninstall software","package"],"action":"oberon-once TUI.remove ghostty --class=TUI.remove -e oberon-pkg remove"},
+  "system": {"icon":"","label":"System"},
+
+  "setup.display": {"icon":"󰍹","label":"Display","keywords":["scale","refresh rate","text size","brightness","dimming"],"action":"omarchy-shell shell summon omarchy.monitor"},
+  "setup.audio": {"icon":"󰕾","label":"Audio","keywords":["sound","volume"],"action":"omarchy-shell shell summon omarchy.audio"},
+  "setup.wifi": {"icon":"󰖩","label":"Wi-Fi","keywords":["network"],"action":"omarchy-shell shell summon omarchy.network"},
+  "setup.bluetooth": {"icon":"󰂯","label":"Bluetooth","action":"omarchy-shell shell summon omarchy.bluetooth"},
+  "setup.ps5": {"icon":"󰊗","label":"PS5 Hardware","keywords":["fan","led","clock speed","hardware control"],"action":"oberon-once ps5-hwcon-gui ps5-hwcon-gui"},
+
+  "system.lock": {"icon":"","label":"Lock","action":"omarchy-system-lock"},
+  "system.suspend": {"icon":"󰒲","label":"Suspend","action":"systemctl suspend"},
+  "system.kde": {"icon":"","label":"KDE Plasma","action":"ps5-session plasma"},
+  "system.gaming": {"icon":"󰊴","label":"Gaming Mode","keywords":["steam"],"action":"ps5-session gamescope"},
+  "system.warm-reboot": {"icon":"󰜉","label":"Warm Reboot","description":"Restarts and stays in Linux","action":"ps5-session warm-reboot"},
+  "system.reboot": {"icon":"󰜉","label":"Restart to PS5 OS","description":"Linux needs the jailbreak again afterwards","action":"systemctl reboot"},
+  "system.shutdown": {"icon":"󰐥","label":"Shut Down","description":"Linux needs the jailbreak again afterwards","action":"systemctl poweroff"}
+}

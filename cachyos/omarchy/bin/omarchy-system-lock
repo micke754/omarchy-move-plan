@@ -1,0 +1,4 @@
+#!/bin/bash
+# omarchy:summary=Lock the screen
+# hypridle answers this with hyprlock.
+loginctl lock-session

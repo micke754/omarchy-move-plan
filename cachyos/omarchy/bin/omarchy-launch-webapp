@@ -1,0 +1,3 @@
+#!/bin/bash
+# omarchy:summary=Open a web app. Without a Chromium browser that is a new Zen window
+exec setsid uwsm-app -- zen-browser --new-window "$1"

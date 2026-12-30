@@ -332,7 +332,7 @@ bash ~/omarchy-move-plan/cachyos/bootstrap.sh
 It restores packages, both desktops' settings, session switching, Docker, mise tools and
 dotfiles. By hand afterwards:
 
-- [ ] Wallpaper: copy an image to `~/.config/hypr/background` (any format, no extension)
+- [ ] Theme: Super+Ctrl+T (the first one is Catppuccin). In T3 Code, pick "Omarchy" as the theme
 - [ ] `gh auth login`, `git config --global user.name` and `user.email`
 - [ ] Zen: finish the welcome screen, sign in. Spotify: run `ncspot` and sign in
 - [ ] Zellij: press `y` once when its status bar asks for permission
@@ -372,38 +372,69 @@ package with the repo it comes from. PLAN.md section 5.1 says where to get what.
 - "BLOCKED: this would change how the PS5 boots" means the guard worked. Pick another package.
 - If a download fails, run `ps5-update` and try again.
 
-### Display settings in Hyprland
+### Themes and backgrounds
 
-Super+Ctrl+D, or the monitor icon in the bar, opens a menu for scale, refresh rate, text
-size, dimming and night light. Bootstrap installs the menu but not your choices, which are in
-`~/.config/oberon/display`.
+All 24 Omarchy themes and their still backgrounds are here. Moving and intro backgrounds aren't.
 
-- A new scale or refresh rate goes back by itself after 15 seconds unless you pick "Keep it".
+- Super+Ctrl+T picks a theme, Super+Ctrl+W a background. Both are under Appearance in the menu too.
+- A theme recolours Hyprland, the bar, dock, menus, lock screen, Ghostty, Helix, btop, and GTK and
+  KDE apps, in both desktops. Zen only follows light or dark. Zellij keeps Catppuccin, which is
+  set in the Dotfiles repo.
+- Your own themes go in `~/.config/omarchy/themes/`.
+- KDE's desktop background stays its own.
+
+### Bar and settings panels in Hyprland
+
+The bar, dock, menu, notifications and panels are Omarchy's own shell, laid out like the Mac's.
+Click an icon in the bar, or use the keys:
+
+| Panel | Keys | What it sets |
+|---|---|---|
+| Display | Super+Ctrl+D | Dimming ("Brightness"), text size, scale, refresh rate |
+| Audio | Super+Ctrl+A | Volume, output and input |
+| Wi-Fi | Super+Ctrl+N | Networks and their speed |
+| Bluetooth | Super+Ctrl+B | Devices |
+| Toggles | Super+Ctrl+O | Night light, stay awake, silence notifications |
+
+- A new refresh rate goes back by itself after 15 seconds unless you press "Keep".
+- Brightness darkens the picture, not the backlight. Use the monitor's buttons for real brightness.
 - KDE apps pick up a new text size the next time they open. Everything else changes at once.
-- Dimming darkens the picture, not the backlight. Use the monitor's buttons for real brightness.
-- KDE has its own display settings, and this menu doesn't change them.
+- The screen locks after 15 idle minutes and never turns off.
+- KDE has its own display settings, and these don't change them.
+- Your choices are in `~/.config/oberon/display` and `~/.config/omarchy/shell.json`. Bootstrap
+  only creates the second one if it is missing, and doesn't restore the first.
+
+The shell doesn't update with the system. Run `cachyos/bootstrap.sh` again to get the newest
+stable version. `pkg-drift.sh` says when there is one.
+
+No bar after an update: press Super+Enter and run `omarchy-restart-shell`. If that fails, see why
+with `journalctl --user -t omarchy-shell`, then re-run the bootstrap.
 
 ### Hyprland shortcuts
 
-The keys match Omarchy. Super+K lists them, and Enter runs the selected one. A click outside a
-menu closes it, and clicking a bar tool that is already open brings it to the front.
-Differences from Omarchy:
+The keys are Omarchy's own. Super+Space opens the menu, Super+Alt+Space the apps, and Super+K
+lists every key. Differences from Omarchy:
 
 - Super+Ctrl+H opens PS5 Hardware Control.
 - ChatGPT, YouTube, X, Google Photos, WhatsApp and Google Messages open as Zen windows.
 - Super+Escape has Warm reboot, which restarts Linux. Restart and Shut down leave Linux, and
   the PS5 then needs the jailbreak again.
-- Omarchy's theme, background, sharing and screen recording menus don't exist here.
+- Install and Remove in the menu pick from all packages. Omarchy's update, security, sharing,
+  screen recording and laptop entries are left out.
+- The DNS buttons in the Wi-Fi panel only tell you to use KDE's settings or `nmtui`.
 - Personal tweaks go in `~/.config/hypr/local.lua`, which bootstrap never touches.
 
 ### Not tested yet
 
-- [ ] Suspend and resume while in Hyprland
+- [ ] Suspend and resume while in Hyprland: Super+Escape, Suspend. The console's power button
+      wakes it (there is no wake timer). Rest mode is experimental, so save your work first.
+      T3 Code blocks suspend while an agent is working
 - [ ] `ps5-session warm-reboot`
 - [ ] The default desktop after a real power-on (only simulated by restarting the tty1 login)
-- [ ] A game started from Hyprland
+- [ ] A game started from Hyprland (`vkcube` works, both native and through XWayland)
+- [ ] The new bar and panels by hand: unlock, change the refresh rate once, open a KDE app after a
+      theme change, and log in to Hyprland once from KDE
 - [ ] Bluetooth stays on after logging in to KDE (bootstrap sets this)
-- [ ] Scale other than 1x, and 60 or 120 Hz, on the real monitor (tested in a virtual one)
 
 ## If something goes wrong
 

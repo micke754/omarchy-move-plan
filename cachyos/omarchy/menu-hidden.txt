@@ -1,0 +1,31 @@
+# Omarchy menu entries that can't work on Oberon, by id. Each also hides what is below it.
+# menu.jsonc adds Oberon's own Install, Remove and System entries.
+install
+remove
+update
+system
+# Need Chromium, or a tool that isn't installed
+learn.community
+learn.herdr-keybindings
+appearance.branding
+trigger.capture.screenrecord
+trigger.capture.qr
+trigger.transcode
+trigger.share
+trigger.tests
+trigger.toggle.screensaver-on
+trigger.toggle.screensaver-off
+trigger.toggle.crash-capture-on
+trigger.toggle.crash-capture-off
+# Laptop hardware
+trigger.hardware
+# Change root's files, or install packages
+setup.default
+setup.security
+setup.git
+setup.config
+setup.keyboard
+setup.input
+setup.region
+setup.network.dns
+setup.network.hostname

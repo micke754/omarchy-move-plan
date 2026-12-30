@@ -503,9 +503,23 @@ No open questions. Next step: §7 prep, then the Try Omarchy rehearsal.
 
 The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while building `cachyos/`:
 
-- **Hyprland without Omarchy.** Omarchy's package pulls in Limine, changes the initramfs and
-  blocks `pacman -Syu`. The PS5 boots its own kernel through the jailbreak, so
-  `cachyos/hypr/` copies the look and keys onto standalone tools instead.
+- **Omarchy's desktop, not its package.** The package pulls in Limine, changes the initramfs and
+  blocks `pacman -Syu`, and the PS5 boots its own kernel through the jailbreak. So
+  `cachyos/omarchy/install.sh` downloads the signed package, unpacks it to `/opt/omarchy` and
+  loads the shell, themes and Hyprland modules from there. An earlier version copied the look and
+  keys onto Waybar, fuzzel and mako, which had no themes and needed its own menus.
+- **What the unpacked copy leaves out.** Every command that updates or installs packages, or
+  changes boot, drives, logins or system files. `cachyos/omarchy/bin/` replaces the ones that
+  touch the screen. The installer stops if a new Omarchy version has another command that can
+  turn the screen off.
+- **Omarchy's build of Quickshell.** Arch's is built against another Qt than the one it runs
+  with, and warns that it may crash. `extra` comes before Omarchy's repo in pacman, so a newer
+  Arch version could replace it. `pkg-drift.sh` reports that and bootstrap puts it back.
+- **hyprlock stays the lock screen.** It is known to unlock with the real password here. Only its
+  colours come from the theme. The shell decides when to lock, so its Stay Awake switch works.
+- **KDE shares the theme.** Plasma and Hyprland's KDE apps read the same `kdeglobals`, so a
+  separate look for each doesn't work. A theme hook installs Omarchy's Qt colours as a KDE
+  colour scheme and applies it.
 - **Kernel guard.** A pacman hook, `cachyos/pacman/ps5-boot-guard.hook`, stops any install of
   another kernel, a bootloader or the `omarchy` package, and any removal of `linux-ps5`. It
   covers every tool that uses pacman. Omarchy's repo contains all three.
@@ -518,16 +532,14 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   image otherwise returns to Gaming Mode after a shutdown from KDE.
 - **tty1 marked as graphical.** With an SSH login open during a switch, logind made SSH the
   main session, and KDE asked for a password to use Wi-Fi.
-- **Notifications.** mako registers itself for D-Bus activation and took over KDE's
-  notifications. A user-level D-Bus file points the name back at Plasma, and Hyprland starts
-  mako itself.
+- **Notifications.** mako registered itself for D-Bus activation and took over KDE's
+  notifications. A user-level D-Bus file points the name back at Plasma. In Hyprland the shell
+  takes the name when it starts.
 - **8-bit sRGB, no VRR, screen never switched off.** The PS5's HDMI chip blanks on HDR, wide
   gamut and 10-bit signals. Idle only locks.
 - **Dimming in software.** The ViewSonic doesn't answer DDC/CI brightness commands through the
   PS5's HDMI chip (`ddcutil detect`: "DDC communication failed"). `hyprsunset` changes the
   GPU's colour matrix instead, and the kernel reported the exact values it set.
-- **A menu before a panel.** `oberon-display` uses the same launcher as the other menus. A
-  Quickshell bar with sliders could replace Waybar and the menus later.
 - **A keyring without a password.** Hyprland had no place for apps to save sign-ins, and T3
   Code refused to connect ("Desktop secure storage is unavailable"). Oberon now has Omarchy's
   setup: `gnome-keyring` with a default keyring that is always unlocked, because autologin
@@ -540,8 +552,6 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   link. Ours takes its place on the PATH, and the login hook covers a Gaming Mode crash.
   This stops accidents and careless agents, not code that waits to steal the password.
 - **No `docker` group.** Membership is root without a password. Use `sudo docker`.
-- **KDE set to Breeze Dark.** Plasma writes its colours to the user's `kdeglobals`, which
-  Hyprland's KDE apps read too, so a separate dark setting for Hyprland doesn't work.
 - **KDE turns Bluetooth on at login.** By default KDE restores the adapter's last state. It had
   saved "off" and appears to have reapplied it at each login, which left Bluetooth off in
   Hyprland too. Bootstrap sets `launchState=enable` in `bluedevilglobalrc`.

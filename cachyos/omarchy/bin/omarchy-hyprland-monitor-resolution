@@ -1,0 +1,10 @@
+#!/bin/bash
+# omarchy:summary=Show the resolution of Oberon's screen, or set its refresh rate
+# omarchy:args=[--monitor NAME] [2560x1440@RATE]
+if [[ ${1:-} == --monitor ]]; then shift 2; fi
+case ${1:-} in
+  "") echo 2560x1440 ;;
+  2560x1440@*) exec oberon-display refresh "${1#*@}" ;;
+  2560x1440) exit 0 ;;
+  *) echo "Only 2560x1440 is known to work through the PS5's HDMI chip." >&2; exit 1 ;;
+esac
