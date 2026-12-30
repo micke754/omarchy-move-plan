@@ -591,7 +591,9 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   `/opt/omarchy`, so bootstrap repeats its steps.
 - **A small panel instead of btop.** The CPU and RAM widget opens its own panel, drawn by the shell
   in the current theme. Its memory figures leave out libraries that programs share, so they are
-  lower than btop's.
+  lower than btop's. The GPU row's memory adds the GPU's reserved 2 GB to what it borrows from
+  normal memory, so it overlaps the Memory row and is higher than "Graphics and local AI", which
+  counts only the borrowed part.
 - **No `docker` group.** Membership is root without a password. Use `sudo docker`.
 - **KDE turns Bluetooth on at login.** By default KDE restores the adapter's last state. It had
   saved "off" and appears to have reapplied it at each login, which left Bluetooth off in

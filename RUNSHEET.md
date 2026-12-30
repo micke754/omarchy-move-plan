@@ -209,7 +209,10 @@ settings alone. The widget reads local CPU and available-memory counters every
 three seconds while visible. CPU needs two samples to show a percentage. Click
 the label for a small panel: CPU, memory, and the six programs that use the most.
 Point at a row to quit that program, with a second press to confirm. "More in
-btop" opens the full monitor.
+btop" opens the full monitor. On AMD graphics, such as Oberon's, the panel also
+shows GPU load, temperature, clock and memory. The Mac has no such counters, so
+that row stays hidden there. After changing the widget's files, run
+`omarchy restart shell` to load them.
 
 After reinstall, check the clock, world-clock cities and widget order. Check that
 both resource percentages appear and clicking opens the panel. Edit the saved bar

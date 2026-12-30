@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "kmichaels.resources",
   "name": "CPU and RAM",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "kmichaels",
-  "description": "Shows CPU and RAM usage. Click for the apps that use the most.",
+  "description": "Shows CPU and RAM usage. Click for the GPU and the apps that use the most.",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },
   "barWidget": {

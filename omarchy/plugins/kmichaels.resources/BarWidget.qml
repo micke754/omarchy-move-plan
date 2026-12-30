@@ -4,7 +4,7 @@ import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
 
-// CPU and RAM in the bar. A click opens a small panel with the apps that use the most.
+// CPU and RAM in the bar. A click opens a small panel with the GPU and the apps that use the most.
 Panel {
   id: root
   moduleName: "kmichaels.resources"
@@ -20,6 +20,10 @@ Panel {
   property real lastIdle: -1
   property real memoryTotal: 0
   property real memoryUsed: 0
+
+  // The panel's GPU meter, read only while it is open. It stays hidden without amdgpu's counters.
+  property int gpuPercent: -1
+  property string gpuDetail: ""
 
   // The panel: one row for each program, with its processes added up.
   property var apps: []
@@ -45,7 +49,18 @@ Panel {
       : strings.t("megabytes").arg(Commons.I18n.formatNumber(Math.round(kilobytes / 1024)))
   }
 
-  // Lines are "cores <n> <ticks per second> <my uid>", "graphics <bytes>", then
+  // Any of these may be missing: millidegrees, hertz, and bytes of its own and of normal memory.
+  function updateGpu(busy, temperature, clock, own, shared) {
+    const details = []
+    if (temperature) details.push(strings.t("degrees").arg(Commons.I18n.formatNumber(Math.round(Number(temperature) / 1000))))
+    if (clock) details.push(strings.t("gigahertz").arg(Commons.I18n.formatNumber(Number(clock) / 1e9, 1)))
+    if (own || shared) details.push(size((Number(own) + Number(shared)) / 1024))
+    gpuDetail = details.join(" · ")
+    gpuPercent = busy ? Number(busy) : -1
+  }
+
+  // Lines are "cores <n> <ticks per second> <my uid>", "graphics <bytes>",
+  // "gpu,<percent>,<temperature>,<clock>,<own memory>,<shared memory>", then
   // "<pid> <uid> <kB> <ticks> <name>".
   function updateApps(text) {
     const now = Date.now()
@@ -55,6 +70,10 @@ Panel {
     let capacity = 0
     let me = ""
     for (const line of text.split("\n")) {
+      if (line.startsWith("gpu,")) {
+        updateGpu(...line.split(",").slice(1))
+        continue
+      }
       const part = line.split(" ")
       if (part[0] === "cores") {
         capacity = Number(part[1]) * Number(part[2])
@@ -159,6 +178,9 @@ Panel {
     // RssAnon and RssShmem leave out the libraries that programs share.
     command: ["sh", "-c", "echo cores $(nproc) $(getconf CLK_TCK) $(id -u); "
       + "cat /sys/class/drm/card*/device/mem_info_gtt_used 2>/dev/null | sed 's/^/graphics /'; "
+      + "for d in /sys/class/drm/card*/device; do [ -r $d/gpu_busy_percent ] || continue; "
+      + "echo \"gpu,$(cat $d/gpu_busy_percent),$(cat $d/hwmon/hwmon*/temp1_input),$(cat $d/hwmon/hwmon*/freq1_input),"
+      + "$(cat $d/mem_info_vram_used),$(cat $d/mem_info_gtt_used)\"; break; done 2>/dev/null; "
       + "awk 'FNR == 1 { split(FILENAME, path, \"/\"); pid = path[3] } "
       + "path[4] == \"stat\" { sub(/.*\\) /, \"\"); ticks[pid] = $12 + $13; next } "
       + "/^Name:/ { sub(/^Name:[ \\t]*/, \"\"); name = $0 } /^Uid:/ { uid = $2 } "
@@ -210,6 +232,13 @@ Panel {
           label: strings.t("cpu")
           detail: root.degrees < 0 ? "" : strings.t("degrees").arg(Commons.I18n.formatNumber(root.degrees))
           value: root.cpuPercent
+        }
+
+        Meter {
+          visible: root.gpuPercent >= 0
+          label: strings.t("gpu")
+          detail: root.gpuDetail
+          value: root.gpuPercent
         }
 
         Meter {
