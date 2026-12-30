@@ -600,6 +600,11 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   the login session changes. After switching to KDE and back within 20 seconds it logged
   "Address already in use", and earbuds connected without an audio output.
   `cachyos/wireplumber/50-bluetooth-session.conf` turns that off, as Oberon has one user.
+- **Sound follows the source's sample rate.** PipeWire converted everything to 48 kHz. It may now
+  also use 44.1 and 96 kHz, and the GSX 1200 Pro played all three in 24-bit stereo. Forcing
+  96 kHz would only add a conversion. The DAC starts in "2.0 HD", because its 7.1 mode stops at
+  16-bit, 48 kHz. ncspot can't play Spotify Lossless: Spotify told librespot's developers not
+  to work around its copy protection (librespot issue 1583).
 
 ## Sources
 

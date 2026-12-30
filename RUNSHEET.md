@@ -349,6 +349,10 @@ If the Bluetooth menu says "Resource Not Ready", the adapter is off: run `blueto
 If earbuds are connected but missing from the audio outputs, run
 `systemctl --user restart wireplumber`, then reconnect them.
 
+To see what the Sennheiser DAC is playing at, run
+`cat /proc/asound/Audio/pcm1p/sub0/hw_params` during playback. The rate only changes when
+nothing else is playing. If it ever goes back to 7.1, pick "2.0 HD" in `wiremix`, Configuration.
+
 Wi-Fi is off by choice, because Oberon has a network cable and its Wi-Fi shares a chip with
 Bluetooth. Bootstrap doesn't set this. Off: `nmcli radio wifi off`. Without a cable, use `on`.
 
