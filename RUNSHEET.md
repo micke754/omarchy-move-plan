@@ -352,6 +352,16 @@ Switching closes open apps, and Steam gets up to 30 seconds to save.
 Black screen: run `ps5-session plasma` over SSH. Without SSH, power cycle and boot Linux
 again. Logs are in `/tmp/ps5-hyprland-session.log`.
 
+### Install and remove software
+
+In the app launcher, type "install" or "remove". Both work in KDE and Hyprland, and list every
+package with the repo it comes from. PLAN.md section 5.1 says where to get what.
+
+- To keep a package on a rebuilt machine, add it to `cachyos/packages.txt`.
+- `bash ~/omarchy-move-plan/cachyos/pkg-drift.sh` shows what isn't in a list yet.
+- "BLOCKED: this would change how the PS5 boots" means the guard worked. Pick another package.
+- If a download fails, run `ps5-update` and try again.
+
 ### Display settings in Hyprland
 
 Super+Ctrl+D, or the monitor icon in the bar, opens a menu for scale, refresh rate, text

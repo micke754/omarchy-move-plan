@@ -1,6 +1,10 @@
 # Packages only the CachyOS target needs. Mostly what Omarchy already ships on
 # the MacBook. The rest is in shared/packages/arch.txt.
-# Never list wine or another kernel: they replace linux-ps5 (bootstrap.sh checks).
+# Never list wine or another kernel: they replace linux-ps5, and
+# pacman/ps5-boot-guard.hook blocks them.
+
+# --- package sources ---
+omarchy-keyring
 
 # --- Hyprland session ---
 hyprland

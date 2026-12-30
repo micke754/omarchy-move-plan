@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Remove software
+Comment=Remove packages from a searchable list
+Exec=oberon-once TUI.remove ghostty --class=TUI.remove -e oberon-pkg remove
+Icon=edit-delete
+Categories=System;
+Keywords=remove;package;pacman;app;

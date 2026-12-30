@@ -1,0 +1,34 @@
+# The PS5 boots only linux-ps5, through the jailbreak. Stops any pacman install that
+# would add another kernel, a bootloader or Omarchy's own system packages, and any
+# removal of linux-ps5. Nothing has changed yet when it stops.
+[Trigger]
+Operation = Install
+Type = Package
+Target = linux
+Target = linux-lts
+Target = linux-zen
+Target = linux-hardened
+Target = linux-rt*
+Target = linux-cachyos*
+Target = linux-omarchy*
+Target = linux-t2*
+Target = limine*
+Target = grub
+Target = refind
+Target = systemd-boot-omarchy-signed
+Target = greetd
+Target = omarchy
+Target = omarchy-dev
+Target = omarchy-settings*
+Target = omarchy-boot*
+
+[Trigger]
+Operation = Remove
+Type = Package
+Target = linux-ps5
+
+[Action]
+Description = BLOCKED: this would change how the PS5 boots. Nothing was installed or removed.
+When = PreTransaction
+Exec = /usr/bin/false
+AbortOnFail

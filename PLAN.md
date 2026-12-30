@@ -289,6 +289,19 @@ Terminals use Ctrl+Shift+C/V, or Omarchy's Super+C/V.
   - Flatpak is optional (`omarchy-install-flatpak`), but many Flathub apps are
     x86-only, so it's not used in this plan.
 
+**Where to get a new tool (decided 2026-12-30, both machines).** Use the first that fits:
+
+1. **mise**, when its exact version matters to a project (`shared/mise/config.toml`).
+2. **pacman, the distro's own repos.**
+3. **pacman, Omarchy's repo.** Already there on the Mac. On Oberon it is last in
+   `/etc/pacman.conf`, so Oberon's versions win when both have a package.
+4. **Flathub**, for desktop apps, preferring ones marked verified. x86 only in practice.
+5. **AUR**, only as a one-off after reading the recipe together. Anyone can publish there, and
+   Oberon's `sudo` needs no password, so Oberon has no AUR helper.
+
+Keep each tool in one place, and add it to a list here before installing it. `pkg-drift.sh` in
+`omarchy/` and `cachyos/` shows what was missed.
+
 ### 5.2 Pinning and stability
 
 | Layer | File | How versions behave |
@@ -493,8 +506,11 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
 - **Hyprland without Omarchy.** Omarchy's package pulls in Limine, changes the initramfs and
   blocks `pacman -Syu`. The PS5 boots its own kernel through the jailbreak, so
   `cachyos/hypr/` copies the look and keys onto standalone tools instead.
-- **Kernel guard.** `bootstrap.sh` reads the whole pacman transaction first and stops if it
-  contains another kernel, a bootloader or a login manager.
+- **Kernel guard.** A pacman hook, `cachyos/pacman/ps5-boot-guard.hook`, stops any install of
+  another kernel, a bootloader or the `omarchy` package, and any removal of `linux-ps5`. It
+  covers every tool that uses pacman. Omarchy's repo contains all three.
+- **Omarchy's repo on newer libraries.** Omarchy builds against its own snapshot of Arch, and
+  Oberon is newer. If one of its apps stops starting after an update, suspect this first.
 - **Session files beside the image's own.** The PS5 updater patches `ps5-tty-session.sh`, so
   ours is a separate `/etc/profile.d` file that sorts before it.
 - **KDE after any failure.** The hook writes `plasma` as the next session before it starts

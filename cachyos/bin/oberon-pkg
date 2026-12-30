@@ -1,0 +1,36 @@
+#!/bin/bash
+# oberon-pkg: pick packages from a searchable list, like Omarchy's Install and Remove.
+#   oberon-pkg install | remove
+set -euo pipefail
+
+pick() {
+  # Without --with-shell, fzf runs the preview in Nushell when that is the shell.
+  fzf --with-shell 'bash -c' --multi --delimiter '\t' --with-nth 1,2 --tabstop 45 --layout reverse \
+    --prompt "$1  " --header "Tab selects several. Enter continues. Esc cancels." \
+    --preview "$2" --preview-window 'down:55%:wrap' || true
+}
+
+case ${1:-} in
+  install)
+    # pacman takes a package from the first repo that has it, so only list that one.
+    mapfile -t names < <(pacman -Sl |
+      awk '$2 !~ /-debug$/ && !seen[$2]++ { print $2 "\t" $1 ($4 ? " (installed)" : "") }' |
+      pick Install 'repo={2}; pacman -Si "${repo%% *}/"{1}' | cut -f1)
+    if ((${#names[@]} == 0)); then exit 0; fi
+    if sudo pacman -S --needed "${names[@]}"; then
+      echo
+      echo "To get this back on a rebuilt machine, add it to cachyos/packages.txt."
+    else
+      echo
+      echo "Not installed. If a download failed, run ps5-update and try again."
+    fi
+    ;;
+  remove)
+    mapfile -t names < <(pacman -Qqe | pick Remove 'pacman -Qi {1}')
+    if ((${#names[@]} == 0)); then exit 0; fi
+    sudo pacman -Rns "${names[@]}" || true
+    ;;
+  *) sed -n '2,3s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
+esac
+echo
+read -rp "Press Enter to close. "

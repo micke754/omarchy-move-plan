@@ -60,6 +60,14 @@ step_mise() {
   mise install --jobs 2 || warn "some mise tools failed: run 'mise install' again to see which"
 }
 
+# For the pkg-drift.sh scripts.
+mise_drift() {
+  mise ls --missing 2>/dev/null | sed 's/^/  missing: /' || true
+  mise outdated --bump 2>/dev/null | sed 's/^/  newer available: /' || true
+  diff "$SHARED/mise/config.toml" "$HOME/.config/mise/config.toml" |
+    sed -n 's/^> /  only on this machine: /p; s/^< /  only in the repo: /p' || true
+}
+
 step_dotfiles() {
   log "Stowing dotfiles: $STOW_PACKAGES"
   backup="$HOME/.config-before-dotfiles-$(date +%Y%m%d%H%M%S)"

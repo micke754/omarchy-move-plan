@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install software
+Comment=Install packages from a searchable list
+Exec=oberon-once TUI.install ghostty --class=TUI.install -e oberon-pkg install
+Icon=system-software-install
+Categories=System;
+Keywords=install;package;pacman;app;

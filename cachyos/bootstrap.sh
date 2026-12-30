@@ -27,26 +27,33 @@ is_ps5() { pacman -Qq linux-ps5 &>/dev/null; }
 
 put_exec() { sudo install -Dm755 "$1" "/usr/local/bin/$(basename "$1")"; }
 
-# The PS5 only boots linux-ps5. Look at the whole transaction before running it,
-# and stop if a dependency would bring in another kernel or bootloader.
-# --noconfirm answers "no" to replacing a conflicting package, so nothing is removed.
+# Omarchy's repo goes last, so Oberon's own repos win when both have a package. The
+# keys are a copy of the ones pacman trusts on the MacBook. omarchy-keyring renews them.
+add_omarchy_repo() {
+  if grep -q '^\[omarchy\]' /etc/pacman.conf; then return; fi
+  local key
+  sudo pacman-key --add "$HERE/pacman/omarchy.gpg"
+  for key in 40DFB630FF42BCFFB047046CF0134EE680CAC571 0C370F6E842C95CE724A651F8421F6BC798B6132; do
+    sudo pacman-key --lsign-key "$key"
+  done
+  sudo cp /etc/pacman.conf "/etc/pacman.conf.bak.$(date +%s)"
+  printf '\n[omarchy]\nServer = https://pkgs.omarchy.org/stable/$arch\n' | sudo tee -a /etc/pacman.conf >/dev/null
+}
+
 install_packages() {
-  local pkg pkgs=() planned blocked
+  local pkg pkgs=()
   while read -r pkg; do
     if pacman -Si -- "$pkg" &>/dev/null; then pkgs+=("$pkg"); else warn "not in the repos, skipped: $pkg"; fi
   done < <(list "$SHARED/packages/arch.txt"; list "$HERE/packages.txt")
-  planned=$(pacman -S --needed --print --print-format '%n' "${pkgs[@]}")
-  blocked=$(grep -xE 'linux|linux-(cachyos|lts|zen|hardened|rt)[a-z0-9-]*|limine.*|grub|greetd|sddm' <<<"$planned" || true)
-  if [[ -n $blocked ]]; then
-    warn "Stopped: this would install $(tr '\n' ' ' <<<"$blocked")and could stop the machine booting."
-    exit 1
-  fi
+  # --noconfirm answers "no" to replacing a conflicting package, so nothing is removed.
   sudo pacman -S --needed --noconfirm "${pkgs[@]}"
 }
 
 # --- PACKAGES -------------------------------------------------------------------
 if ! skip PACKAGES; then
   log "Pacman packages"
+  if is_ps5; then sudo install -Dm644 "$HERE/pacman/ps5-boot-guard.hook" /etc/pacman.d/hooks/ps5-boot-guard.hook; fi
+  add_omarchy_repo
   sudo pacman -Sy
   # Installing on top of pending upgrades is a partial upgrade, which Arch doesn't support.
   if [[ -n $(pacman -Qu | grep -v '\[ignored\]') ]]; then
@@ -82,6 +89,8 @@ if ! skip HYPR; then
   fi
   put_exec "$HERE/bin/oberon-menu"
   put_exec "$HERE/bin/oberon-once"
+  put_exec "$HERE/bin/oberon-pkg"
+  sudo install -Dm644 -t /usr/local/share/applications "$HERE"/applications/{install,remove}-software.desktop
   # mako registers itself as the notification service, so D-Bus could start it inside
   # KDE. Point that name back at KDE's own file. Hyprland starts mako itself.
   kde=/usr/share/dbus-1/services/org.kde.plasma.Notifications.service
@@ -102,7 +111,7 @@ if ! skip SESSION && is_ps5; then
   log "Session switching"
   put_exec "$HERE/session/ps5-session"
   sudo install -Dm644 "$HERE/session/ps5-hyprland-session.sh" /etc/profile.d/ps5-hyprland-session.sh
-  sudo install -Dm644 "$HERE/session/switch-to-hyprland.desktop" /usr/local/share/applications/switch-to-hyprland.desktop
+  sudo install -Dm644 "$HERE/applications/switch-to-hyprland.desktop" /usr/local/share/applications/switch-to-hyprland.desktop
   sudo install -Dm644 "$HERE/session/getty-session-type.conf" /etc/systemd/system/getty@tty1.service.d/session-type.conf
   sudo systemctl daemon-reload
   # The image also starts sessions from ~/.bashrc, for logins that skip /etc/profile.
