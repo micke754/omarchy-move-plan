@@ -1,0 +1,50 @@
+#!/bin/bash
+# Sets the PS5's fan curve without a login or the PS5 Hardware app. The kernel follows the
+# curve from then on. Uses the curve last applied in the app, or its "Cool" preset.
+set -euo pipefail
+
+HWMON=${HWMON:-/sys/class/hwmon}
+SETTINGS=${SETTINGS:-/var/lib/ps5-hwcon/settings.json}
+
+# Stop temperature, then eight pairs of temperature (C) and speed (0-255).
+COOL="40 45 38 50 64 55 76 60 102 65 140 70 178 75 217 80 255"
+
+fan=
+for dir in "$HWMON"/hwmon*; do
+  if [[ $(cat "$dir/name" 2>/dev/null) == ps5_fan ]]; then fan=$dir; fi
+done
+[[ -n $fan ]] || { echo "No ps5_fan sensor found" >&2; exit 1; }
+
+# Prints nothing unless the saved curve rises all the way to full speed at 90 C or less.
+saved=$(jq -r '.saved_curve | select(. != null) | . as $c | .points as $p
+  | select(($p | length) == 8 and $p[7][1] == 255 and $p[7][0] <= 90 and $p[0][1] >= 0
+      and $c.stop >= 0 and $c.stop < $p[0][0]
+      and ([$c.stop, $p[][]] | all(type == "number" and . == floor))
+      and ([range(7) | $p[.][0] < $p[. + 1][0] and $p[.][1] <= $p[. + 1][1]] | all))
+  | [$c.stop, $p[][]] | join(" ")' "$SETTINGS" 2>/dev/null) || saved=
+from="the PS5 Hardware app"
+if [[ -z $saved ]]; then saved=$COOL from="the Cool preset"; fi
+read -ra v <<<"$saved"
+
+files=(pwm1_auto_point1_temp_hyst) values=($((v[0] * 1000)))
+for i in {1..8}; do
+  files+=("pwm1_auto_point${i}_temp" "pwm1_auto_point${i}_pwm")
+  values+=($((v[2 * i - 1] * 1000)) "${v[2 * i]}")
+done
+
+# The driver refuses a value that would put the points out of order for a moment, so go
+# round again until they all fit.
+for _ in {1..10}; do
+  wrong=0
+  for i in "${!files[@]}"; do
+    [[ $(<"$fan/${files[i]}") == "${values[i]}" ]] && continue
+    { echo "${values[i]}" >"$fan/${files[i]}"; } 2>/dev/null || true
+    [[ $(<"$fan/${files[i]}") == "${values[i]}" ]] || wrong=1
+  done
+  ((wrong)) || break
+done
+((!wrong)) || { echo "The fan driver refused the curve" >&2; exit 1; }
+
+# 2 = follow the curve
+echo 2 >"$fan/pwm1_enable"
+echo "Fan curve from $from: ${v[2]}/255 at ${v[1]} C up to full speed at ${v[15]} C"

@@ -565,6 +565,13 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   a freeze here can cost a trip through the jailbreak. systemd-oomd closes whole groups, and T3 Code
   with all its agents is one group. earlyoom closes one program: the local model, then the biggest.
   Checked with dry runs only, not with a full memory.
+- **Our own fan service.** The image sets a very quiet curve at startup: 2% at 55 °C, 12% at 65 °C,
+  26% at 75 °C. The PS5 Hardware app puts your own curve back, but only once it is opened, and it
+  needs a password. On 30 Dec 2026 Oberon got hot on the lock screen that way. `oberon-fan` sets
+  the app's saved curve at startup, after sleep, and whenever the image's service runs. The kernel
+  does the regulating, so no program has to keep running. Tested by putting the quiet curve back:
+  the fan sat at 2% while the idle chip warmed from 45 to 49 °C in 35 seconds. Our service took it
+  to 25%. Not tested yet: a restart and sleep.
 - **Qwen 3.5 9B as the local model.** Memory decides it: 13 GB, shared by programs and graphics.
   Qwen 4 exists in one open size, 35B-A3B, which needs 21 GB or more. Qwen 3.5 9B (4-bit) takes
   6 GB. Measured here on 30 Dec 2026 with stock `llama-cpp` on Vulkan: 48 to 53 tokens a second, 460

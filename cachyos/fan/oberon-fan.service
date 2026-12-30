@@ -1,0 +1,13 @@
+[Unit]
+Description=Set the fan curve, with or without a login
+# The image's service sets a much quieter curve. Also run after it if it runs again.
+After=ps5-fan-curve.service ps5fan.service suspend.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/oberon-fan
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target ps5-fan-curve.service suspend.target

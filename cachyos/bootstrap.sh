@@ -10,6 +10,7 @@
 #   DICTATION Superwhisper, set up like on the MacBook
 #   MODEL     local AI model (downloads 5.7 GB)
 #   UPKEEP    memory guard, weekly notice about updates
+#   FAN       fan curve from startup, without a login (PS5 only)
 #   SESSION   ps5-session, the boot default and the sudo password (PS5 only)
 #   DOCKER    start Docker on demand (use it with sudo)
 #   MISE      pinned dev tools (shared/mise/)
@@ -197,6 +198,16 @@ if ! skip UPKEEP; then
   done
   systemctl --user daemon-reload
   systemctl --user enable --now oberon-updates.timer
+fi
+
+# --- FAN ------------------------------------------------------------------------
+if ! skip FAN && is_ps5; then
+  log "Fan curve"
+  put_exec "$HERE/fan/oberon-fan"
+  sudo install -Dm644 "$HERE/fan/oberon-fan.service" /etc/systemd/system/oberon-fan.service
+  sudo systemctl daemon-reload
+  sudo systemctl enable oberon-fan.service
+  sudo systemctl start oberon-fan.service || warn "The fan curve wasn't set: journalctl -u oberon-fan"
 fi
 
 # --- SESSION --------------------------------------------------------------------

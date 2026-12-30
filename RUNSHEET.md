@@ -381,6 +381,17 @@ package with the repo it comes from. PLAN.md section 5.1 says where to get what.
   checks for new PS5 kernels daily. Neither installs anything.
 - A program that vanished may have been closed to save memory: `journalctl -u earlyoom | grep sending`.
 
+### Fan and heat
+
+The fan follows a temperature curve at all times: at startup, on the lock screen and after sleep.
+The PS5 Hardware app doesn't need to be open.
+
+- Change it in the app (Super+Ctrl+H, Fan). Oberon uses the curve you last applied there at every
+  start. If there is none, or you pick "Quiet", it uses "Cool": full speed at 80 °C.
+- "Full Speed" and "Console Firmware" last only until the next start or until you open the app.
+- Check it: `cat /sys/class/hwmon/hwmon*/pwm1` (0 to 255) and `journalctl -b -u oberon-fan`.
+- The app's overheat alarm works only while the app runs. The curve doesn't depend on it.
+
 ### Themes and backgrounds
 
 All 24 Omarchy themes and their still backgrounds are here. Moving and intro backgrounds aren't.
