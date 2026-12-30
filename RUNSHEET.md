@@ -342,6 +342,8 @@ dotfiles. By hand afterwards:
 If an app says secure storage or the keyring is unavailable, quit it fully and open it again.
 If that doesn't help, check `systemctl --user status gnome-keyring-daemon`.
 
+If the Bluetooth menu says "Resource Not Ready", the adapter is off: run `bluetoothctl power on`.
+
 `sudo` asks for the login password, and Docker needs `sudo docker`. Changing the PS5's colour
 mode and opening PS5 Hardware Control show a password window. If `sudo` itself breaks, use
 `pkexec rm /etc/sudoers.d/zz-oberon` in a desktop terminal.
@@ -400,6 +402,7 @@ Differences from Omarchy:
 - [ ] `ps5-session warm-reboot`
 - [ ] The default desktop after a real power-on (only simulated by restarting the tty1 login)
 - [ ] A game started from Hyprland
+- [ ] Bluetooth stays on after logging in to KDE (bootstrap sets this)
 - [ ] Scale other than 1x, and 60 or 120 Hz, on the real monitor (tested in a virtual one)
 
 ## If something goes wrong

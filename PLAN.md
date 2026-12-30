@@ -542,6 +542,9 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
 - **No `docker` group.** Membership is root without a password. Use `sudo docker`.
 - **KDE set to Breeze Dark.** Plasma writes its colours to the user's `kdeglobals`, which
   Hyprland's KDE apps read too, so a separate dark setting for Hyprland doesn't work.
+- **KDE turns Bluetooth on at login.** By default KDE restores the adapter's last state. It had
+  saved "off" and appears to have reapplied it at each login, which left Bluetooth off in
+  Hyprland too. Bootstrap sets `launchState=enable` in `bluedevilglobalrc`.
 
 ## Sources
 

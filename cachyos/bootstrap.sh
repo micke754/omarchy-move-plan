@@ -89,6 +89,12 @@ if ! skip HYPR; then
      [[ -z $(kreadconfig6 --file kdeglobals --group General --key ColorScheme) ]]; then
     QT_QPA_PLATFORM=offscreen plasma-apply-colorscheme BreezeDark
   fi
+  # KDE restores the adapter's last state at login. Once it has saved "off", Bluetooth
+  # goes off at every KDE login and stays off in Hyprland. Leave a choice already made.
+  if command -v kwriteconfig6 >/dev/null &&
+     [[ -z $(kreadconfig6 --file bluedevilglobalrc --group General --key launchState) ]]; then
+    kwriteconfig6 --file bluedevilglobalrc --group General --key launchState enable
+  fi
   put_exec "$HERE/bin/oberon-menu"
   put_exec "$HERE/bin/oberon-once"
   put_exec "$HERE/bin/oberon-pkg"
