@@ -507,6 +507,11 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   mako itself.
 - **8-bit sRGB, no VRR, screen never switched off.** The PS5's HDMI chip blanks on HDR, wide
   gamut and 10-bit signals. Idle only locks.
+- **Dimming in software.** The ViewSonic doesn't answer DDC/CI brightness commands through the
+  PS5's HDMI chip (`ddcutil detect`: "DDC communication failed"). `hyprsunset` changes the
+  GPU's colour matrix instead, and the kernel reported the exact values it set.
+- **A menu before a panel.** `oberon-display` uses the same launcher as the other menus. A
+  Quickshell bar with sliders could replace Waybar and the menus later.
 - **KDE set to Breeze Dark.** Plasma writes its colours to the user's `kdeglobals`, which
   Hyprland's KDE apps read too, so a separate dark setting for Hyprland doesn't work.
 

@@ -8,7 +8,21 @@ local dir = os.getenv("HOME") .. "/.config/hypr/"
 -- The PS5 sends DisplayPort through an HDMI converter chip that blanks on HDR,
 -- wide-gamut or 10-bit signals, so stay on 8-bit sRGB. No VRR: the chip can't do
 -- it at 144 Hz.
-hl.monitor({ output = "DP-1", mode = "2560x1440@144", position = "0x0", scale = 1, bitdepth = 8, cm = "srgb", vrr = 0 })
+-- oberon-display calls this to try a mode. The saved one comes from its file.
+function oberon_monitor(scale, refresh)
+  hl.monitor({ output = "DP-1", mode = "2560x1440@" .. refresh, position = "0x0", scale = scale, bitdepth = 8, cm = "srgb", vrr = 0 })
+end
+
+local display = { scale = 1, refresh = 144, text = 13 }
+local saved = io.open(os.getenv("HOME") .. "/.config/oberon/display")
+if saved then
+  for line in saved:lines() do
+    local key, value = line:match("^(%w+)=([%d.]+)$")
+    if display[key] then display[key] = tonumber(value) or display[key] end
+  end
+  saved:close()
+end
+oberon_monitor(display.scale, display.refresh)
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
 -- --- environment --------------------------------------------------------------
@@ -17,6 +31,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("GDK_BACKEND", "wayland,x11,*")
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_QPA_PLATFORMTHEME", "kde")
+hl.env("QT_FONT_DPI", tostring(math.floor(96 * display.text / 13 + 0.5)))
 hl.env("MOZ_ENABLE_WAYLAND", "1")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "wayland")
 
@@ -92,6 +107,7 @@ end
 
 hl.on("hyprland.start", function()
   hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme prefer-dark")
+  hl.exec_cmd("oberon-display start")
   for _, command in ipairs({
     "waybar",
     "mako",
@@ -104,6 +120,11 @@ hl.on("hyprland.start", function()
   }) do
     hl.exec_cmd("uwsm app -- " .. command)
   end
+end)
+
+-- KDE reads the same GTK setting, so don't leave Hyprland's text size behind.
+hl.on("hyprland.shutdown", function()
+  os.execute("gsettings reset org.gnome.desktop.interface text-scaling-factor")
 end)
 
 dofile(dir .. "bindings.lua")

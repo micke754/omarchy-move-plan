@@ -63,6 +63,9 @@ clone_dotfiles
 # --- HYPR -----------------------------------------------------------------------
 if ! skip HYPR; then
   log "Hyprland desktop"
+  # First, because the configs below include the text size files it writes.
+  put_exec "$HERE/bin/oberon-display"
+  oberon-display files
   for f in hypr/hyprland.lua hypr/bindings.lua hypr/hypridle.conf hypr/hyprlock.conf \
            waybar/config.jsonc waybar/style.css mako/config fuzzel/fuzzel.ini ghostty/config \
            btop/themes/catppuccin.theme; do
@@ -86,6 +89,8 @@ if ! skip HYPR; then
     ln -sfn "$kde" "$HOME/.local/share/dbus-1/services/org.freedesktop.Notifications.service"
     busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig || true
   fi
+  # Hyprland doesn't always notice a changed bindings.lua by itself.
+  if pgrep -u "$USER" -x Hyprland >/dev/null; then hyprctl --instance 0 reload || true; fi
 fi
 
 # --- SESSION --------------------------------------------------------------------

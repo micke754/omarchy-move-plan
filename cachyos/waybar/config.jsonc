@@ -6,7 +6,7 @@
   "spacing": 0,
   "modules-left": ["custom/menu", "hyprland/workspaces"],
   "modules-center": ["clock"],
-  "modules-right": ["tray", "cpu", "memory", "temperature", "bluetooth", "network", "pulseaudio", "custom/power"],
+  "modules-right": ["tray", "cpu", "memory", "temperature", "bluetooth", "network", "pulseaudio", "custom/display", "custom/power"],
 
   "custom/menu": { "format": "󰣇", "tooltip": false, "on-click": "pkill fuzzel || fuzzel --launch-prefix='uwsm app -- '" },
   "hyprland/workspaces": { "persistent-workspaces": { "*": 5 } },
@@ -32,5 +32,6 @@
     "on-click": "uwsm app -- ghostty --class=TUI.float -e nmtui"
   },
   "pulseaudio": { "format": "󰕾 {volume}%", "format-muted": "󰝟", "on-click": "uwsm app -- ghostty --class=TUI.float -e wiremix", "on-click-right": "swayosd-client --output-volume mute-toggle" },
+  "custom/display": { "format": "󰍹", "tooltip-format": "Display", "on-click": "oberon-display" },
   "custom/power": { "format": "󰐥", "tooltip": false, "on-click": "oberon-menu system" }
 }

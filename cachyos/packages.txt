@@ -8,6 +8,7 @@ uwsm
 xdg-desktop-portal-hyprland
 xdg-desktop-portal-gtk
 hypridle
+hyprsunset
 hyprlock
 hyprpicker
 hyprpolkitagent

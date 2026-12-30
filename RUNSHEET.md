@@ -352,6 +352,17 @@ Switching closes open apps, and Steam gets up to 30 seconds to save.
 Black screen: run `ps5-session plasma` over SSH. Without SSH, power cycle and boot Linux
 again. Logs are in `/tmp/ps5-hyprland-session.log`.
 
+### Display settings in Hyprland
+
+Super+Ctrl+D, or the monitor icon in the bar, opens a menu for scale, refresh rate, text
+size, dimming and night light. Bootstrap installs the menu but not your choices, which are in
+`~/.config/oberon/display`.
+
+- A new scale or refresh rate goes back by itself after 15 seconds unless you pick "Keep it".
+- KDE apps pick up a new text size the next time they open. Everything else changes at once.
+- Dimming darkens the picture, not the backlight. Use the monitor's buttons for real brightness.
+- KDE has its own display settings, and this menu doesn't change them.
+
 ### Hyprland shortcuts
 
 The keys match Omarchy, and Super+K lists them. Differences:
@@ -369,6 +380,7 @@ The keys match Omarchy, and Super+K lists them. Differences:
 - [ ] `ps5-session warm-reboot`
 - [ ] The default desktop after a real power-on (only simulated by restarting the tty1 login)
 - [ ] A game started from Hyprland
+- [ ] Scale other than 1x, and 60 or 120 Hz, on the real monitor (tested in a virtual one)
 
 ## If something goes wrong
 
