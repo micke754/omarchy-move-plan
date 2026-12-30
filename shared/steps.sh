@@ -69,7 +69,8 @@ step_dotfiles() {
     while IFS= read -r -d '' src; do
       rel=${src#"$DOTFILES_DIR/$pkg/"}
       dest="$HOME/$rel"
-      if [[ -e $dest && ! -L $dest ]]; then
+      # On a re-run, dest is the repo's own file seen through a linked folder.
+      if [[ -e $dest && ! -L $dest && ! $dest -ef $src ]]; then
         mkdir -p "$backup/$(dirname "$rel")"
         mv "$dest" "$backup/$rel"
       fi
