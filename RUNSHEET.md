@@ -365,7 +365,9 @@ size, dimming and night light. Bootstrap installs the menu but not your choices,
 
 ### Hyprland shortcuts
 
-The keys match Omarchy, and Super+K lists them. Differences:
+The keys match Omarchy. Super+K lists them, and Enter runs the selected one. A click outside a
+menu closes it, and clicking a bar tool that is already open brings it to the front.
+Differences from Omarchy:
 
 - Super+Ctrl+H opens PS5 Hardware Control.
 - ChatGPT, YouTube, X, Google Photos, WhatsApp and Google Messages open as Zen windows.

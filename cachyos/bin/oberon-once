@@ -1,0 +1,13 @@
+#!/bin/bash
+# oberon-once: open one copy of a tool, or bring the open one to the front.
+#   oberon-once <window class> <command>...
+set -euo pipefail
+
+class=$1
+shift
+# The tool inherits the lock and holds it until it closes, so a quick double click
+# can't start two copies before the first window appears.
+exec {lock}>"$XDG_RUNTIME_DIR/oberon-once-$class.lock"
+if flock --nonblock "$lock"; then exec "$@"; fi
+window="class:^(${class//./\\.})\$"
+hyprctl eval "hl.dispatch(hl.dsp.focus({ window = [[$window]] })) hl.dispatch(hl.dsp.window.bring_to_top())" >/dev/null

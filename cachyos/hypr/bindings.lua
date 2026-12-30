@@ -1,18 +1,27 @@
 -- Omarchy's key bindings, with standalone tools in place of omarchy-* commands.
--- Super+K lists them all. The two personal overrides from omarchy/hypr/bindings.lua
+-- Super+K lists them all and runs the one you pick. The two personal overrides from omarchy/hypr/bindings.lua
 -- (Super+Shift+S, Super+Ctrl+Left/Right) are included.
 
 local d = hl.dsp
+
+-- Actions by description, for the Super+K menu. Bindings that share a description
+-- must do the same thing.
+local actions = {}
+function oberon_run(description)
+  local action = actions[description]
+  if type(action) == "function" then action() else hl.dispatch(action) end
+end
 
 local function bind(keys, description, action, options)
   options = options or {}
   options.description = description
   if type(action) == "string" then action = d.exec_cmd(action) end
+  actions[description] = action
   hl.bind(keys, action, options)
 end
 
 local function app(command) return "uwsm app -- " .. command end
-local function tui(command) return app("ghostty --class=TUI.float -e " .. command) end
+local function tui(command) return app("oberon-once TUI." .. command .. " ghostty --class=TUI." .. command .. " -e " .. command) end
 
 -- --- apps -----------------------------------------------------------------------
 bind("SUPER + RETURN", "Terminal", app("ghostty"))
@@ -40,8 +49,8 @@ for key, site in pairs({
 end
 
 -- --- menus ----------------------------------------------------------------------
-bind("SUPER + SPACE", "Launch apps", "pkill fuzzel || fuzzel --launch-prefix='uwsm app -- '")
-bind("SUPER + ALT + SPACE", "Launch apps", "pkill fuzzel || fuzzel --launch-prefix='uwsm app -- '")
+bind("SUPER + SPACE", "Launch apps", "oberon-menu apps")
+bind("SUPER + ALT + SPACE", "Launch apps", "oberon-menu apps")
 bind("SUPER + ESCAPE", "System menu", "oberon-menu system")
 bind("SUPER + K", "Keybindings", "oberon-menu keys")
 bind("SUPER + CTRL + V", "Clipboard manager", "oberon-menu clipboard")
@@ -49,7 +58,7 @@ bind("SUPER + CTRL + A", "Audio", tui("wiremix"))
 bind("SUPER + CTRL + B", "Bluetooth", tui("bluetui"))
 bind("SUPER + CTRL + N", "Network", tui("nmtui"))
 bind("SUPER + CTRL + D", "Display", "oberon-display")
-bind("SUPER + CTRL + H", "PS5 hardware control", app("ps5-hwcon-gui"))
+bind("SUPER + CTRL + H", "PS5 hardware control", app("oberon-once ps5-hwcon-gui ps5-hwcon-gui"))
 bind("SUPER + CTRL + L", "Lock system", "loginctl lock-session")
 bind("SUPER + CTRL + I", "Toggle locking on idle", "oberon-menu idle")
 bind("SUPER + SHIFT + SPACE", "Toggle top bar", "pkill -USR1 -x waybar")
@@ -57,6 +66,16 @@ bind("SUPER + CTRL + Z", "Zoom in", function()
   hl.config({ cursor = { zoom_factor = (hl.get_config("cursor.zoom_factor") or 1) + 1 } })
 end)
 bind("SUPER + CTRL + ALT + Z", "Reset zoom", function() hl.config({ cursor = { zoom_factor = 1 } }) end)
+
+-- A click outside an open menu closes it. The click still reaches what is under it.
+bind("mouse:272", "", function()
+  local menu = hl.get_layers({ namespace = "launcher" })[1]
+  local cursor = hl.get_cursor_pos()
+  if not menu or not cursor then return end
+  local inside = cursor.x >= menu.x and cursor.x < menu.x + menu.w
+    and cursor.y >= menu.y and cursor.y < menu.y + menu.h
+  if not inside then hl.exec_cmd("oberon-menu dismiss") end
+end, { non_consuming = true })
 
 -- --- capture --------------------------------------------------------------------
 bind("SUPER + SHIFT + S", "Screenshot region", "oberon-menu screenshot region")

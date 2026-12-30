@@ -91,7 +91,7 @@ hl.animation({ leaf = "workspaces", enabled = false })
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
 hl.window_rule({ match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false }, no_focus = true })
 -- Small tools opened from the bar and menus (see bindings.lua, waybar/config.jsonc).
-hl.window_rule({ match = { class = "TUI\\.float" }, float = true, center = true, size = { 875, 600 } })
+hl.window_rule({ match = { class = "TUI\\..*" }, float = true, center = true, size = { 875, 600 } })
 hl.window_rule({ match = { class = "(xdg-desktop-portal-gtk|org\\.kde\\.polkit.*|hyprpolkitagent|ps5-hwcon-gui)" }, float = true, center = true })
 hl.window_rule({ match = { title = "(Picture.?in.?[Pp]icture)" }, float = true, pin = true, size = { 600, 338 }, keep_aspect_ratio = true, move = { "(monitor_w-window_w-40)", "(monitor_h*0.04)" } })
 

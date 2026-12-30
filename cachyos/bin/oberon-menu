@@ -1,9 +1,29 @@
 #!/bin/bash
 # oberon-menu: the menus Omarchy's shell would provide, drawn with fuzzel.
-#   oberon-menu system | keys | clipboard | idle | screenshot region|screen
+#   oberon-menu apps | system | keys | clipboard | idle | screenshot region|screen
+#   oberon-menu dismiss      close the open menu
+#   oberon-menu dismissed    succeeds if a menu was dismissed in the last half second
 set -euo pipefail
 
 pick() { fuzzel --dmenu --prompt "$1  " "${@:2}" || true; }
+
+stamp=$XDG_RUNTIME_DIR/oberon-menu-dismissed
+
+dismiss() {
+  touch "$stamp"
+  pkill -x fuzzel || true
+}
+
+dismissed() {
+  [[ -e $stamp ]] && (($(date +%s%3N) - $(date -r "$stamp" +%s%3N) < 500))
+}
+
+# Opening a menu while one is open closes it instead. The click that dismissed a menu
+# may also have landed on the bar icon that opens it, so that counts too.
+closes_menu() {
+  if dismissed; then return 0; fi
+  pgrep -x fuzzel >/dev/null && dismiss
+}
 
 system_menu() {
   # Restart and Shut down leave Linux: the PS5 starts its own OS and needs the
@@ -21,15 +41,22 @@ system_menu() {
 }
 
 keys() {
-  hyprctl binds -j | jq -r '
+  local rows index description
+  # The two mouse-drag bindings are left out: picking them could do nothing.
+  mapfile -t rows < <(hyprctl binds -j | jq -r '
     def mods: . as $m | [["Super",64],["Ctrl",4],["Alt",8],["Shift",1]]
       | map(select(($m / .[1] | floor) % 2 == 1) | .[0]);
     def keyname: if . == "code:20" then "-" elif . == "code:21" then "=" elif . == "code:19" then "0"
       elif test("^code:1[0-8]$") then (.[5:] | tonumber - 9 | tostring) else . end;
-    .[] | select(.description != "")
+    .[] | select(.description != "" and (.mouse | not))
     | ((.modmask | mods) + [(if .key != "" then .key else "code:\(.keycode)" end) | keyname] | join(" + "))
-      + "\t" + .description' |
-    awk -F'\t' '{ printf "%-38s %s\n", $1, $2 }' | pick Keys --width 80 --lines 20 >/dev/null
+      + "\t" + .description')
+  index=$(printf '%s\n' "${rows[@]}" | awk -F'\t' '{ printf "%-38s %s\n", $1, $2 }' |
+    pick Keys --width 80 --lines 20 --index)
+  if [[ ! $index =~ ^[0-9]+$ ]]; then return; fi
+  description=${rows[index]#*$'\t'}
+  sleep 0.1 # let the window underneath get the focus back
+  hyprctl eval "oberon_run([[$description]])" >/dev/null
 }
 
 screenshot() {
@@ -65,10 +92,18 @@ idle() {
 }
 
 case ${1:-} in
+  apps | system | keys | clipboard) if closes_menu; then exit 0; fi ;;
+esac
+
+case ${1:-} in
+  apps) exec fuzzel --launch-prefix='uwsm app -- ' ;;
+  dismiss) dismiss ;;
+  dismissed) dismissed ;;
+  closes-menu) closes_menu ;;
   system) system_menu ;;
   keys) keys ;;
   clipboard) clipboard ;;
   idle) idle ;;
   screenshot) screenshot "${2:-region}" ;;
-  *) sed -n '2,3s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
+  *) sed -n '2,5s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
 esac

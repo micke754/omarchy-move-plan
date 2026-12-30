@@ -92,7 +92,8 @@ choose() {
 
 menu() {
   local choice value dim_label
-  while true; do
+  # Escape in a submenu comes back here, a click outside closes everything.
+  until oberon-menu dismissed; do
     dim_label="${now[dim]}%"
     if [[ ${now[dim]} == 100 ]]; then dim_label=off; fi
     choice=$(printf '%-14s%s\n' \
@@ -120,7 +121,7 @@ menu() {
 }
 
 case ${1:-menu} in
-  menu) pkill -x fuzzel || menu ;;
+  menu) oberon-menu closes-menu || menu ;;
   files) files ;;
   # Doesn't signal the bar: a signal while it is still starting kills it.
   start) files; gtk_text; apply_colour ;;

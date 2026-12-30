@@ -81,6 +81,7 @@ if ! skip HYPR; then
     QT_QPA_PLATFORM=offscreen plasma-apply-colorscheme BreezeDark
   fi
   put_exec "$HERE/bin/oberon-menu"
+  put_exec "$HERE/bin/oberon-once"
   # mako registers itself as the notification service, so D-Bus could start it inside
   # KDE. Point that name back at KDE's own file. Hyprland starts mako itself.
   kde=/usr/share/dbus-1/services/org.kde.plasma.Notifications.service
@@ -89,8 +90,11 @@ if ! skip HYPR; then
     ln -sfn "$kde" "$HOME/.local/share/dbus-1/services/org.freedesktop.Notifications.service"
     busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig || true
   fi
-  # Hyprland doesn't always notice a changed bindings.lua by itself.
-  if pgrep -u "$USER" -x Hyprland >/dev/null; then hyprctl --instance 0 reload || true; fi
+  # A running session doesn't always notice changed files by itself.
+  if pgrep -u "$USER" -x Hyprland >/dev/null; then
+    hyprctl --instance 0 reload || true
+    pkill -USR2 -u "$USER" -x waybar || true
+  fi
 fi
 
 # --- SESSION --------------------------------------------------------------------
