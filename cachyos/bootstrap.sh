@@ -65,6 +65,8 @@ if ! skip PACKAGES; then
     exit 1
   fi
   install_packages
+  # Lets GameMode switch the CPU to full speed while a game runs, without a password.
+  if getent group gamemode >/dev/null; then sudo gpasswd -a "$USER" gamemode; fi
   if [[ -z $(xdg-settings get default-web-browser 2>/dev/null) ]]; then
     xdg-settings set default-web-browser zen.desktop || warn "could not make Zen the default browser"
   fi
