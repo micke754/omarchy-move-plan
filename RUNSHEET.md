@@ -593,9 +593,9 @@ nmcli connection up "<Wi-Fi name>"
 # Undo: the same modify command with ipv4.dns "" and "no" for both ignore settings, then up again
 ```
 
-      On the MacBook and Oberon, the Pi-hole button in the network panel does this. DHCP turns it off
-      again. On the MacBook, run `bash omarchy/bar/network-panel.sh` after an Omarchy update that
-      changes the panel.
+On the MacBook and Oberon, the Pi-hole button in the network panel does this. DHCP turns it off
+again. On the MacBook, run `bash omarchy/bar/network-panel.sh` after an Omarchy update that changes
+the panel.
 
 - [ ] Then set the Pi as the only DNS server in the Deco app. A second server would let devices
       skip the blocking
