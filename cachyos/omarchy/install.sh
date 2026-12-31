@@ -50,7 +50,7 @@ cp -P "$work"/usr/bin/omarchy-remove-launcher-entry "$tree/bin/"
 rm -rf "${tree:?}/install" "${tree:?}/migrations" "${tree:?}/etc-overrides"
 
 # Oberon's versions of the commands that would touch the screen, the session or root.
-install -m755 "$HERE"/bin/* "$tree/bin/"
+install -m755 "$HERE"/bin/* "$HERE/../../shared/omarchy/omarchy-dns" "$tree/bin/"
 
 # Small edits to Omarchy's files. A new version may have reworded one: say so and go on.
 edit() {
@@ -64,7 +64,7 @@ edit() {
 }
 # 1.33x is the scale this 27-inch 1440p monitor uses.
 edit shell/plugins/panels/monitor/Panel.qml '["1", "1.25", "1.6",' '["1", "1.25", "1.33", "1.6",'
-# Pi-hole runs on the Raspberry Pi at home. bin/omarchy-dns does the switching.
+# Pi-hole runs on the Raspberry Pi at home. shared/omarchy/omarchy-dns does the switching.
 edit shell/plugins/panels/network/Panel.qml '["DHCP", "Cloudflare", "Google", "Custom"]' '["DHCP", "Pi-hole", "Cloudflare", "Google"]'
 # The HDMI chip is only known to work at 1440p, so offer its refresh rates and no other size.
 edit bin/omarchy-monitor-state 'availableModes:(.availableModes // [])' \

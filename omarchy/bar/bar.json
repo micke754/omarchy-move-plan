@@ -36,7 +36,7 @@
       {"id": "omarchy.keyboard-layout"},
       {"id": "omarchy.agents"},
       {"id": "omarchy.bluetooth"},
-      {"id": "omarchy.network"},
+      {"id": "kmichaels.network"},
       {"id": "omarchy.mv7plus"},
       {"id": "omarchy.audio"},
       {"id": "omarchy.monitor"},

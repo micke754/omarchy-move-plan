@@ -21,7 +21,7 @@
 #   MISE      pinned dev tools (shared/mise/)
 #   DOTFILES  stow your dotfiles over Omarchy's defaults (backs up what it replaces)
 #   HYPR      input.lua (touchpad) + bindings.lua (stock Omarchy keys + Super+Shift+S screenshot)
-#   BAR       saved bar layout and compact CPU/RAM widget
+#   BAR       saved bar layout, compact CPU/RAM widget and network panel with Pi-hole
 #   POWER     15-minute idle lock on AC, 5-minute lock on battery
 #   BASH      vi keybindings in bash (a marked block appended to ~/.bashrc)
 
@@ -280,6 +280,8 @@ if ! skip BAR; then
   for file in BarWidget.qml i18n/en.json manifest.json; do
     put "$plugin/$file" "$plugin_dest/$file"
   done
+  # The saved bar names this panel, so it has to exist first.
+  bash "$HERE/bar/network-panel.sh"
   bash "$HERE/bar/restore.sh"
   omarchy-shell shell rescanPlugins >/dev/null 2>&1 ||
     warn "Shell not available to rescan plugins; the bar will load on login."
