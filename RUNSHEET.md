@@ -522,7 +522,8 @@ lists every key. Differences from Omarchy:
   the PS5 then needs the jailbreak again.
 - Install and Remove in the menu pick from all packages. Omarchy's update, security, sharing,
   screen recording and laptop entries are left out.
-- The DNS buttons in the Wi-Fi panel only tell you to use KDE's settings or `nmtui`.
+- The DNS buttons in the Wi-Fi panel include Pi-hole, and change only the connection in use. If
+  the Raspberry Pi is off, choose DHCP to get back online.
 - Personal tweaks go in `~/.config/hypr/local.lua`, which bootstrap never touches.
 
 ### Security: key-only SSH and the firewall

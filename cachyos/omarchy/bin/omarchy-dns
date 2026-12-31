@@ -1,6 +1,41 @@
 #!/bin/bash
-# omarchy:summary=Show the DNS provider. Oberon doesn't change it from here
-# Omarchy's version rewrites the system's network files, which hasn't been tried here.
-if (($# == 0)); then echo DHCP; exit 0; fi
-omarchy-notification-send "DNS isn't changed from this panel on Oberon" "Use KDE's network settings, or nmtui in a terminal"
-exit 1
+# omarchy:summary=Show or set the DNS provider of the connection in use
+# omarchy:args=[DHCP|Pi-hole|Cloudflare|Google]
+# Omarchy's version rewrites the system's network files, which other networks and KDE share.
+# This one changes only the current connection, which NetworkManager allows without a password.
+set -euo pipefail
+
+fail() { echo "$1" >&2; omarchy-notification-send "DNS not changed" "$1" || true; exit 1; }
+
+IFS=: read -r uuid device < <(nmcli -t -f UUID,DEVICE,TYPE connection show --active |
+  grep -E ':802-(3-ethernet|11-wireless)$' | cut -d: -f1,2) || true
+
+if (($# == 0)); then
+  # Shown as DHCP when offline, like Omarchy's.
+  dns=$([[ -z $uuid ]] || nmcli -g ipv4.dns connection show "$uuid")
+  case $dns in
+    "") echo DHCP ;;
+    1.1.1.1*) echo Cloudflare ;;
+    8.8.8.8*) echo Google ;;
+    192.168.*) echo Pi-hole ;; # the only DNS server at home that is ever set by hand
+    *) echo Custom ;;
+  esac
+  exit 0
+fi
+
+[[ -n $uuid ]] || fail "Connect to a network first."
+own=yes
+case $1 in
+  DHCP) dns="" own=no ;;
+  Cloudflare) dns="1.1.1.1 1.0.0.1" ;;
+  Google) dns="8.8.8.8 8.8.4.4" ;;
+  Pi-hole)
+    # Found by name, so a new address only needs the button pressed again.
+    dns=$(timeout 5 getent ahostsv4 pi400.local | awk 'NR == 1 { print $1 }') || true
+    [[ -n $dns ]] && timeout 2 bash -c "</dev/tcp/$dns/53" 2>/dev/null ||
+      fail "Pi-hole isn't answering. Check that the Raspberry Pi is on."
+    ;;
+  *) fail "Unknown DNS provider: $1" ;;
+esac
+nmcli connection modify "$uuid" ipv4.dns "$dns" ipv4.ignore-auto-dns "$own" ipv6.ignore-auto-dns "$own"
+nmcli device reapply "$device" >/dev/null

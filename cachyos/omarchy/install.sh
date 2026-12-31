@@ -64,6 +64,8 @@ edit() {
 }
 # 1.33x is the scale this 27-inch 1440p monitor uses.
 edit shell/plugins/panels/monitor/Panel.qml '["1", "1.25", "1.6",' '["1", "1.25", "1.33", "1.6",'
+# Pi-hole runs on the Raspberry Pi at home. bin/omarchy-dns does the switching.
+edit shell/plugins/panels/network/Panel.qml '["DHCP", "Cloudflare", "Google", "Custom"]' '["DHCP", "Pi-hole", "Cloudflare", "Google"]'
 # The HDMI chip is only known to work at 1440p, so offer its refresh rates and no other size.
 edit bin/omarchy-monitor-state 'availableModes:(.availableModes // [])' \
   'availableModes:[(.availableModes // [])[] | select(startswith("2560x1440@"))]'
