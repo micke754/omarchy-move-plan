@@ -1,0 +1,3 @@
+# Linux sets read-ahead to twice the transfer size a disk reports. Samsung's T7 reports 32 MB, so each
+# memory-mapped read fetched 64 MB. 128 KB is the usual Linux value.
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_BUS}=="usb", ATTR{queue/read_ahead_kb}="128"

@@ -195,7 +195,10 @@ fi
 
 # --- UPKEEP ---------------------------------------------------------------------
 if ! skip UPKEEP; then
-  log "Memory guard and update notice"
+  log "USB disk read-ahead, memory guard and update notice"
+  sudo install -Dm644 "$HERE/disk/61-usb-disk-read-ahead.rules" /etc/udev/rules.d/61-usb-disk-read-ahead.rules
+  sudo udevadm control --reload
+  sudo udevadm trigger --action=change --subsystem-match=block --property-match=ID_BUS=usb
   sudo install -Dm644 "$HERE/memory/earlyoom" /etc/default/earlyoom
   sudo systemctl enable earlyoom.service
   sudo systemctl restart earlyoom.service
