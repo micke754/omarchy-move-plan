@@ -622,6 +622,23 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   16-bit, 48 kHz. ncspot can't play Spotify Lossless: Spotify told librespot's developers not
   to work around its copy protection (librespot issue 1583).
 
+## 12. pi400: the home server
+
+- **Raspberry Pi OS Lite, not Omarchy.** Nobody sees its desktop, and Omarchy's installer needs a
+  screen. Lite uses about 200 MB of the 4 GB of memory.
+- **Wired, beside the main Deco.** The upstairs Deco reaches the main one over Wi-Fi. If that link
+  drops, everything downstairs still has DNS.
+- **Tailscale takes no DNS from the network it joins** (`--accept-dns=false`), because the Pi is
+  the DNS server.
+- **Pi-hole answers every network, not only the home one.** Tailscale devices use other addresses,
+  and the default ignores them. That is safe only while the router forwards nothing to port 53.
+- **Quad9 answers what Pi-hole doesn't block.** It refuses known malicious sites. It took 21 ms
+  from here against 8 ms for the ISP, and Pi-hole remembers repeat lookups.
+- **The installer is pinned, Pi-hole itself isn't.** Bootstrap checks the installer's commit. The
+  installer then downloads the newest release of each part.
+- **Not yet built.** PS5 payload files and Forgejo. Forgejo waits for a USB SSD and a backup,
+  because the microSD card would hold the only copy of issues and pull requests.
+
 ## Sources
 
 - Omarchy: `default/hypr/bindings/*.lua`, `helpers.lua`, `keyboard.lua`,

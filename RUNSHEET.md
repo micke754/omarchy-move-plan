@@ -560,6 +560,54 @@ Docker's published ports skip the firewall: use `-p 127.0.0.1:8080:80` to keep o
 - [ ] Bluetooth stays on after logging in to KDE (bootstrap sets this)
 - [ ] Earbuds still work as an output after switching to KDE and back (bootstrap sets this)
 
+## pi400 (Raspberry Pi 400)
+
+A home server with no screen. It runs Tailscale and Pi-hole.
+Why it is built this way: PLAN.md, section 12.
+
+### Set up from scratch
+
+1. In Raspberry Pi Imager, write **Raspberry Pi OS Lite (64-bit)** to a microSD card of 32 GB or
+   more. Set the hostname to `pi400`, add your user and turn on SSH with your public key.
+2. Connect the Pi to the network by cable and give it power. The first start takes a few minutes.
+3. From a computer with this repo, copy the scripts over and run them:
+
+```bash
+rsync -a --relative pi400 shared pi400.local:omarchy-move-plan/
+ssh -t pi400.local bash omarchy-move-plan/pi400/bootstrap.sh
+```
+
+It installs both services. By hand afterwards:
+
+- [ ] Tailscale: open the login link the script prints, then turn on "Disable Key Expiry" for
+      `pi400` on the admin console's Machines page
+- [ ] Deco app: reserve the Pi's address, because devices find Pi-hole by it
+- [ ] `sudo pihole setpassword`, then sign in at `http://pi400.local/admin`
+- [ ] Point one device's DNS at the Pi's address and use it for a few days
+- [ ] Then set the Pi as the only DNS server in the Deco app. A second server would let devices
+      skip the blocking
+- [ ] Tailscale admin console, DNS: add the Pi's Tailscale address as a nameserver and turn on
+      "Override DNS servers", for blocking away from home
+
+### Look after it
+
+- Updates: `sudo apt update && sudo apt full-upgrade`, and `sudo pihole -up` for Pi-hole.
+- No DNS anywhere in the house: check the Pi has power. To get back online without it, set the
+  Deco's DNS back to automatic.
+- A site is broken: `sudo pihole disable 5m` pauses blocking for five minutes.
+- Shut down with `sudo poweroff` before you unplug it.
+
+### Network box beside it
+
+The TP-Link Archer C80 only adds network ports. Set up again after a reset:
+
+- [ ] Before you connect it to anything, join its Wi-Fi and choose Access Point Mode. In its normal
+      mode it would run a second network.
+- [ ] Connect its WAN port to the main Deco. Everything else goes in its LAN ports.
+- [ ] Turn off its 2.4 GHz and 5 GHz Wi-Fi.
+
+---
+
 ## If something goes wrong
 
 | Problem | Do this |

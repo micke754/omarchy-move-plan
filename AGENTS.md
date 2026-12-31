@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This repo began as a migration plan from macOS to Omarchy on an M1 MacBook Air (`omarchy-move-plan`), and `PLAN.md` / `RUNSHEET.md` retain that history. Today, its primary purpose is a reproducible Omarchy setup (`omarchy/bootstrap.sh` and the files under `omarchy/`) for recreating a similar build on another device. `cachyos/` does the same for Oberon, a PS5 running CachyOS, and `shared/` holds the packages, tools and steps both use.
+This repo began as a migration plan from macOS to Omarchy on an M1 MacBook Air (`omarchy-move-plan`), and `PLAN.md` / `RUNSHEET.md` retain that history. Today, its primary purpose is a reproducible Omarchy setup (`omarchy/bootstrap.sh` and the files under `omarchy/`) for recreating a similar build on another device. `cachyos/` does the same for Oberon, a PS5 running CachyOS, and `pi400/` for a Raspberry Pi home server. `shared/` holds the packages, tools and steps they share.
 
 ## Workflow
 
