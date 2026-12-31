@@ -583,7 +583,15 @@ It installs both services. By hand afterwards:
       `pi400` on the admin console's Machines page
 - [ ] Deco app: reserve the Pi's address, because devices find Pi-hole by it
 - [ ] `sudo pihole setpassword`, then sign in at `http://pi400.local/admin`
-- [ ] Point one device's DNS at the Pi's address and use it for a few days
+- [ ] Point one or two devices' DNS at the Pi's address and use them for a few days. On a computer with
+      NetworkManager, change only the home Wi-Fi, so other networks keep their own DNS:
+
+```bash
+nmcli connection modify "<Wi-Fi name>" ipv4.dns <Pi address> ipv4.ignore-auto-dns yes ipv6.ignore-auto-dns yes
+nmcli connection up "<Wi-Fi name>"
+# Undo: the same modify command with ipv4.dns "" and "no" for both ignore settings, then up again
+```
+
 - [ ] Then set the Pi as the only DNS server in the Deco app. A second server would let devices
       skip the blocking
 - [ ] Tailscale admin console, DNS: add the Pi's Tailscale address as a nameserver and turn on
