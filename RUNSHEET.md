@@ -563,7 +563,7 @@ Docker's published ports skip the firewall: use `-p 127.0.0.1:8080:80` to keep o
       T3 Code blocks suspend while an agent is working
 - [ ] `ps5-session warm-reboot`
 - [ ] The default desktop after a real power-on (only simulated by restarting the tty1 login)
-- [ ] A demanding game for 30 to 60 minutes with all 40 graphics units on
+- [x] A demanding game for 30 to 60 minutes with all 40 graphics units on
 - [ ] A game started from Hyprland (`vkcube` works, both native and through XWayland)
 - [ ] The new bar and panels by hand: change the refresh rate once, open a KDE app after a
       theme change, and log in to Hyprland once from KDE

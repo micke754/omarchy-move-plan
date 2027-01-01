@@ -576,7 +576,8 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   At 128 KB they pulled in 2 MB and took 0.7 ms, and one long read still ran at 890 MB/s. Hogwarts
   Legacy hitched when its world loaded, and froze Oberon the day before. With 128 KB it ran for
   40 minutes without a freeze, and the hitches were much better. Memory is still tight: free swap
-  fell to 128 MB of 7.2 GB, so the freeze may come back in heavier scenes.
+  fell to 128 MB of 7.2 GB. On Medium, and with the overflow file below, Hogsmeade loaded too. That is
+  the scene that had frozen Oberon. Several things changed at once, so the cause isn't proven.
 - **8 GB overflow file on the disk.** The image's swap is zram, which is compressed but lives in the
   same memory. Hogwarts Legacy filled all but 128 MB of it on 1 Jan 2027. `/swapfile` has a lower
   priority, so it is only used once zram is full. Parts of open programs can end up in it and stay
@@ -595,7 +596,8 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
 - **All 40 graphics units.** The PS5 ships with 4 of them turned off, and these may be faulty on
   some consoles, so test each one. On Oberon about four hours of near-constant AI work on
   31 Dec 2026 gave no graphics errors and at most 68 °C. One model went from about 36 to 38 tokens
-  a second. Not tested yet: a demanding game.
+  a second. Hogwarts Legacy ran for about 50 minutes on
+  1 Jan 2027 with no graphics errors in the kernel log.
 - **Qwen 3.5 9B as the local model.** Memory decides it: 14 GB, shared by programs and graphics.
   Qwen 4 exists in one open size, 35B-A3B, which needs 21 GB or more. Qwen 3.5 9B (4-bit) takes
   6 GB. Measured here on 30 Dec 2026 with stock `llama-cpp` on Vulkan: 48 to 53 tokens a second, 460
