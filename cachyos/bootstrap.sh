@@ -13,6 +13,7 @@
 #   FAN       fan curve from startup, without a login (PS5 only)
 #   SESSION   ps5-session, the boot default and the sudo password (PS5 only)
 #   DOCKER    start Docker on demand (use it with sudo)
+#   TAILSCALE private network. Log in by hand afterwards
 #   MISE      pinned dev tools (shared/mise/)
 #   DOTFILES  stow your dotfiles (backs up what they replace)
 #   BASH      vi keybindings in ~/.bashrc
@@ -255,6 +256,14 @@ if ! skip DOCKER; then
   sudo systemctl enable --now docker.socket
   # Unlike Omarchy. This group gives root without a password, so use "sudo docker".
   if id -nG "$USER" | grep -qw docker; then sudo gpasswd -d "$USER" docker; fi
+fi
+
+# --- TAILSCALE ------------------------------------------------------------------
+if ! skip TAILSCALE; then
+  log "Tailscale"
+  sudo systemctl enable --now tailscaled.service
+  # Oberon stays at home and asks Pi-hole directly, so the DNS buttons keep working.
+  sudo tailscale set --operator="$USER" --accept-dns=false
 fi
 
 if ! skip MISE; then step_mise; fi

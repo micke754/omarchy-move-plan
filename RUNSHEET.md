@@ -312,7 +312,8 @@ Bootstrap also restores Windows-style workspace switching (`Super+Ctrl+←/→`)
 monitor's saved refresh rate and Superwhisper's input device separately; their
 per-device settings aren't restored by bootstrap.
 
-- [ ] Tailscale: `omarchy-install-service-tailscale` (asks for your password, then a browser login)
+- [ ] Tailscale: `omarchy-install-service-tailscale` (asks for your password, then a browser login).
+      Then `sudo tailscale set --operator=$USER`, so the DNS buttons work without a password
 - [ ] Restore `~/.ssh` (`chmod 700 ~/.ssh && chmod 600 ~/.ssh/id_*`), GPG keys, `~/.password-store`, `~/.azure`, `~/.databrickscfg`
 - [ ] `az login`, `databricks auth login`
 - [ ] Re-install your own uv tools (databricks-repl, pykatas, …)
@@ -558,6 +559,8 @@ Docker's published ports skip the firewall: use `-p 127.0.0.1:8080:80` to keep o
 - [ ] A game started from Hyprland (`vkcube` works, both native and through XWayland)
 - [ ] The new bar and panels by hand: change the refresh rate once, open a KDE app after a
       theme change, and log in to Hyprland once from KDE
+- [ ] Tailscale: `tailscale up --accept-dns=false`, open the link, then turn on "Disable Key Expiry"
+      for Oberon on the Machines page
 - [ ] Bluetooth stays on after logging in to KDE (bootstrap sets this)
 - [ ] Earbuds still work as an output after switching to KDE and back (bootstrap sets this)
 
@@ -594,7 +597,8 @@ nmcli connection up "<Wi-Fi name>"
 ```
 
 On the MacBook and Oberon, the Pi-hole button in the network panel does this. DHCP turns it off
-again. On the MacBook, run `bash omarchy/bar/network-panel.sh` after an Omarchy update that changes
+again. With Tailscale connected, the MacBook's button switches Tailscale's DNS instead, so it also works
+away from home. On the MacBook, run `bash omarchy/bar/network-panel.sh` after an Omarchy update that changes
 the panel.
 
 - [ ] Then set the Pi as the only DNS server in the Deco app. A second server would let devices

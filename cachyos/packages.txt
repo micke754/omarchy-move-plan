@@ -68,6 +68,9 @@ heroic-games-launcher   # Epic, GOG and Amazon games
 earlyoom                # closes one program before a full memory freezes everything
 pacman-contrib          # checkupdates, for oberon-updates
 
+# --- network ---
+tailscale
+
 # --- local AI model (cachyos/model) ---
 llama-cpp
 ggml-vulkan             # runs it on the graphics chip

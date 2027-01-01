@@ -10,7 +10,14 @@ fail() { echo "$1" >&2; omarchy-notification-send "DNS not changed" "$1" || true
 IFS=: read -r uuid device < <(nmcli -t -f UUID,DEVICE,TYPE connection show --active |
   grep -E ':802-(3-ethernet|11-wireless)$' | cut -d: -f1,2) || true
 
+# On the MacBook, Pi-hole comes through Tailscale, so it works away from home too. That needs
+# systemd-resolved in charge of DNS. Oberon's isn't, so it asks the Pi over the home network.
+over_tailscale() {
+  [[ $(readlink -f /etc/resolv.conf) == /run/systemd/resolve/* ]] && tailscale status &>/dev/null
+}
+
 if (($# == 0)); then
+  if over_tailscale && [[ $(tailscale get accept-dns) == true ]]; then echo Pi-hole; exit 0; fi
   # Shown as DHCP when offline, like Omarchy's.
   dns=$([[ -z $uuid ]] || nmcli -g ipv4.dns connection show "$uuid")
   case $dns in
@@ -24,18 +31,27 @@ if (($# == 0)); then
 fi
 
 [[ -n $uuid ]] || fail "Connect to a network first."
-own=yes
+own=yes through_tailscale=false
 case $1 in
   DHCP) dns="" own=no ;;
   Cloudflare) dns="1.1.1.1 1.0.0.1" ;;
   Google) dns="8.8.8.8 8.8.4.4" ;;
   Pi-hole)
     # Found by name, so a new address only needs the button pressed again.
-    dns=$(timeout 5 getent ahostsv4 pi400.local | awk 'NR == 1 { print $1 }') || true
-    [[ -n $dns ]] && timeout 2 bash -c "</dev/tcp/$dns/53" 2>/dev/null ||
+    if over_tailscale; then
+      through_tailscale=true
+      dns=$(tailscale ip -4 pi400 2>/dev/null) || true
+    else
+      dns=$(timeout 5 getent ahostsv4 pi400.local | awk 'NR == 1 { print $1 }') || true
+    fi
+    [[ -n $dns ]] && timeout 5 bash -c "</dev/tcp/$dns/53" 2>/dev/null ||
       fail "Pi-hole isn't answering. Check that the Raspberry Pi is on."
+    if [[ $through_tailscale == true ]]; then dns="" own=no; fi
     ;;
   *) fail "Unknown DNS provider: $1" ;;
 esac
+if over_tailscale; then
+  tailscale set --accept-dns="$through_tailscale" || fail "Tailscale refused. Run: sudo tailscale set --operator=$USER"
+fi
 nmcli connection modify "$uuid" ipv4.dns "$dns" ipv4.ignore-auto-dns "$own" ipv6.ignore-auto-dns "$own"
 nmcli device reapply "$device" >/dev/null

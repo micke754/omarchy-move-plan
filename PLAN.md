@@ -635,6 +635,8 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
 - **The Pi-hole button changes one connection, not the whole computer.** Omarchy's own DNS setting
   applies to every network, and the Pi can't be reached from other places. On the MacBook the panel
   is a copy of Omarchy's, because updates overwrite the original.
+- **Tailscale gives Pi-hole to devices that leave home.** One nameserver in its admin console covers
+  them all. Oberon stays home, so it asks the Pi directly and ignores Tailscale's DNS.
 - **Quad9 answers what Pi-hole doesn't block.** It refuses known malicious sites. It took 21 ms
   from here against 8 ms for the ISP, and Pi-hole remembers repeat lookups.
 - **The installer is pinned, Pi-hole itself isn't.** Bootstrap checks the installer's commit. The
