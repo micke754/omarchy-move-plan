@@ -608,6 +608,17 @@ the panel.
 
 ### Look after it
 
+- `ssh pi400` logs in, from this entry in `~/.ssh/config`. On a laptop, use the Pi's Tailscale address
+  as the HostName, so it also works away from home:
+
+```
+Host pi400
+  HostName pi400.local
+  User kmichaels
+  IdentityFile ~/.ssh/id_ed25519_pi400
+  IdentitiesOnly yes
+```
+
 - Updates: `sudo apt update && sudo apt full-upgrade`, and `sudo pihole -up` for Pi-hole.
 - No DNS anywhere in the house: check the Pi has power. To get back online without it, set the
   Deco's DNS back to automatic.
