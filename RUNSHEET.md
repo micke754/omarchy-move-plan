@@ -359,6 +359,8 @@ nothing else is playing. If it ever goes back to 7.1, pick "2.0 HD" in `wiremix`
 
 Wi-Fi is off by choice, because Oberon has a network cable and its Wi-Fi shares a chip with
 Bluetooth. Bootstrap doesn't set this. Off: `nmcli radio wifi off`. Without a cable, use `on`.
+If Bluetooth sound or a controller cuts out, check this first. On 1 Jan 2027 both were more stable
+in a short game session after going back to the cable.
 
 `sudo` asks for the login password, and Docker needs `sudo docker`. Changing the PS5's colour
 mode and opening PS5 Hardware Control show a password window. If `sudo` itself breaks, use

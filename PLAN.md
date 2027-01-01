@@ -574,8 +574,9 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   reports. The Samsung T7 reports 32 MB, so Linux read up to 64 MB around each memory-mapped read.
   On 1 Jan 2027, 20 reads of 4 KB from a game file pulled in 1,639 MB and took 78 ms each (median).
   At 128 KB they pulled in 2 MB and took 0.7 ms, and one long read still ran at 890 MB/s. Hogwarts
-  Legacy hitched when its world loaded, and froze Oberon the day before. This may be the cause, but
-  the game hasn't been tested with the new value yet.
+  Legacy hitched when its world loaded, and froze Oberon the day before. With 128 KB it ran for
+  40 minutes without a freeze, and the hitches were much better. Memory is still tight: free swap
+  fell to 128 MB of 7.2 GB, so the freeze may come back in heavier scenes.
 - **Our own fan service.** The image sets a very quiet curve at startup: 2% at 55 °C, 12% at 65 °C,
   26% at 75 °C. The PS5 Hardware app puts your own curve back, but only once it is opened, and it
   needs a password. On 30 Dec 2026 Oberon got hot on the lock screen that way. `oberon-fan` sets
