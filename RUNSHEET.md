@@ -505,6 +505,9 @@ Steam has your Steam games, Heroic the ones from Epic, GOG and Amazon. Bootstrap
 - Use "proton-cachyos" as the compatibility tool or Wine version. It can add newer upscalers.
 - To show FPS and use GameMode, set a Steam game's launch options to `gamemoderun mangohud %command%`.
   Heroic has a switch for each in the game's settings.
+- Frame limit for one game: put `fps_limit=48` in `~/.config/MangoHud/wine-<game's .exe name>.conf`,
+  for example `wine-HogwartsLegacy.conf`. 48 and 72 divide evenly into the monitor's 144 Hz. Set the
+  game's own limit higher, or it wins. Bootstrap doesn't create these files.
 - Check GameMode: during a game, `cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor` says
   `performance`. If not, check that `getent group gamemode` lists your user (bootstrap adds it).
 - `PROTON_FSR4_UPGRADE=1` before `gamemoderun` swaps a game's FSR 3.1 for FSR 4. Expect it to be
