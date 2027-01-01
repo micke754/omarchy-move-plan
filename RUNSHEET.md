@@ -510,6 +510,9 @@ Steam has your Steam games, Heroic the ones from Epic, GOG and Amazon. Bootstrap
 - `PROTON_FSR4_UPGRADE=1` before `gamemoderun` swaps a game's FSR 3.1 for FSR 4. Expect it to be
   slow on this chip. Don't change upscalers in online games: anti-cheat can ban for it.
 - Stop the local model before a big game (see above), because it can take 6 GB.
+- Overflow memory: `swapon --show` lists `/dev/zram0` (7 GB, priority 100) and `/swapfile` (8 GB,
+  priority 10). Bootstrap sets up both the file and its priority. To remove it:
+  `sudo systemctl disable --now swapfile.swap`, then `sudo rm /swapfile`.
 - If games hitch while loading, check `cat /sys/block/sda/queue/read_ahead_kb`. It should say `128`,
   not `65532`. Bootstrap sets it for USB disks (PLAN.md section 11).
   - [ ] By hand: check that it still says `128` after a restart

@@ -1,0 +1,10 @@
+[Unit]
+Description=Overflow memory on the disk, for when zram is full
+
+[Swap]
+What=/swapfile
+# zram has priority 100, so the kernel fills that first.
+Priority=10
+
+[Install]
+WantedBy=swap.target

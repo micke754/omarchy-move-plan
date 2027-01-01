@@ -9,7 +9,7 @@
 #   HYPR      Hyprland with Omarchy's shell and themes, lock screen, Ghostty
 #   DICTATION Superwhisper, set up like on the MacBook
 #   MODEL     local AI model (downloads 5.7 GB)
-#   UPKEEP    memory guard, weekly notice about updates
+#   UPKEEP    memory guard, overflow file, USB disk read-ahead, weekly notice about updates
 #   FAN       fan curve from startup, without a login (PS5 only)
 #   SESSION   ps5-session, the boot default and the sudo password (PS5 only)
 #   DOCKER    start Docker on demand (use it with sudo)
@@ -203,6 +203,11 @@ if ! skip UPKEEP; then
   sudo install -Dm644 "$HERE/memory/earlyoom" /etc/default/earlyoom
   sudo systemctl enable earlyoom.service
   sudo systemctl restart earlyoom.service
+  # Overflow for when zram is full.
+  [[ -e /swapfile ]] || sudo mkswap --file /swapfile --size 8G
+  sudo install -Dm644 "$HERE/memory/swapfile.swap" /etc/systemd/system/swapfile.swap
+  sudo systemctl daemon-reload
+  sudo systemctl enable --now swapfile.swap
   put_exec "$HERE/bin/oberon-updates"
   for unit in oberon-updates.service oberon-updates.timer; do
     put "$HERE/updates/$unit" "$HOME/.config/systemd/user/$unit"

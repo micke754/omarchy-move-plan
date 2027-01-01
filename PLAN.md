@@ -577,6 +577,10 @@ The research is in `docs/ps5-cachyos-bootstrap.md`. Decisions made while buildin
   Legacy hitched when its world loaded, and froze Oberon the day before. With 128 KB it ran for
   40 minutes without a freeze, and the hitches were much better. Memory is still tight: free swap
   fell to 128 MB of 7.2 GB, so the freeze may come back in heavier scenes.
+- **8 GB overflow file on the disk.** The image's swap is zram, which is compressed but lives in the
+  same memory. Hogwarts Legacy filled all but 128 MB of it on 1 Jan 2027. `/swapfile` has a lower
+  priority, so it is only used once zram is full. Parts of open programs can end up in it and stay
+  on the disk, which isn't encrypted. Only root can read the file. Not tested with a full zram yet.
 - **Our own fan service.** The image sets a very quiet curve at startup: 2% at 55 °C, 12% at 65 °C,
   26% at 75 °C. The PS5 Hardware app puts your own curve back, but only once it is opened, and it
   needs a password. On 30 Dec 2026 Oberon got hot on the lock screen that way. `oberon-fan` sets
